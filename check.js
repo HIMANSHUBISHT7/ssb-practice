@@ -1,4 +1,4 @@
-// Self-check for the generators. Run: node check.js   (or one part: node check.js q0|q1|q2|q3|gpe|course)
+// Self-check for the generators. Run: node check.js   (or one part: node check.js q0|q1|q2|q3|gpe|course|offline)
 const fs = require('fs'), vm = require('vm'), assert = require('assert'), { spawn } = require('child_process');
 const SHARDS = 4, part = process.argv[2];
 
@@ -32,6 +32,12 @@ const PARTS = {
       const t = GTO.twist(c, p[0][0], seed); if (t) { twists++; assert(GTO.solve(t[0], p[0][0])); }
     }
     return `900 obstacle courses, ${twists} with a mid-task change`;
+  },
+  offline() { // sw.js must keep every file the page needs, and only files that exist
+    const read = f => fs.readFileSync(`${__dirname}/${f}`, 'utf8'), kept = eval(read('sw.js').match(/FILES = (\[.*?\]);/s)[1]);
+    const need = [...(read('index.html') + read('style.css')).matchAll(/(?:src|href)="([^"#:]+)"|url\(["']?([^"'):#]+)/g)].map(m => m[1] || m[2]);
+    assert(need.length > 10); need.forEach(f => assert(kept.includes(f), f + ' is missing from sw.js')); kept.forEach(f => assert(fs.existsSync(`${__dirname}/${f}`), f + ' does not exist'));
+    return `${kept.length} files kept for use without internet`;
   }
 };
 for (let i = 0; i < SHARDS; i++) PARTS['q' + i] = questions(i);

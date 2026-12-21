@@ -1,0 +1,13 @@
+{
+  "name": "Chest number: SSB practice",
+  "short_name": "Chest number",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#10264d",
+  "theme_color": "#10264d",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

@@ -88,6 +88,9 @@ const Mic = {
 class Left extends Error { }
 const Room = { on: false, title: '', kill: null, keys: null, id: 0, n: 0 };
 addEventListener('keydown', e => Room.keys?.(e));
+// a phone would otherwise lock its screen in the middle of a story or a talk
+const awake = () => { if (Room.on && !document.hidden) navigator.wakeLock?.request('screen').then(l => { if (Room.on) Room.lock = l; else l.release(); }).catch(() => { }); };
+document.addEventListener('visibilitychange', awake);
 const alive = id => { if (id !== Room.id) throw new Left(); };
 
 /* o: {name, secs, body, next, hall, lock, mount, bellAt}. Resolves with every named field, the seconds used and how it ended. */
@@ -114,16 +117,16 @@ function phase(o) {
 async function speak(o) {
   const id = Room.id, m = await Mic.start(); if (id !== Room.id) { m?.stop(); throw new Left(); }
   try {
-    const f = await phase({ ...o, body: o.body + (m ? '<div class="mic" role="img" aria-label="Microphone level"><i></i><span>Recording on this computer only</span></div>' : '<p class="mic none">No microphone. Speak aloud anyway; the clock is what matters.</p>'), mount(R, done) { const iv = setInterval(() => { const b = $('.mic i', R); if (!b || !m) return clearInterval(iv); b.style.transform = `scaleX(${m.level()})`; }, 90); o.mount?.(R, done); } });
+    const f = await phase({ ...o, body: o.body + (m ? '<div class="mic" role="img" aria-label="Microphone level"><i></i><span>Recording on this device only</span></div>' : '<p class="mic none">No microphone. Speak aloud anyway; the clock is what matters.</p>'), mount(R, done) { const iv = setInterval(() => { const b = $('.mic i', R); if (!b || !m) return clearInterval(iv); b.style.transform = `scaleX(${m.level()})`; }, 90); o.mount?.(R, done); } });
     return { ...f, voice: m && await m.stop() };
   } finally { m?.stop(); }
 }
 function leaveRoom() { if (confirm('Leave this exercise? Finished parts are saved. The part you are in will start again next time.')) { Room.id++; hush(); Room.kill?.(); } }
 
 async function enter(title, job) {
-  if (Room.on) return; Room.on = true; Room.id++; Room.title = title; document.body.classList.add('running'); let ok = false;
+  if (Room.on) return; Room.on = true; Room.id++; Room.title = title; document.body.classList.add('running'); awake(); let ok = false;
   try { await job(); ok = true; } catch (e) { if (!(e instanceof Left)) { console.error(e); toast('Something went wrong in this exercise. Your earlier work is saved.', true); } }
-  Room.on = false; Room.id++; Room.n = 0; hush(); Mic.release(); document.body.classList.remove('running'); $('#room').innerHTML = ''; route(); return ok;
+  Room.on = false; Room.id++; Room.n = 0; hush(); Mic.release(); Room.lock?.release(); Room.lock = null; document.body.classList.remove('running'); $('#room').innerHTML = ''; route(); return ok;
 }
 addEventListener('beforeunload', e => { if (Room.on) e.preventDefault(); });
 

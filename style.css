@@ -115,3 +115,4 @@ fieldset{border:0;padding:0;margin:0 0 20px}legend{font-weight:600;padding:0;mar
 @media(max-width:640px){.tried th:last-child,.tried td:last-child{display:none}.stack thead{display:none}.stack tr{display:grid;padding:12px 0;border-top:1px solid var(--rule)}.stack td{border:0;padding:3px 0}.stack td:empty{display:none}.bars>div{grid-template-columns:104px minmax(0,1fr) 44px}.bars small{display:none}.olq th,.olq td{padding-right:6px;font-size:15px}.olq i{width:14px;height:14px;margin-right:5px}.log li{grid-template-columns:minmax(0,1fr) auto}.log span{display:none}.rank li{grid-template-columns:auto minmax(0,1fr)}.rank select{grid-column:1/-1}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media print{nav.top,button,.btn,#toast,#tip{display:none!important}.band{padding:12px 0}body{font-size:12pt}}
+@media(max-width:639px){.map,.course{min-width:0;max-height:none}.mv button{min-height:40px;min-width:44px}}

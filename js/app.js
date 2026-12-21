@@ -64,7 +64,7 @@ const PAGE = {
   today() {
     const n = dayNow(), N = totalDays(), cur = S.cur?.n === n && S.cur.i ? S.cur : null, steps = cur ? S.cur.steps : plan(n), mins = steps.slice(cur?.i || 0).reduce((t, s) => t + s.m, 0), rest = S.sessions.some(s => s.on === today()) && !cur;
     const left = S.set.board ? Math.round((new Date(S.set.board + 'T00:00') - new Date(today() + 'T00:00')) / 864e5) : -1, th = thoughts().length, sp = of('lect', 'gd', 'int', 'ciq', 'conf').length, dd = of('journal').filter(t => t.deed).length, weak = weakKinds().filter(x => of(x[0][0]).length).slice(0, 3);
-    if (!S.ready) return `<section class="hero"><div class="lead"><h1>Your number is ready</h1><p>One hour a day. Every SSB test that can be practised at a desk, in the order you will meet it. Nothing leaves this computer.</p><form id="setup">${setupForm()}<button class="go">Pin the number on</button></form></div><div class="flag">${bib(1)}</div></section>`;
+    if (!S.ready) return `<section class="hero"><div class="lead"><h1>Your number is ready</h1><p>One hour a day. Every SSB test that can be practised at a desk, in the order you will meet it. Nothing leaves this device.</p><form id="setup">${setupForm()}<button class="go">Pin the number on</button></form></div><div class="flag">${bib(1)}</div></section>`;
     const word = !weak.length ? 'Finish your first tests and the weakest ones will be listed here.' : '';
     return `<section class="hero"><div class="lead"><h1>${rest ? `No. ${n - 1} is done` : esc(themeOf(n))}</h1><p>${rest ? `Today's hour is finished. Tomorrow you wear No. ${n}: ${esc(themeOf(n).toLowerCase())}.` : `Session ${n}${n <= N ? ` of ${N}` : ', beyond the programme'}. ${cur ? `You stopped at part ${cur.i + 1}. About ${mins} minutes are left.` : `About ${mins} minutes.`}`}${left >= 0 ? ` Your board is ${left ? `in ${plural(left, 'day')}` : 'today'}.` : ''}</p>
       <ol class="hour" aria-label="Parts of the hour">${steps.map((s, i) => `<li style="flex-grow:${s.m}" class="${cur && i < cur.i ? 'done' : ''}"><span>${esc(labelOf(s))}</span><b>${s.m}<small> min</small></b></li>`).join('')}</ol>
@@ -181,3 +181,4 @@ addEventListener('pointerover', tip); addEventListener('focusin', tip); addEvent
 addEventListener('hashchange', route); addEventListener('resize', drawTrend);
 addEventListener('storage', e => { if (e.key === KEY && !Room.on) { S = load(); route(); } }); // another tab saved
 document.body.insertAdjacentHTML('afterbegin', OIR.HATCH); route();
+if (location.protocol !== 'file:') { navigator.serviceWorker?.register('sw.js').catch(() => { }); navigator.storage?.persist?.(); } // on the web: opens offline, and asks the browser not to clear saved work
