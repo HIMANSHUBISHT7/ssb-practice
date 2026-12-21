@@ -6,7 +6,7 @@ An offline app for one hour of SSB practice a day: OIR, PP&DT, TAT, WAT, SRT, SD
 
 Download the folder and double-click `index.html` (Chrome or Edge). There is nothing to install and no internet is needed.
 
-On a phone, open the web address in Chrome or Safari and add it to the home screen. After the first visit it also opens without internet.
+On a phone, open https://himanshubisht7.github.io/ssb-practice/ in Chrome or Safari and add it to the home screen. After the first visit it also opens without internet.
 
 ## Your data
 
@@ -14,7 +14,7 @@ Answers and progress are saved in the browser, not in this folder and not on Git
 
 ## Your own pictures
 
-Put practice pictures in `pictures/` as `1.jpg`, `2.jpg` and so on. The app finds them by itself.
+Put practice pictures in `pictures/` as `1.jpg`, `2.jpg` and so on. The app finds them by itself. This repository and its website are public, so push only pictures that anyone may see.
 
 ## Files
 
