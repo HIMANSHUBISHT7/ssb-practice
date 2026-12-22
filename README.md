@@ -8,7 +8,7 @@ An offline app for daily practice in three parts. Take each part at any time of 
 | After screening in | about 30 min | TAT, WAT, SRT, SDT, group tasks, lecturette, interview and conference, one or two a day |
 | Written exams | about 60 min | CDS and AFCAT: English, general knowledge, maths, reasoning, defence and current affairs |
 
-Physical tasks are not included. A part you leave halfway waits for you.
+Physical tasks are not included. A day moves on only when all its parts are finished. Skip a part, or hand in a multiple-choice test with nothing answered, and you stay on that day. A part you leave halfway waits for you.
 
 ## Start
 
@@ -21,6 +21,16 @@ On a phone, open https://himanshubisht7.github.io/ssb-practice/ in Chrome or Saf
 - **Today → Today's results, question by question:** every question of the day, with your answer, the right one and why. Tick "Show only wrong and left" to see just the mistakes.
 - **Progress → Day by day:** each day's percentage, with arrows against the last comparable day.
 - **Progress → Sections:** the last 7 days against the 7 before, seconds per question, and your weakest topic.
+
+## The exams page
+
+**Exams** has:
+- the next written-exam dates, with a countdown on Today;
+- each exam's pattern, marking, recent cut-offs and a safe target;
+- what each SSB test is like at the board;
+- the common screening mistakes.
+
+Each part has buttons to practise it. The numbers are in `js/facts.js`: when a new notice comes out, change them there. The full research notes, with every source, are in [`research/exams.md`](research/exams.md) (CDS and AFCAT) and [`research/ssb.md`](research/ssb.md) (SSB tests).
 
 ## Where the questions come from
 
@@ -78,6 +88,9 @@ Put practice pictures in `pictures/` as `1.jpg`, `2.jpg` and so on. The app find
 | `js/mirror.js` | Compares what you write, say and do |
 | `js/tests.js` | Each exercise, step by step |
 | `js/app.js` | Daily plans and pages |
+| `js/facts.js` | Exam dates, patterns, cut-offs and SSB timings from the research |
+| `research/` | The research notes behind them, with sources |
+| `papers/` | UPSC's CDS and NDA past papers, for Get the CDS and NDA papers |
 | `sw.js`, `app.webmanifest` | Offline use and home-screen icon for the web version |
 
 ## After changing the code

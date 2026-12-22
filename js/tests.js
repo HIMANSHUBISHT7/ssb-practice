@@ -1,5 +1,5 @@
 const NAME = { oir: 'Officer Intelligence Rating', ppdt: 'Picture Perception', tat: 'Thematic Apperception', wat: 'Word Association', srt: 'Situation Reaction', sdt: 'Self Description', gd: 'Group Discussion', gpe: 'Group Planning Exercise', pgt: 'Obstacle planning', lect: 'Lecturette', int: 'Personal Interview', ciq: 'Rapid-fire chain', conf: 'Conference', def: 'Defence awareness', news: 'Current affairs', journal: 'Journal', piq: 'Personal file', mist: 'Mistake notebook', week: 'Weekly review', exam: 'Written test', mock: 'AFCAT practice paper' };
-const totalDays = () => S.set.target * 7, dayNow = () => { const d = new Set(S.sessions.map(s => s.on)); return d.size + !d.has(today()); }; // the day of practice, whatever was done on it
+const totalDays = () => S.set.target * 7, dayNow = () => Math.min(...blocks().map(blockN)); // the day you are on: it moves on only when every part of it is finished
 const progWeek = n => Math.min(12, Math.ceil(Math.ceil(n / 7) * 12 / S.set.target));
 const level = () => { const w = progWeek(Room.n || dayNow()); return Math.min(3, (w <= 2 ? 1 : w <= 6 ? 2 : 3) + S.set.level - 1); };
 
