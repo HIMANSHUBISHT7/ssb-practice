@@ -26,7 +26,7 @@ const QB = (() => {
       if (k === 'i' && items.has(a)) return show(items.get(a), ref);
       if (k === 'd' && BANK.DEF[a]) { const [q, ...o] = BANK.DEF[a]; return show({ sec: 'def', topic: 'Defence', q, opts: o, ans: 0, why: `The answer is ${o[0]}.` }, ref, esc, 1); }
       if (k === 'u') { const u = S.mine.find(x => x.id === a); return u && show(u, ref, esc); }
-      if (k === 'p') { const p = real.get(a), x = p?.q[b]; return x && { ...show({ ...x, sec: p.sec, topic: x.topic || p.name }, ref, plain), ctx: x.ctx ? `<p>${plain(x.ctx).replace(/\n+/g, '</p><p>')}</p>` : '', fig: x.img ? `<img class="scan" src="${x.img}" alt="The question as printed in the paper">` : '' }; }
+      if (k === 'p') { const p = real.get(a), x = p?.q[b]; return x && { ...show({ ...x, sec: x.sec || p.sec, topic: x.topic || p.name }, ref, plain), ctx: x.ctx ? `<p>${plain(x.ctx).replace(/\n+/g, '</p><p>')}</p>` : '', fig: x.img ? `<img class="scan" src="${x.img}" alt="The question as printed in the paper">` : '' }; }
     } catch (e) { console.warn('cannot rebuild', ref, e); }
     return null;
   }
@@ -47,7 +47,7 @@ function topicStats(sec) {
   const m = {}; for (const t of of('exam', 'oir', 'def', 'mist')) for (const r of rowsOf(t)) if (secOf(r[0]) === sec) (m[r[4]] ||= []).push(r[2]);
   return Object.fromEntries(Object.entries(m).map(([k, l]) => { const v = l.slice(-40); return [k, { n: l.length, acc: avg(v) }]; }));
 }
-const secOf = ref => { const [k, a, b] = ref.split(':'); return k === 'g' ? 'oir' : k === 'm' ? 'math' : k === 'i' ? QB.items.get(a)?.sec : k === 'd' ? 'def' : k === 'u' ? S.mine.find(x => x.id === a)?.sec : k === 'p' ? QB.real.get(a)?.sec : ''; };
+const secOf = ref => { const [k, a, b] = ref.split(':'); return k === 'g' ? 'oir' : k === 'm' ? 'math' : k === 'i' ? QB.items.get(a)?.sec : k === 'd' ? 'def' : k === 'u' ? S.mine.find(x => x.id === a)?.sec : k === 'p' ? QB.real.get(a)?.q[b]?.sec || QB.real.get(a)?.sec : ''; };
 
 // n questions of a section; about a third come from the weakest topics once there is enough history
 function pickSec(sec, n, lv = level()) {
@@ -118,7 +118,7 @@ function takePack(pack) { // a file from outside: keep only well-formed papers a
     if (!str(p.id, 60) || !/^[\w.-]+$/.test(p.id) || !str(p.name, 120) || !SEC[p.sec] || !Array.isArray(p.q)) continue;
     const q = p.q.filter(x => x && str(x.q, 6000) && Array.isArray(x.opts) && x.opts.length >= 2 && x.opts.length <= 5 && x.opts.every(o => str(o, 600)) && (x.ans === null || (Number.isInteger(x.ans) && x.ans >= 0 && x.ans < x.opts.length)));
     if (!q.length) continue;
-    QB.real.set(p.id, { id: p.id, name: p.name, sec: p.sec, mark: MARKS[p.mark] ? p.mark : 'cds', mins: Math.min(300, Math.max(5, +p.mins || q.length)), year: +p.year || 0, src: /^https:\/\/[^\s"'<>]+$/.test(p.src || '') ? p.src : '', total: q.length, q: q.map(x => ({ q: x.q, opts: x.opts, ans: x.ans ?? null, fig: !!x.fig, topic: str(x.topic, 40) ? x.topic : '', ctx: str(x.ctx, 8000) ? x.ctx : '', img: str(x.img, 400000) && /^data:image\/(webp|jpeg|png);base64,[A-Za-z0-9+/]+=*$/.test(x.img) ? x.img : '' })) }); n++;
+    QB.real.set(p.id, { id: p.id, name: p.name, sec: p.sec, mark: MARKS[p.mark] ? p.mark : 'cds', mins: Math.min(300, Math.max(5, +p.mins || q.length)), year: +p.year || 0, src: /^https:\/\/[^\s"'<>]+$/.test(p.src || '') ? p.src : '', total: q.length, q: q.map(x => ({ q: x.q, opts: x.opts, ans: x.ans ?? null, fig: !!x.fig, topic: str(x.topic, 40) ? x.topic : '', sec: SEC[x.sec] ? x.sec : '', why: str(x.why, 3000) ? x.why : '', ctx: str(x.ctx, 8000) ? x.ctx : '', img: str(x.img, 400000) && /^data:image\/(webp|jpeg|png);base64,[A-Za-z0-9+/]+=*$/.test(x.img) ? x.img : '' })) }); n++;
   }
   return n;
 }
