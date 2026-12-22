@@ -49,7 +49,7 @@ Your own questions come first in the next test of their section.
 
 CDS and NDA papers are UPSC's; the AFCAT papers are memory-based papers from coaching sites. They are kept for personal study only, in `private/` on this computer. That folder is never committed or published. Each paper's name says when its key is provisional or unofficial.
 
-To use them, open Practice → Load a past-papers file and pick each file in `private/` once. On a phone, copy the files to the phone first. The papers then stay on that device.
+To use them, open Practice → Load past-papers files and select all the files in `private/` in one go (you can also pick them a few at a time). On a phone, copy the files to the phone first. The papers then stay on that device.
 
 ## Your data
 
