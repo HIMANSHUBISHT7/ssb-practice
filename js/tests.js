@@ -1,5 +1,5 @@
-const NAME = { oir: 'Officer Intelligence Rating', ppdt: 'Picture Perception', tat: 'Thematic Apperception', wat: 'Word Association', srt: 'Situation Reaction', sdt: 'Self Description', gd: 'Group Discussion', gpe: 'Group Planning Exercise', pgt: 'Obstacle planning', lect: 'Lecturette', int: 'Personal Interview', ciq: 'Rapid-fire chain', conf: 'Conference', def: 'Defence awareness', news: 'Current affairs', journal: 'Journal', piq: 'Personal file', mist: 'Mistake notebook', week: 'Weekly review' };
-const totalDays = () => S.set.target * 7, dayNow = () => S.sessions.length + 1;
+const NAME = { oir: 'Officer Intelligence Rating', ppdt: 'Picture Perception', tat: 'Thematic Apperception', wat: 'Word Association', srt: 'Situation Reaction', sdt: 'Self Description', gd: 'Group Discussion', gpe: 'Group Planning Exercise', pgt: 'Obstacle planning', lect: 'Lecturette', int: 'Personal Interview', ciq: 'Rapid-fire chain', conf: 'Conference', def: 'Defence awareness', news: 'Current affairs', journal: 'Journal', piq: 'Personal file', mist: 'Mistake notebook', week: 'Weekly review', exam: 'Written test', mock: 'AFCAT practice paper' };
+const totalDays = () => S.set.target * 7, dayNow = () => { const d = new Set(S.sessions.map(s => s.on)); return d.size + !d.has(today()); }; // the day of practice, whatever was done on it
 const progWeek = n => Math.min(12, Math.ceil(Math.ceil(n / 7) * 12 / S.set.target));
 const level = () => { const w = progWeek(Room.n || dayNow()); return Math.min(3, (w <= 2 ? 1 : w <= 6 ? 2 : 3) + S.set.level - 1); };
 
@@ -24,16 +24,16 @@ async function hear(name, text, who = 0, show = true) { // the officer speaks; t
   alive(id);
 }
 
-async function quiz(name, qs, secs) {
+async function quiz(name, qs, secs, blind) {
   const a = qs.map(() => null), t = qs.map(() => 0); let i = 0, since = performance.now();
   const spend = () => { const n = performance.now(); t[i] += (n - since) / 1000; since = n; };
   await phase({
-    name, secs, next: 'Finish the test', sure: () => { const k = a.filter(x => x === null).length; return k ? `${plural(k, 'question')} not answered. Finish anyway?` : ''; },
+    name, secs, blind, next: 'Finish the test', sure: () => { const k = a.filter(x => x === null).length; return k ? `${plural(k, 'question')} not answered. Finish anyway?` : ''; },
     body: '<div id="q"></div><nav id="qs" class="qs" aria-label="Questions"></nav>', mount(R) {
       const go = j => { spend(); i = Math.max(0, Math.min(qs.length - 1, j)); show(); };
       const mark = j => { a[i] = j; if (i < qs.length - 1) go(i + 1); else show(); };
       const show = () => {
-        const q = qs[i]; $('#q').innerHTML = `<p class="qn">Question ${i + 1} of ${qs.length}</p><div class="ask">${q.q}</div>${q.fig || ''}<div class="opts ${q.opts[0].startsWith('<svg') ? 'figs' : ''}">${q.opts.map((o, j) => `<button data-o="${j}" class="${a[i] === j ? 'on' : ''}"><b>${j + 1}</b><span>${o}</span></button>`).join('')}</div>`;
+        const q = qs[i]; $('#q').innerHTML = `<p class="qn">Question ${i + 1} of ${qs.length}</p>${q.ctx ? `<div class="psg">${q.ctx}</div>` : ''}<div class="ask">${q.q}</div>${q.fig || ''}<div class="opts ${q.opts[0].startsWith('<svg') ? 'figs' : ''}">${q.opts.map((o, j) => `<button data-o="${j}" class="${a[i] === j ? 'on' : ''}"><b>${j + 1}</b><span>${o}</span></button>`).join('')}</div>`;
         $('#qs').innerHTML = qs.map((_, j) => `<button data-i="${j}" class="${j === i ? 'at' : ''} ${a[j] !== null ? 'on' : ''}">${j + 1}</button>`).join('');
       };
       $('main', R).onclick = e => { const o = e.target.closest('[data-o]'), n = e.target.closest('[data-i]'); if (o) mark(+o.dataset.o); if (n) go(+n.dataset.i); };
@@ -46,14 +46,25 @@ async function quiz(name, qs, secs) {
 async function quizBack(name, qs, a, extra = '') {
   const bad = [...qs.keys()].filter(i => a[i] !== qs[i].ans);
   await phase({
-    name: name + ': review', body: `<h2>${qs.length - bad.length} of ${qs.length} correct</h2>${extra}<p>${bad.length ? 'Read why, then solve each one once more in your head.' : 'Nothing to correct.'}</p>${bad.map(i => {
-      const q = qs[i]; return `<article class="fix"><div class="ask">${q.q}</div>${q.fig || ''}<div class="opts done ${q.opts[0].startsWith('<svg') ? 'figs' : ''}">${q.opts.map((o, j) => `<div class="${j === q.ans ? 'right' : j === a[i] ? 'wrong' : ''}"><b>${j === q.ans ? '✓' : j === a[i] ? '✗' : ''}</b><span>${o}</span></div>`).join('')}</div><p>${a[i] === null ? '<b>Not answered.</b> ' : ''}${q.why}</p></article>`;
-    }).join('')}`
+    name: name + ': review', body: `<h2>${qs.length - bad.length} of ${qs.length} correct</h2>${extra}<p>${bad.length ? 'Read why, then solve each one once more in your head. Every question stays in your day\'s results.' : 'Nothing to correct.'}</p>${bad.map(i => `<article class="fix">${qView(qs[i], a[i])}</article>`).join('')}`
   });
 }
-const defQ = i => { const [q, ...o] = BANK.DEF[i], s = Rng(seedNow()).shuffle(o); return { d: i, q: esc(q), opts: s.map(esc), ans: s.indexOf(o[0]), why: `The answer is ${esc(o[0])}.` }; };
+// how often each type comes up in real booklets, per 50 questions (counted from DIPR-style sets); unlisted types count 1
+const OIR_W = { groupa: 9, figseries: 7, dict: 6, oddword: 5, figanalogy: 4, jumble: 4, analogy: 3, cubes: 2, twonext: 2, missdig: 2, digcount: 2, arith: 2, figclass: 2, series: 2, water: .5, spatial: .5, matrix: .5 };
+// one question with your answer marked; chosen is null when left, -1 when only "right" was kept
+const qView = (q, chosen) => `${q.ctx ? `<details class="psg"><summary>Passage</summary>${q.ctx}</details>` : ''}<div class="ask">${q.q}</div>${q.fig || ''}<div class="opts done ${q.opts[0].startsWith('<svg') ? 'figs' : ''}">${q.opts.map((o, j) => `<div class="${j === q.ans ? 'right' : j === chosen ? 'wrong' : ''}"><b>${j === q.ans ? '✓' : j === chosen ? '✗' : ''}</b><span>${o}</span></div>`).join('')}</div><p>${chosen === null ? '<b>Not answered.</b> ' : ''}${q.why}</p>`;
+const PACE = { oir: 20, eng: 60, gk: 60, def: 40, ca: 40, math: 72, num: 60, rma: 50 }; // seconds a question, as in the real papers
 const ahead = d => { const x = new Date(); x.setDate(x.getDate() + d); return today(x); };
-const noteWrong = q => { const w = q.g ? { g: q.g, seed: q.seed, lv: q.lv } : { d: q.d }; if (!S.wrong.some(x => x.g === w.g && x.seed === w.seed && x.d === w.d)) S.wrong.push({ ...w, due: ahead(1), hit: 0 }); };
+const refOf = w => w.r || (w.g ? `g:${w.g}:${w.seed}:${w.lv}` : 'd:' + w.d); // notebook entries from before the store existed
+const noteWrong = q => { if (!S.wrong.some(x => refOf(x) === q.ref)) S.wrong.push({ r: q.ref, due: ahead(1), hit: 0 }); };
+// scores any finished set of questions the same way, records it question by question and shows the review
+async function finish(k, name, qs, a, t, extra = {}, mark = 'cds') {
+  const rows = qs.map((q, i) => QB.row(q, a[i], t[i])), right = rows.filter(r => r[2]).length, left = a.filter(x => x === null).length, [m, cut] = MARKS[mark];
+  qs.forEach((q, i) => rows[i][2] || noteWrong(q));
+  const net = Math.round((right * m - (qs.length - right - left) * cut) * 10) / 10, rec = record(k, { ...extra, mark, q: rows, pc: Math.round(right / qs.length * 100), net, max: qs.length * m }), slow = t.filter(x => x > (PACE[extra.sec] || 45) * 2).length;
+  await quizBack(name, qs, a, `<p>${mark === 'ssb' ? '' : `Marks as in the exam: <b>${net} of ${rec.max}</b>, with ${left} left and ${qs.length - right - left} wrong. `}${slow ? `${plural(slow, 'question')} took more than twice the exam's time per question.` : ''}</p>`);
+  return rec;
+}
 
 function catStats() {
   const m = {}; for (const t of of('oir')) for (const [g, ok, s] of t.a) (m[g] ||= []).push([ok, s]);
@@ -79,23 +90,41 @@ const T = {
   },
 
   /* ---------- reasoning ---------- */
-  async oir({ n = 30, kind, weak }) {
+  async oir({ n = 30, kind, weak, full }) {
     const r = Rng(seedNow()), all = Object.keys(OIR.CATS).filter(g => !kind || OIR.CATS[g][1] === kind), pool = r.shuffle(weak ? weakCats(5) : all), lv = level(), name = NAME.oir;
-    const qs = r.shuffle(Array.from({ length: n }, (_, i) => OIR.make({ g: pool[i % pool.length], seed: seedNow(), lv: r() < .25 ? lv - 1 : lv })));
-    const { a, t } = await quiz(name, qs, n * 30), ok = qs.map((q, i) => +(a[i] === q.ans)), slow = t.filter(x => x > 60).length;
+    const sum = all.reduce((s, g) => s + (OIR_W[g] ?? 1), 0), pick = i => { if (weak) return pool[i % pool.length]; let x = r() * sum; for (const g of all) if ((x -= OIR_W[g] ?? 1) < 0) return g; return all[0]; };
+    const qs = r.shuffle(Array.from({ length: n }, (_, i) => OIR.make({ g: pick(i), seed: seedNow(), lv: r() < .25 ? lv - 1 : lv }))).map(q => ({ ...q, ref: `g:${q.g}:${q.seed}:${q.lv}`, topic: OIR.CATS[q.g][0] }));
+    if (full) await phase({ name, next: 'Start', body: `<h2>${n} questions, ${Math.round(n * PACE.oir / 60)} minutes</h2><p>As in the hall: no watch, no negative marking, and the booklet is taken away when time is up. Keep moving; leave nothing blank.</p>` });
+    const { a, t } = await quiz(name, qs, n * PACE.oir, full), ok = qs.map((q, i) => +(a[i] === q.ans)), slow = t.filter(x => x > 60).length;
     qs.forEach((q, i) => ok[i] || noteWrong(q));
-    record('oir', { a: qs.map((q, i) => [q.g, ok[i], Math.round(t[i]), q.seed, q.lv]), pc: Math.round(avg(ok) * 100) });
+    record('oir', { a: qs.map((q, i) => [q.g, ok[i], Math.round(t[i]), q.seed, q.lv, a[i]]), pc: Math.round(avg(ok) * 100) });
     await quizBack(name, qs, a, slow ? `<p><b>${plural(slow, 'question')} took more than a minute.</b> At the board that time belongs to the next question.</p>` : '');
   },
   async def({ n = 15 }) {
-    const qs = draw('def', BANK.DEF.length, n).map(defQ), { a } = await quiz(NAME.def, qs, n * 15), ok = qs.map((q, i) => a[i] === q.ans);
-    qs.forEach((q, i) => ok[i] || noteWrong(q)); record('def', { pc: pctOf(ok, x => x), of: n }); await quizBack(NAME.def, qs, a);
+    const qs = pickSec('def', n), { a, t } = await quiz(NAME.def, qs, n * PACE.def); await finish('def', NAME.def, qs, a, t, { sec: 'def' });
   },
   async mist({ n = 10 }) {
     const due = S.wrong.filter(w => w.due <= today()).slice(0, n); if (!due.length) return;
-    const qs = due.map(w => w.g ? OIR.make(w) : defQ(w.d)), { a } = await quiz(NAME.mist, qs, n * 40);
-    due.forEach((w, i) => { if (a[i] === qs[i].ans) { w.hit++; w.due = ahead(w.hit === 1 ? 3 : 7); } else { w.hit = 0; w.due = ahead(1); } });
-    S.wrong = S.wrong.filter(w => w.hit < 3); persist(); await quizBack(NAME.mist, qs, a, '<p>Three correct answers on different days remove a question from the notebook.</p>');
+    const keep = due.map(w => [w, QB.get(refOf(w))]).filter(x => x[1]), qs = keep.map(x => x[1]); if (!qs.length) return;
+    const { a, t } = await quiz(NAME.mist, qs, qs.length * 45);
+    keep.forEach(([w], i) => { w.r = refOf(w); if (a[i] === qs[i].ans) { w.hit++; w.due = ahead(w.hit === 1 ? 3 : 7); } else { w.hit = 0; w.due = ahead(1); } });
+    S.wrong = S.wrong.filter(w => w.hit < 3); persist();
+    const rows = qs.map((q, i) => QB.row(q, a[i], t[i])); record('mist', { q: rows, pc: Math.round(avg(rows.map(r => r[2])) * 100) });
+    await quizBack(NAME.mist, qs, a, '<p>Three correct answers on different days remove a question from the notebook.</p>');
+  },
+  /* ---------- written exams ---------- */
+  async exam({ sec, n = 20, mark = 'cds' }) {
+    const qs = pickSec(sec, n); if (!qs.length) { await phase({ name: SEC[sec], body: `<h2>No ${esc(SEC[sec])} questions yet</h2><p>Add your own under Practice, then this part will use them.</p>` }); return; }
+    const { a, t } = await quiz(SEC[sec], qs, Math.round(qs.reduce((s, q) => s + (PACE[secOf(q.ref)] || 60), 0))); await finish('exam', SEC[sec], qs, a, t, { sec }, mark);
+  },
+  async paper({ id, from = 0, n }) {
+    const p = QB.real.get(id); if (!p) return; const idx = usableQ(p).slice(from, n ? from + n : undefined), qs = idx.map(i => QB.get(`p:${id}:${i}`)).filter(Boolean);
+    const { a, t } = await quiz(p.name, qs, Math.round(qs.length * p.mins * 60 / p.total)); await finish('exam', p.name, qs, a, t, { sec: p.sec, paper: id, from }, p.mark);
+  },
+  // AFCAT order: general awareness, English, numerical ability, then reasoning and military aptitude
+  async mock({ n = 50 }) {
+    const qs = AFCAT_MIX.flatMap(([s, share]) => pickSec(s, Math.round(n * share))), name = NAME.mock;
+    if (!qs.length) return; const { a, t } = await quiz(name, qs, Math.round(qs.length * 72)); await finish('exam', name, qs, a, t, { sec: 'mock' }, 'afcat');
   },
 
   /* ---------- picture stories ---------- */

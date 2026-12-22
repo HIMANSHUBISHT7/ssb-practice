@@ -1,2 +1,4 @@
 # backups hold personal answers
 ssb-backup-*.json
+# real past papers: for personal study on this device only, never published
+private/

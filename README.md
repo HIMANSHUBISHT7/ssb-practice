@@ -1,12 +1,55 @@
-# Chest number: daily SSB practice
+# Chest number: daily SSB and written-exam practice
 
-An offline app for one hour of SSB practice a day: OIR, PP&DT, TAT, WAT, SRT, SDT, group discussion, group planning, Lecturette, obstacle planning, interview and conference. Physical tasks are not included.
+An offline app for daily practice in three parts. Take each part at any time of day, and in any order:
+
+| Part | Time | What it holds |
+|---|---|---|
+| Screening | about 30 min | Officer Intelligence Rating (OIR) and Picture Perception and Discussion Test (PP&DT), as on the first day at the board |
+| After screening in | about 30 min | TAT, WAT, SRT, SDT, group tasks, lecturette, interview and conference, one or two a day |
+| Written exams | about 60 min | CDS and AFCAT: English, general knowledge, maths, reasoning, defence and current affairs |
+
+Physical tasks are not included. A part you leave halfway waits for you.
 
 ## Start
 
 Download the folder and double-click `index.html` (Chrome or Edge). There is nothing to install and no internet is needed.
 
 On a phone, open https://himanshubisht7.github.io/ssb-practice/ in Chrome or Safari and add it to the home screen. After the first visit it also opens without internet.
+
+## Seeing how you did
+
+- **Today → Today's results, question by question:** every question of the day, with your answer, the right one and why. Tick "Show only wrong and left" to see just the mistakes.
+- **Progress → Day by day:** each day's percentage, with arrows against the last comparable day.
+- **Progress → Sections:** the last 7 days against the 7 before, seconds per question, and your weakest topic.
+
+## Where the questions come from
+
+- **Reasoning:** generated, 31 question types. Each test uses the types in about the proportions of the real OIR booklets.
+- **Maths:** generated, 44 CDS and AFCAT topics, weighted like the CDS paper.
+- **English, general knowledge, defence and current affairs:** 2,812 questions written for this app in the styles of recent papers. Current affairs cover January 2025 to December 2026.
+- **Real past papers:** these are not part of the website. See below.
+
+## Keeping it up to date
+
+Use Practice → Written exams → Your own questions to paste new questions from news or notes, in this form:
+
+```
+Q: Which city hosted ...?
+A) Pune
+B) Delhi
+C) Agra
+D) Goa
+Ans: B
+Why: ...
+```
+
+Your own questions come first in the next test of their section.
+
+## Real past papers
+
+Official CDS papers are UPSC's. They are kept for personal study only, in `private/` on this computer. That folder is never committed or published.
+
+On the laptop, opening `index.html` loads them by itself. On a phone, copy a file from `private/` to the phone, then use Practice → Load a past-papers file. The papers then stay on that phone.
 
 ## Your data
 
@@ -20,22 +63,31 @@ Put practice pictures in `pictures/` as `1.jpg`, `2.jpg` and so on. The app find
 
 | File | What it holds |
 |---|---|
-| `js/bank.js` | Words, situations, topics, interview questions, defence quiz |
+| `js/bank.js` | Words, situations, topics, interview questions |
 | `js/oir.js` | Reasoning question generator |
+| `js/math.js` | Maths question generator |
+| `js/qb.js` | Question store, written-exam marking, past papers and your own questions |
+| `js/qb-eng.js`, `js/qb-gk1.js`, `js/qb-gk2.js`, `js/qb-def.js` | English, general knowledge, defence and current-affairs questions |
 | `js/gto.js` | Planning exercises and obstacle courses |
 | `js/scenes.js` | Drawn pictures for PP&DT and TAT |
 | `js/core.js` | Saving, sound, microphone, timed exam room |
 | `js/mirror.js` | Compares what you write, say and do |
 | `js/tests.js` | Each exercise, step by step |
-| `js/app.js` | Daily plan and pages |
+| `js/app.js` | Daily plans and pages |
 | `sw.js`, `app.webmanifest` | Offline use and home-screen icon for the web version |
 
 ## After changing the code
 
-Run `node check.js`. It checks the generated questions, planning exercises, obstacle courses and the list of files kept for offline use. A new file that the page loads must be added to the list in `sw.js`.
+Run `node check.js`. It checks:
+- the generated reasoning and maths questions;
+- every question in the banks;
+- the planning exercises and obstacle courses;
+- the list of files kept for offline use.
+
+A new file that the page loads must be added to the list in `sw.js`.
 
 ## Good to know
 
 - The app does not score personality or predict selection.
-- The defence quiz and board timings have not been checked against official sources.
+- Exam patterns and current affairs change. Check the latest notice on upsc.gov.in and afcat.cdac.in.
 - The fonts (Hind, Khand) are under the SIL Open Font License, see `fonts/OFL.txt`.

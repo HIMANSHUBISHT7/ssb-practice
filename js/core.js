@@ -10,12 +10,14 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
 
 /* ---------- saved data: everything stays in this browser ---------- */
 const KEY = 'ssb.v1';
-const FRESH = () => ({ v: 1, ready: false, set: { level: 1, target: 12, strict: false, paper: false, sound: true, board: '' }, sessions: [], tries: [], wrong: [], piq: {}, seen: {}, cur: null, saved: '' });
+const FRESH = () => ({ v: 1, ready: false, set: { level: 1, target: 12, strict: false, paper: false, sound: true, board: '', exams: ['cds', 'afcat'] }, sessions: [], tries: [], wrong: [], piq: {}, seen: {}, cur: {}, mine: [], saved: '' });
+// fills in what older saves and backups lack; a part-finished hour from before the three blocks starts again
+const fit = o => ({ ...FRESH(), ...o, set: { ...FRESH().set, ...o.set }, cur: o.cur && !o.cur.steps ? o.cur : {}, mine: Array.isArray(o.mine) ? o.mine : [] });
 const usable = o => o && typeof o === 'object' && ['sessions', 'tries', 'wrong'].every(k => Array.isArray(o[k])) && o.tries.every(t => t && typeof t.k === 'string');
 let S = load();
 function load() {
   const raw = localStorage.getItem(KEY); if (!raw) return FRESH();
-  try { const o = JSON.parse(raw); if (usable(o)) return { ...FRESH(), ...o, set: { ...FRESH().set, ...o.set } }; } catch { }
+  try { const o = JSON.parse(raw); if (usable(o)) return fit(o); } catch { }
   localStorage.setItem(KEY + '.unreadable', raw); // never overwrite what we could not read
   return FRESH();
 }
@@ -98,11 +100,11 @@ function phase(o) {
   return new Promise((res, rej) => {
     const R = $('#room'), t0 = performance.now(); let end = o.secs ? t0 + o.secs * 1000 : 0, paused = 0, rung = false, over = false;
     R.className = o.hall ? 'hall' : '';
-    R.innerHTML = `<header><b>${esc(o.name)}</b><span class="step">${esc(Room.title)}</span>${o.secs ? '<output class="clock" id="clock"></output>' : ''}${o.secs && !S.set.strict ? '<button id="pause" class="ghost">Pause</button>' : ''}<button id="leave" class="ghost">Leave</button></header>${o.secs ? '<div class="bar"><i id="bar"></i></div>' : ''}<main tabindex="-1" class="${o.wide ? 'wide' : ''}">${o.body}</main>${o.next === null ? '' : `<footer><button id="next" class="${o.soft ? 'ghost' : 'go'}">${esc(o.next || 'Continue')}</button>${o.foot || ''}</footer>`}`;
+    R.innerHTML = `<header><b>${esc(o.name)}</b><span class="step">${esc(Room.title)}</span>${o.secs && !o.blind ? '<output class="clock" id="clock"></output>' : ''}${o.secs && !S.set.strict ? '<button id="pause" class="ghost">Pause</button>' : ''}<button id="leave" class="ghost">Leave</button></header>${o.secs && !o.blind ? '<div class="bar"><i id="bar"></i></div>' : ''}<main tabindex="-1" class="${o.wide ? 'wide' : ''}">${o.body}</main>${o.next === null ? '' : `<footer><button id="next" class="${o.soft ? 'ghost' : 'go'}">${esc(o.next || 'Continue')}</button>${o.foot || ''}</footer>`}`;
     const done = by => { if (over || (by === 'you' && o.sure?.() && !confirm(o.sure()))) return; stop(); const f = {}; $$('[name]', R).forEach(e => { if (e.type === 'checkbox') (f[e.name] ||= []).push(...(e.checked ? [e.value] : [])); else if (e.type === 'radio') { if (e.checked) f[e.name] = e.value; } else f[e.name] = e.value.trim(); }); res({ ...f, by, used: Math.round((performance.now() - t0) / 1000) }); };
     const tick = () => {
-      if (paused || !end) return; const left = Math.max(0, (end - performance.now()) / 1000), c = $('#clock'); if (!c) return;
-      c.textContent = mmss(Math.ceil(left)); c.classList.toggle('low', left < Math.min(30, o.secs / 4)); $('#bar').style.transform = `scaleX(${left / o.secs})`;
+      if (paused || !end) return; const left = Math.max(0, (end - performance.now()) / 1000), c = $('#clock'); if (!$('#room main')) return;
+      if (c) { c.textContent = mmss(Math.ceil(left)); c.classList.toggle('low', left < Math.min(30, o.secs / 4)); $('#bar').style.transform = `scaleX(${left / o.secs})`; } // no clock in a hall without watches
       if (o.bellAt && !rung && left <= o.secs - o.bellAt) { rung = true; beep(990, .5); }
       if (left <= 0) done('time');
     };

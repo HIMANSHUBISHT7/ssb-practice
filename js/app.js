@@ -1,50 +1,67 @@
-/* ---------- the daily hour ---------- */
-const THEME = ['Reasoning', 'Picture stories', 'Words and situations', 'Self and interview', 'Group tasks', 'Speaking', 'Full mock'];
-const BOARD = ['Screening day', 'Psychology day', 'Group testing, first day', 'Group testing, second day', 'Interview and conference', 'Weak spots', 'Weak spots'];
-const MIN = { brief: () => 2, mist: () => 4, oir: o => o.n * .7, def: o => o.n * .4 + 1, ppdt: () => 10, tat: o => o.n * 5.7, wat: o => o.n / 4 + 4, srt: o => o.n / 2 + 5, sdt: () => 18, piq: () => 10, int: o => o.n * 2.5 + 2, ciq: () => 6, gd: () => 11, gpe: () => 24, pgt: () => 6, lect: () => 8, news: () => 7, conf: () => 8, week: () => 5, journal: () => 4 };
-const isBoard = n => n <= totalDays() && n > totalDays() - (S.set.target === 12 ? 14 : 7);
-const themeOf = n => (isBoard(n) ? BOARD : THEME)[(n - 1) % 7];
+/* ---------- three blocks a day, each started and resumed on its own ---------- */
+const BLOCK = { scr: ['Screening', 'Reasoning and picture perception, as on the first day at the board.'], st2: ['After screening in', 'Psychology, group tasks and interview, one or two tests a day.'], exam: ['Written exams', 'CDS and AFCAT papers, in parts you can take at different times.'] };
+const ST2 = ['tat', 'wat', 'srt', 'sdt', 'gd', 'gpe', 'pgt', 'lect', 'int', 'ciq', 'conf', 'piq', 'journal'];
+const MIN = { brief: () => 2, mist: () => 5, oir: o => o.n * .4 + (o.full ? 1 : 0), def: o => o.n * .4 + 1, ppdt: () => 10, tat: o => o.n * 5.7, wat: o => o.n / 4 + 4, srt: o => o.n / 2 + 5, sdt: () => 18, piq: () => 10, int: o => o.n * 2.5 + 2, ciq: () => 6, gd: () => 11, gpe: () => 24, pgt: () => 6, lect: () => 8, news: () => 7, conf: () => 8, week: () => 5, journal: () => 4, exam: o => o.n * (PACE[o.sec] || 60) / 60 + 3, mock: o => o.n * 1.2 + 4, paper: o => { const p = QB.real.get(o.id); return p ? o.n * p.mins / p.total + 3 : 30; } };
+const blockN = b => S.sessions.filter(s => s.b === b).length + 1;
+const blocks = () => Object.keys(BLOCK).filter(b => b !== 'exam' || S.set.exams.length);
 
 function weakKinds() {
   const all = [['oir', { n: 24, weak: 1 }], ['ppdt'], ['tat', { n: 3 }], ['wat', { n: 40 }], ['srt', { n: 20 }], ['gd'], ['gpe'], ['pgt', { kind: 'Command Task' }], ['lect'], ['int', { n: 5 }], ['ciq']];
   const sc = k => { const l = of(k).filter(t => t.pc !== undefined).slice(-3); return l.length ? avg(l.map(t => t.pc)) : 0; };
   return all.map(x => [x, sc(x[0])]).sort((a, b) => a[1] - b[1]);
 }
-function plan(n) {
-  const w = progWeek(n), lv = Math.min(3, (w <= 2 ? 1 : w <= 6 ? 2 : 3) + S.set.level - 1), by = (a, b, c) => [a, b, c][lv - 1], d = (n - 1) % 7;
-  const tell = (...k) => S.set.strict || w > 4 ? [] : k.map(k => ['brief', { k }]), due = S.wrong.some(x => x.due <= today()) ? [['mist', { n: 10 }]] : [];
-  const weak = () => { const out = []; let m = 0; for (const [[k, o = {}]] of weakKinds()) { const t = MIN[k](o); if (m + t <= 54) { out.push([k, o]); m += t; } } return out; };
-  const p = isBoard(n) ? [
-    () => [['oir', { n: 24, kind: 'v' }], ['oir', { n: 24, kind: 'n' }], ['ppdt'], ['ppdt']],
-    () => [['tat', { n: 4, blank: 1 }], ['wat', { n: 60 }], ['srt', { n: 20 }]],
-    () => [['gd'], ['gd'], ['gpe'], ['lect']],
-    () => [['pgt', { kind: 'Progressive Group Task' }], ['pgt', { kind: 'Half Group Task' }], ['lect'], ['pgt', { kind: 'Command Task' }], ['pgt', { kind: 'Final Group Task' }], ['sdt']],
-    () => [['ciq'], ['int', { n: 14 }], ['conf', { n: 4 }]],
-    weak, () => n === totalDays() ? [['conf', { n: 4 }], ['week'], ...weak().slice(0, 3)] : weak()
-  ][d]() : [
-    () => [...tell('oir'), ...due, ['oir', { n: 30 }], ['def', { n: 12 }], ['oir', { n: due.length ? 20 : 26, weak: 1 }]],
-    () => [...tell('ppdt'), ['ppdt'], ['ppdt'], ...tell('tat'), ['tat', { n: 5 }]],
-    () => [...tell('wat'), ['wat', { n: by(50, 60, 60) }], ...tell('srt'), ['srt', { n: by(40, 40, 50) }], ...(lv < 3 ? due : [])],
-    () => w === 1 && !S.piq.town ? [['piq'], ...tell('sdt'), ['sdt'], ...tell('int'), ['int', { n: 5 }], ['ciq']] : [['sdt'], ...tell('ciq'), ['ciq'], ...tell('int'), ['int', { n: 10 }]],
-    () => [...tell('gd'), ['gd'], ...tell('gpe'), ['gpe'], ...tell('pgt'), ['pgt', { kind: 'Progressive Group Task' }], ['pgt', { kind: lv > 1 ? 'Command Task' : 'Half Group Task' }]],
-    () => [...tell('lect'), ['lect'], ['news'], ['lect'], ['def', { n: 15 }], ['gd'], ...(w > 4 ? [['lect']] : [])],
-    () => [['oir', { n: 20 }], ['ppdt'], ['wat', { n: 20 }], ['srt', { n: 10 }], ['lect'], ['week']]
-  ][d]();
-  return [...p, ['journal']].map(([k, o = {}]) => ({ k, o, m: Math.round(MIN[k](o)) }));
+const examSecs = () => { const x = S.set.exams; return [...new Set([...(x.length ? ['eng', 'gk', 'def', 'ca'] : []), ...(x.includes('cds') ? ['math'] : []), ...(x.includes('afcat') ? ['num', 'rma'] : [])])]; };
+const secAcc = sec => { const r = of('exam', 'def').slice(-30).flatMap(rowsOf).filter(x => secOf(x[0]) === sec).slice(-60); return r.length ? avg(r.map(x => x[2])) : .5; };
+function examPlan(d, n) {
+  const x = S.set.exams, cds = x.includes('cds'), af = x.includes('afcat'), wk = Math.ceil(n / 7), E = (sec, n, mark = 'cds') => ['exam', { sec, n, mark }];
+  const maths = cds ? E('math', 20) : af ? E('num', 20, 'afcat') : E('gk', 20), reason = af ? E('rma', 30, 'afcat') : E('def', 20), due = S.wrong.some(w => w.due <= today()) ? [['mist', { n: 10 }]] : [];
+  const long = af && (!cds || wk % 2) ? ['mock', { n: 50 }] : cds ? E('math', 45) : E('gk', 55), weakest = examSecs().sort((a, b) => secAcc(a) - secAcc(b))[0];
+  return [[maths, E('eng', 30)], [E('gk', 30), reason], [E('eng', 30), maths], [long], [...due, E('gk', 30), maths], [E('eng', 30), E('ca', 20), E('def', 15)], [...due, nextPaper() || E(weakest, 40, ['num', 'rma'].includes(weakest) ? 'afcat' : 'cds')]][d];
 }
-const labelOf = s => s.k === 'brief' ? 'How it works: ' + NAME[s.o.k] : s.o.kind && s.k === 'pgt' ? s.o.kind : NAME[s.k] + (s.o.n && !['int', 'conf', 'mist'].includes(s.k) ? `, ${s.o.n}` : '') + (s.o.weak ? ' from weak areas' : '');
+// the next 40 questions of a real paper for a section you prepare for, oldest untried part first
+function nextPaper() {
+  const ok = new Set(examSecs()), done = new Set(of('exam').filter(t => t.paper).map(t => t.paper + ':' + (t.from || 0)));
+  for (const p of [...QB.real.values()].filter(p => ok.has(p.sec)).sort((a, b) => b.year - a.year)) for (let from = 0; from < usableQ(p).length; from += 40) if (!done.has(p.id + ':' + from)) return ['paper', { id: p.id, from, n: Math.min(40, usableQ(p).length - from) }];
+}
+function plan(b, n) {
+  const w = progWeek(n), lv = Math.min(3, (w <= 2 ? 1 : w <= 6 ? 2 : 3) + S.set.level - 1), d = (n - 1) % 7;
+  const tell = (...k) => S.set.strict || w > 4 ? [] : k.map(k => ['brief', { k }]), due = S.wrong.some(x => x.due <= today()) ? [['mist', { n: 10 }]] : [];
+  const p = b === 'exam' ? examPlan(d, n) : {
+    // real booklets: about 40-55 questions in 15-20 minutes each, two of them, then the picture
+    scr: [
+      () => [...tell('oir'), ['oir', { n: 50 }], ...tell('ppdt'), ['ppdt']],
+      () => [['oir', { n: 35, kind: 'v' }], ['oir', { n: 20, weak: 1 }], ...due],
+      () => [['oir', { n: 50 }], ['ppdt']],
+      () => [['oir', { n: 36, full: 1 }], ['oir', { n: 36, full: 1 }]],
+      () => [...due, ['oir', { n: 35, kind: 'n' }], ['ppdt']],
+      () => [['oir', { n: 50 }], ['ppdt']],
+      () => [['oir', { n: 45, full: 1 }], ['ppdt']]
+    ],
+    st2: [
+      () => [...tell('tat'), ['tat', { n: 3 }], ...tell('wat'), ['wat', { n: 40 }]],
+      () => [...tell('srt'), ['srt', { n: 20 }], ...tell('int'), ['int', { n: 5 }]],
+      () => [['wat', { n: 60 }], ['srt', { n: 15 }]],
+      () => [...tell('gpe'), ['gpe'], ['pgt', { kind: lv > 1 ? 'Command Task' : 'Progressive Group Task' }]],
+      () => w === 1 && !S.piq.town ? [['piq'], ['sdt']] : [...tell('sdt'), ['sdt'], ['ciq'], ['journal']],
+      () => [...tell('gd'), ['gd'], ...tell('lect'), ['lect'], ['pgt', { kind: 'Half Group Task' }], ['journal']],
+      () => [['tat', { n: 4, blank: 1 }], ['conf', { n: 3 }]]
+    ]
+  }[b][d]();
+  return p.map(([k, o = {}]) => ({ k, o, m: Math.round(MIN[k](o)) }));
+}
+const labelOf = s => s.k === 'brief' ? 'How it works: ' + NAME[s.o.k] : s.k === 'paper' ? `${QB.real.get(s.o.id)?.name || 'Past paper'}, ${s.o.n}` : s.k === 'exam' ? `${SEC[s.o.sec]}, ${s.o.n}` : s.k === 'pgt' && s.o.kind ? s.o.kind : NAME[s.k] + ({ v: ', verbal', n: ', non-verbal' }[s.o.kind] || '') + (s.o.n && !['int', 'conf', 'mist'].includes(s.k) ? `, ${s.o.n}` : '') + (s.o.weak ? ' from weak areas' : '') + (s.o.full ? ', full test' : '');
 
-async function runHour() {
-  const n = dayNow(); if (S.cur?.n !== n) S.cur = { n, i: 0, used: 0, steps: plan(n) }; persist();
-  const ok = await enter(`Chest No. ${n}`, async () => {
+async function runBlock(b) {
+  const n = blockN(b); if (S.cur[b]?.n !== n) S.cur[b] = { n, i: 0, used: 0, steps: plan(b, n) }; const cur = S.cur[b]; persist();
+  const ok = await enter(`${BLOCK[b][0]} ${n}`, async () => {
     Room.n = n;
-    while (S.cur.i < S.cur.steps.length) {
-      const s = S.cur.steps[S.cur.i], t0 = Date.now(); Room.title = `Part ${S.cur.i + 1} of ${S.cur.steps.length}`;
-      await T[s.k](s.o); S.cur.used += Math.min((Date.now() - t0) / 1000, s.m * 120); S.cur.i++; persist();
+    while (cur.i < cur.steps.length) {
+      const s = cur.steps[cur.i], t0 = Date.now(); Room.title = `Part ${cur.i + 1} of ${cur.steps.length}`;
+      await T[s.k](s.o); cur.used += Math.min((Date.now() - t0) / 1000, s.m * 120); cur.i++; persist();
     }
-    S.sessions.push({ n, on: today(), mins: Math.max(1, Math.round(S.cur.used / 60)) }); S.cur = null; persist(); bell();
+    S.sessions.push({ n, b, on: today(), mins: Math.max(1, Math.round(cur.used / 60)) }); delete S.cur[b]; persist(); bell();
   });
-  if (ok) toast(`No. ${n} is done.`);
+  if (ok) toast(`${BLOCK[b][0]} is done for today.`);
 }
 const free = (k, o = {}) => enter('Free practice', async () => { if (!S.set.strict && BANK.BRIEF[k] && !of(k).length) await T.brief({ k }); await T[k](o); });
 
@@ -53,30 +70,36 @@ const bib = n => { const s = String(n); return `<svg class="bib" viewBox="0 0 32
 const go = h => location.hash = h;
 
 function streak() { const days = new Set(S.sessions.map(s => s.on)); let k = 0, d = days.has(today()) ? 0 : -1; while (days.has(ahead(d - k))) k++; return k; }
-const setupForm = () => `<fieldset class="set"><legend>Where you stand</legend>${radios('level', [[1, 'Starting from zero'], [2, 'I know some tests'], [3, 'I practise already']], S.set.level - 1)}</fieldset><fieldset class="set"><legend>How long is the programme?</legend>${radios('target', [[4, '4 weeks'], [8, '8 weeks'], [12, '12 weeks']], [4, 8, 12].indexOf(S.set.target))}</fieldset><fieldset class="set"><legend>How strict?</legend>${radios('strict', [[0, 'Explain, then test'], [1, 'Board conditions: no explanations, no pause']], +S.set.strict)}</fieldset><fieldset class="set"><legend>How do you write?</legend>${radios('paper', [[0, 'I type'], [1, 'On paper, as at the board']], +S.set.paper)}</fieldset><fieldset class="set"><legend>Sound and voices</legend>${radios('sound', [[1, 'On'], [0, 'Off']], +!S.set.sound)}</fieldset>${field('board', 'Date of your SSB, if you have one', { type: 'date', val: S.set.board })}`;
+const setupForm = () => `<fieldset class="set"><legend>Where you stand</legend>${radios('level', [[1, 'Starting from zero'], [2, 'I know some tests'], [3, 'I practise already']], S.set.level - 1)}</fieldset><fieldset class="set"><legend>How long is the programme?</legend>${radios('target', [[4, '4 weeks'], [8, '8 weeks'], [12, '12 weeks']], [4, 8, 12].indexOf(S.set.target))}</fieldset><fieldset class="set"><legend>How strict?</legend>${radios('strict', [[0, 'Explain, then test'], [1, 'Board conditions: no explanations, no pause']], +S.set.strict)}</fieldset><fieldset class="set"><legend>How do you write?</legend>${radios('paper', [[0, 'I type'], [1, 'On paper, as at the board']], +S.set.paper)}</fieldset><fieldset class="set"><legend>Sound and voices</legend>${radios('sound', [[1, 'On'], [0, 'Off']], +!S.set.sound)}</fieldset><fieldset class="set"><legend>Written exams you are preparing for</legend><fieldset class="chips">${[['cds', 'CDS: IMA, INA, AFA'], ['ota', 'CDS: OTA'], ['afcat', 'AFCAT']].map(([v, l]) => `<label><input type="checkbox" name="exams" value="${v}" ${S.set.exams.includes(v) ? 'checked' : ''}><span>${l}</span></label>`).join('')}</fieldset></fieldset>${field('board', 'Date of your SSB, if you have one', { type: 'date', val: S.set.board })}`;
 function readSetup(root) {
   const v = n => $(`[name="${n}"]:checked`, root)?.value; const target = +v('target');
-  Object.assign(S.set, { level: +v('level'), target, strict: v('strict') === '1', paper: v('paper') === '1', sound: v('sound') === '1', board: $('[name="board"]', root).value }); S.ready = true;
-  if (S.cur && !S.cur.i) S.cur = null; persist();
+  Object.assign(S.set, { level: +v('level'), target, strict: v('strict') === '1', paper: v('paper') === '1', sound: v('sound') === '1', board: $('[name="board"]', root).value, exams: $$('[name="exams"]:checked', root).map(e => e.value) }); S.ready = true;
+  for (const b in S.cur) if (!S.cur[b].i) delete S.cur[b]; persist(); // plans not yet started follow the new settings
 }
 
 const PAGE = {
   today() {
-    const n = dayNow(), N = totalDays(), cur = S.cur?.n === n && S.cur.i ? S.cur : null, steps = cur ? S.cur.steps : plan(n), mins = steps.slice(cur?.i || 0).reduce((t, s) => t + s.m, 0), rest = S.sessions.some(s => s.on === today()) && !cur;
-    const left = S.set.board ? Math.round((new Date(S.set.board + 'T00:00') - new Date(today() + 'T00:00')) / 864e5) : -1, th = thoughts().length, sp = of('lect', 'gd', 'int', 'ciq', 'conf').length, dd = of('journal').filter(t => t.deed).length, weak = weakKinds().filter(x => of(x[0][0]).length).slice(0, 3);
-    if (!S.ready) return `<section class="hero"><div class="lead"><h1>Your number is ready</h1><p>One hour a day. Every SSB test that can be practised at a desk, in the order you will meet it. Nothing leaves this device.</p><form id="setup">${setupForm()}<button class="go">Pin the number on</button></form></div><div class="flag">${bib(1)}</div></section>`;
-    const word = !weak.length ? 'Finish your first tests and the weakest ones will be listed here.' : '';
-    return `<section class="hero"><div class="lead"><h1>${rest ? `No. ${n - 1} is done` : esc(themeOf(n))}</h1><p>${rest ? `Today's hour is finished. Tomorrow you wear No. ${n}: ${esc(themeOf(n).toLowerCase())}.` : `Session ${n}${n <= N ? ` of ${N}` : ', beyond the programme'}. ${cur ? `You stopped at part ${cur.i + 1}. About ${mins} minutes are left.` : `About ${mins} minutes.`}`}${left >= 0 ? ` Your board is ${left ? `in ${plural(left, 'day')}` : 'today'}.` : ''}</p>
-      <ol class="hour" aria-label="Parts of the hour">${steps.map((s, i) => `<li style="flex-grow:${s.m}" class="${cur && i < cur.i ? 'done' : ''}"><span>${esc(labelOf(s))}</span><b>${s.m}<small> min</small></b></li>`).join('')}</ol>
-      <button class="${rest ? 'quiet' : 'go'} big" data-do="hour">${cur ? 'Continue the hour' : rest ? `Wear No. ${n} now` : 'Begin the hour'}</button></div><div class="flag">${bib(rest ? n - 1 : n)}</div></section>
-      <section class="band"><h2>${S.sessions.length ? `${S.sessions.length} of ${N} numbers worn` : `${N} numbers to wear`}</h2><p>A missed day skips nothing. The next number waits until you come back${streak() > 1 ? `, and right now you are on ${streak()} days in a row` : ''}.</p>${roster()}</section>
+    if (!S.ready) return `<section class="hero"><div class="lead"><h1>Your number is ready</h1><p>Three parts a day: screening, the tests after screening in, and the written exams. Take them in any order, at any time. Nothing leaves this device.</p><form id="setup">${setupForm()}<button class="go">Pin the number on</button></form></div><div class="flag">${bib(1)}</div></section>`;
+    const n = dayNow(), N = totalDays(), bs = blocks(), doneToday = b => S.sessions.some(s => s.b === b && s.on === today()), all = bs.every(doneToday);
+    const left = S.set.board ? Math.round((new Date(S.set.board + 'T00:00') - new Date(today() + 'T00:00')) / 864e5) : -1, th = thoughts().length, sp = of('lect', 'gd', 'int', 'ciq', 'conf').length, dd = of('journal').filter(t => t.deed).length;
+    const weak = [...weakKinds().filter(x => of(x[0][0]).length).slice(0, 2).map(([[k, o = {}], v]) => [NAME[k], v, k, o]), ...examSecs().map(s => [s, Object.entries(topicStats(s)).filter(x => x[1].n >= 8).sort((a, b) => a[1].acc - b[1].acc)[0]]).filter(x => x[1]).sort((a, b) => a[1][1].acc - b[1][1].acc).slice(0, 2).map(([s, [tp, v]]) => [`${SEC[s]}: ${tp}`, v.acc * 100, 'exam', { sec: s, n: 15, mark: ['num', 'rma'].includes(s) ? 'afcat' : 'cds' }])];
+    const card = b => {
+      const cur = S.cur[b], steps = cur ? cur.steps : plan(b, blockN(b)), done = doneToday(b), mins = steps.slice(cur?.i || 0).reduce((t, s) => t + s.m, 0);
+      return `<article class="block ${done && !cur ? 'done' : ''}"><h2>${BLOCK[b][0]}</h2><p>${done && !cur ? '<b>Done today.</b> The next session is ready whenever you want more.' : esc(BLOCK[b][1])}</p><ol class="parts">${steps.map((s, i) => `<li class="${cur && i < cur.i ? 'done' : ''}"><span>${esc(labelOf(s))}</span><b>${s.m}<small> min</small></b></li>`).join('')}</ol><div class="row"><button class="${done && !cur ? 'ghost' : 'go'}" data-block="${b}">${cur ? `Continue at part ${cur.i + 1}` : done ? 'Do the next session' : 'Begin'}</button><small>Session ${blockN(b)} of ${N}, about ${mins} min</small></div></article>`;
+    };
+    return `<section class="hero"><div class="lead"><h1>${all ? `Day ${n} is done` : `Day ${n}`}</h1><p>${all ? `Every part is finished. Tomorrow is day ${n + 1}.` : 'Three parts. Take them in any order, at any time of the day. A part you leave halfway waits for you.'}${left >= 0 ? ` Your board is ${left ? `in ${plural(left, 'day')}` : 'today'}.` : ''}</p><p><a class="btn quiet" href="#day/${today()}">Today's results, question by question</a></p></div><div class="flag">${bib(n)}</div></section>
+      <section class="band blocks">${bs.map(card).join('')}</section>
+      <section class="band"><h2>${N} sessions in each part</h2><p>Each part moves on only when you finish a session, so a missed day skips nothing${streak() > 1 ? `. You have practised ${streak()} days in a row` : ''}.</p>${roster()}</section>
       <section class="strands"><a href="#mirror" class="t"><h2>Thought <span lang="hi">मनसा</span></h2><p>The psychologist reads what you write.</p><b>${th}</b><small>answers written</small></a><a href="#mirror" class="w"><h2>Word <span lang="hi">वाचा</span></h2><p>The interviewing officer hears what you say.</p><b>${sp}</b><small>times you spoke</small></a><a href="#mirror" class="d"><h2>Deed <span lang="hi">कर्मणा</span></h2><p>The GTO watches what you do.</p><b>${dd}</b><small>real deeds noted</small></a></section>
-      <section class="band two"><div><h2>Needs work</h2>${word ? `<p>${word}</p>` : `<ul class="plain">${weak.map(([[k, o = {}], v]) => `<li><div><b>${esc(NAME[k])}</b><small>${Math.round(v)}% on what can be counted, last three tries</small></div><button class="ghost" data-k="${k}" data-o="${esc(JSON.stringify(o))}">Practise</button></li>`).join('')}</ul>`}</div><div><h2>What the Mirror says</h2>${insights().slice(0, 2).map(x => `<p><b>${esc(x[0])}.</b> ${esc(x[1])}</p>`).join('') || '<p>It compares what you write, what you say and what you do. It needs about twenty written answers before it can speak.</p>'}<p>${S.tries.length ? `Last backup: ${S.saved ? nice(S.saved) : 'never'}. <button class="link" data-do="backup">Download a backup</button>` : ''}</p></div></section>`;
+      <section class="band two"><div><h2>Needs work</h2>${weak.length ? `<ul class="plain">${weak.map(([l, v, k, o]) => `<li><div><b>${esc(l)}</b><small>${Math.round(v)}% on what can be counted, recent tries</small></div><button class="ghost" data-k="${k}" data-o="${esc(JSON.stringify(o))}">Practise</button></li>`).join('')}</ul>` : '<p>Finish your first tests and the weakest areas will be listed here.</p>'}</div><div><h2>What the Mirror says</h2>${insights().slice(0, 2).map(x => `<p><b>${esc(x[0])}.</b> ${esc(x[1])}</p>`).join('') || '<p>It compares what you write, what you say and what you do. It needs about twenty written answers before it can speak.</p>'}<p>${S.tries.length ? `Last backup: ${S.saved ? nice(S.saved) : 'never'}. <button class="link" data-do="backup">Download a backup</button>` : ''}</p></div></section>`;
   },
 
   practice() {
     const RANGE = [['Day 1: screening', [['oir', [['20 questions', { n: 20 }], ['Weak areas', { n: 20, weak: 1 }], ['Full 50', { n: 50 }]]], ['ppdt', [['One picture', {}]]]]], ['Day 2: psychology', [['tat', [['3 pictures', { n: 3 }], ['Full 12, last one blank', { n: 12, blank: 1 }]]], ['wat', [['20 words', { n: 20 }], ['Full 60', { n: 60 }]]], ['srt', [['15 situations', { n: 15 }], ['Full 60', { n: 60 }]]], ['sdt', [['15 minutes', {}]]]]], ['Days 3 and 4: group testing', [['gd', [['One discussion', {}]]], ['gpe', [['One plan', {}]]], ['pgt', ['Progressive Group Task', 'Half Group Task', 'Command Task', 'Final Group Task'].map(k => [k, { kind: k }])], ['lect', [['One topic', {}]]]]], ['Day 5: interview and conference', [['int', [['5 questions', { n: 5 }], ['12 questions', { n: 12 }]]], ['ciq', [['One chain', {}]]], ['conf', [['4 questions', { n: 4 }]]]]], ['Around the tests', [['def', [['15 questions', { n: 15 }]]], ['news', [['One item', {}]]], ['mist', [[`${S.wrong.filter(w => w.due <= today()).length} due`, { n: 20 }]]], ['journal', [['Write', {}]]]]]];
-    return `<section class="band"><h1>Practice any test</h1><p>Free practice counts in your progress but does not use up a chest number. The group obstacle race and the individual obstacles are physical, so they are not here.</p>${RANGE.map(([h, l]) => `<h2>${h}</h2><ul class="plain">${l.map(([k, b]) => `<li><div><b>${esc(NAME[k])}</b><small>${esc(BANK.BRIEF[k]?.[0] || { def: 'Ranks, awards, operations and equipment.', mist: 'Questions you got wrong, returning until you know them.', journal: 'One real deed a day. The interviewer will ask about it.' }[k])}</small></div><div class="row">${b.map(([t, o]) => `<button class="ghost" data-k="${k}" data-o="${esc(JSON.stringify(o))}" ${t === '0 due' ? 'disabled' : ''}>${esc(t)}</button>`).join('')}</div></li>`).join('')}</ul>`).join('')}</section>`;
+    const count = s => ({ oir: 'endless', math: 'endless', num: 'endless', rma: 'endless' })[s] || plural([...QB.items.values()].filter(x => x.sec === s).length + S.mine.filter(x => x.sec === s).length + (s === 'def' ? BANK.DEF.length : 0), 'question');
+    const EX = [['eng', [10, 30, 120]], ['gk', [10, 30, 120]], ['math', [10, 25, 100]], ['num', [10, 20]], ['rma', [10, 30]], ['def', [15, 30]], ['ca', [15, 30]]];
+    const written = `<h2>Written exams</h2><ul class="plain">${EX.map(([s, l]) => `<li><div><b>${SEC[s]}</b><small>${count(s)}${['num', 'rma'].includes(s) ? ', AFCAT' : s === 'math' ? ', CDS' : ''}</small></div><div class="row">${l.map(n => `<button class="ghost" data-k="exam" data-o="${esc(JSON.stringify({ sec: s, n, mark: ['num', 'rma'].includes(s) ? 'afcat' : 'cds' }))}">${n >= 100 ? `Full paper, ${n}` : `${n} questions`}</button>`).join('')}</div></li>`).join('')}<li><div><b>${NAME.mock}</b><small>All four AFCAT sections in the real order, +3 and −1 marking</small></div><div class="row"><button class="ghost" data-k="mock" data-o='{"n":50}'>Half, 50 in 60 min</button><button class="ghost" data-k="mock" data-o='{"n":100}'>Full, 100 in 120 min</button></div></li>${pastPapers()}<li><div><b>Your own questions</b><small>${plural(S.mine.length, 'question')} added from news and notes</small></div><a class="btn ghost" href="#mine">Add or see them</a></li></ul>`;
+    return `<section class="band"><h1>Practice any test</h1><p>Free practice counts in your progress but does not use up a chest number. The group obstacle race and the individual obstacles are physical, so they are not here.</p>${RANGE.map(([h, l]) => `<h2>${h}</h2><ul class="plain">${l.map(([k, b]) => `<li><div><b>${esc(NAME[k])}</b><small>${esc(BANK.BRIEF[k]?.[0] || { def: 'Ranks, awards, operations and equipment.', mist: 'Questions you got wrong, returning until you know them.', journal: 'One real deed a day. The interviewer will ask about it.' }[k])}</small></div><div class="row">${b.map(([t, o]) => `<button class="ghost" data-k="${k}" data-o="${esc(JSON.stringify(o))}" ${t === '0 due' ? 'disabled' : ''}>${esc(t)}</button>`).join('')}</div></li>`).join('')}</ul>`).join('')}${written}</section>`;
   },
 
   mirror() {
@@ -91,18 +114,33 @@ const PAGE = {
   },
 
   progress() {
-    const cat = catStats(), test = of('oir'), kinds = Object.keys(NAME).map(k => [k, of(k).filter(t => t.pc !== undefined)]).filter(x => x[1].length), hrs = S.sessions.reduce((t, s) => t + (s.mins || 0), 0) / 60;
+    const cat = catStats(), test = of('oir'), kinds = Object.keys(NAME).map(k => [k, of(k).filter(t => t.pc !== undefined)]).filter(x => x[1].length), hrs = S.sessions.reduce((t, s) => t + (+s.mins || 0), 0) / 60;
     const what = { oir: 'correct answers', def: 'correct answers', ppdt: 'story checks met', tat: 'story checks met', wat: 'words answered', srt: 'situations reached', sdt: 'paragraphs with substance', gd: 'discussion checks met', gpe: 'problems solved in time', pgt: 'crossing, fewer failed ideas', lect: 'of three minutes filled', int: 'answers of 15 seconds or more', ciq: 'parts remembered' };
-    return `<section class="band"><h1>${S.sessions.length ? `${plural(S.sessions.length, 'session')}, ${hrs.toFixed(1)} hours` : 'Your progress starts with the first hour'}</h1><p>These numbers count what can be counted. They are not a prediction of the result.</p><p><button class="ghost" data-do="print">Print this report</button></p></section>
+    return `<section class="band"><h1>${S.sessions.length ? `${plural(S.sessions.length, 'session')}, ${hrs.toFixed(1)} hours` : 'Your progress starts with the first session'}</h1><p>These numbers count what can be counted. They are not a prediction of the result.</p><p><button class="ghost" data-do="print">Print this report</button></p></section>
+      <section class="band"><h2>Day by day</h2>${daysTable()}</section>
+      <section class="band"><h2>Sections</h2>${secTable()}</section>
       <section class="band"><h2>Reasoning by type</h2>${test.length ? `<div class="bars">${Object.entries(OIR.CATS).map(([g, [l]]) => { const c = cat[g], v = c ? Math.round(c.acc * 100) : 0; return `<div tabindex="0" data-tip="${l}: ${c ? `${v}% of the last ${Math.min(40, c.n)}, ${Math.round(c.secs)} s each` : 'not tried yet'}"><span>${l}</span><i><b style="width:${v}%"></b></i><em>${c ? v + '%' : '–'}</em><small>${c ? Math.round(c.secs) + ' s' : ''}</small></div>`; }).join('')}</div>` : '<p>Take one reasoning test to fill this.</p>'}${test.length > 1 ? `<h3>Correct answers, test by test</h3><div class="trend" id="trend"></div>` : ''}</section>
       <section class="band"><h2>Every test you have tried</h2>${kinds.length ? `<table class="tried"><thead><tr><th>Test</th><th>Times</th><th>First</th><th>Latest</th><th>What is counted</th></tr></thead><tbody>${kinds.map(([k, l]) => `<tr><td><b>${esc(NAME[k])}</b></td><td>${l.length}</td><td>${Number(l[0].pc)}%</td><td>${Number(l.at(-1).pc)}%</td><td>${esc(what[k] || '')}</td></tr>`).join('')}</tbody></table>` : '<p>Nothing yet.</p>'}</section>
       <section class="band two"><div><h2>Mistake notebook</h2><p>${S.wrong.length ? `${plural(S.wrong.length, 'question')} inside, ${S.wrong.filter(w => w.due <= today()).length} due today.` : 'Empty. Wrong answers come here and return after 1, 3 and 7 days.'}</p>${S.wrong.some(w => w.due <= today()) ? '<button class="ghost" data-k="mist" data-o=\'{"n":20}\'>Practise them</button>' : ''}</div><div><h2>What you decided to repair</h2><ul>${of('week').slice(-6).reverse().map(t => `<li>${esc(t.fix)} <small>${nice(t.on)}</small></li>`).join('') || '<li>Your weekly reviews will be listed here.</li>'}</ul></div></section>
-      <section class="band"><h2>Everything you did</h2><ul class="log">${S.tries.slice(-60).reverse().map(t => `<li><a href="#log/${esc(t.id)}">${esc(t.kind || NAME[t.k] || t.k)}</a><small>${nice(t.on)}${t.n ? `, No. ${Number(t.n)}` : ''}</small><span>${t.pc !== undefined ? Number(t.pc) + '%' : ''}</span></li>`).join('') || '<li>Nothing yet.</li>'}</ul></section>`;
+      <section class="band"><h2>Everything you did</h2><ul class="log">${S.tries.slice(-60).reverse().map(t => `<li><a href="#log/${esc(t.id)}">${esc(titleOf(t))}</a><small>${nice(t.on)}${t.n ? `, No. ${Number(t.n)}` : ''}</small><span>${t.pc !== undefined ? Number(t.pc) + '%' : ''}</span></li>`).join('') || '<li>Nothing yet.</li>'}</ul></section>`;
   },
 
   log(id) {
     const list = id.startsWith('n') ? S.tries.filter(t => t.n === +id.slice(1)) : S.tries.filter(t => t.id === id);
-    return `<section class="band"><p><a href="#progress">Back to progress</a></p><h1>${id.startsWith('n') && list.length !== 1 ? `Chest No. ${Number(id.slice(1))}` : esc(list[0]?.kind || NAME[list[0]?.k] || 'Not found')}</h1>${list.map(t => `<article class="entry"><h2>${esc(t.kind || NAME[t.k] || t.k)} <small>${nice(t.on)}</small></h2>${viewTry(t)}</article>`).join('')}</section>`;
+    return `<section class="band"><p><a href="#progress">Back to progress</a></p><h1>${id.startsWith('n') && list.length !== 1 ? `Chest No. ${Number(id.slice(1))}` : esc(list[0] ? titleOf(list[0]) : 'Not found')}</h1>${list.map(t => `<article class="entry"><h2>${esc(titleOf(t))} <small>${nice(t.on)}</small></h2>${viewTry(t)}</article>`).join('')}</section>`;
+  },
+
+  day(on) {
+    const l = S.tries.filter(t => t.on === on), G = [['Screening', ['oir', 'ppdt']], ['After screening in', ST2], ['Written exams', ['exam', 'def']]], rest = l.filter(t => !G.some(g => g[1].includes(t.k)));
+    const part = (h, g) => g.length ? `<section class="band"><h2>${h}</h2>${g.map(t => `<article class="entry"><h3>${esc(titleOf(t))}${t.n ? ` <small>session ${Number(t.n)}</small>` : ''}</h3>${viewTry(t)}</article>`).join('')}</section>` : '';
+    return `<section class="band"><p><a href="#progress">Back to progress</a></p><h1>${/^\d{4}-\d\d-\d\d$/.test(on) ? nice(on) : 'Not found'}</h1><p>${l.length ? 'Open any question to see it again with your answer, the right answer and why.' : 'Nothing was done on this day.'}</p></section>${G.map(([h, k]) => part(h, l.filter(t => k.includes(t.k)))).join('')}${part('Other', rest)}`;
+  },
+
+  mine() {
+    const secs = ['ca', 'def', 'gk', 'eng'], count = s => S.mine.filter(x => x.sec === s).length;
+    return `<section class="band"><p><a href="#practice">Back to practice</a></p><h1>Your own questions</h1><p>Add questions from today's news, a defence fact or a new word. They join the written tests and the mistake notebook, stay on this device and go into your backup.</p>
+      <form id="mine"><h3>Section</h3>${radios('sec', secs.map(s => [s, SEC[s]]), 0)}${field('text', 'Paste the questions', { rows: 12, hint: 'Q: then A) B) C) D) on their own lines, then Ans: B. Why: and Topic: lines are optional. Leave a blank line between questions.' })}<div class="row"><button class="go">Add these questions</button>${copyBtn('Copy a prompt that turns news into questions', MINE_PROMPT('ca'))}</div></form><p class="hint">Paste the prompt into any AI chat, add the news below it, check what comes back, then paste it here.</p></section>
+      <section class="band"><h2>${S.mine.length ? plural(S.mine.length, 'question') + ' of your own' : 'None added yet'}</h2>${secs.filter(count).map(s => `<h3>${SEC[s]}, ${count(s)}</h3><ul class="plain">${S.mine.filter(x => x.sec === s).slice(-40).reverse().map(x => `<li><div><b>${esc(x.q)}</b><small>${esc(x.opts[x.ans])}${x.topic ? ' · ' + esc(x.topic) : ''} · added ${nice(x.on)}</small></div><button class="ghost" data-do="mine-del" data-id="${esc(x.id)}">Delete</button></li>`).join('')}</ul>`).join('')}</section>`;
   },
 
   file() {
@@ -121,8 +159,37 @@ const PAGE = {
 };
 
 function roster() {
-  const N = S.set.target, n = dayNow(), done = new Map(S.sessions.map(s => [s.n, s]));
-  return `<div class="roster" style="--cols:${N}">${THEME.map((t, d) => `<span class="rl">${t}</span>${Array.from({ length: N }, (_, w) => { const k = w * 7 + d + 1, s = done.get(k); return s ? `<a class="done" href="#log/n${k}" data-tip="No. ${k}, ${nice(s.on)}, ${Number(s.mins)} min">${k}</a>` : `<span class="${k === n ? 'now' : ''} ${isBoard(k) ? 'sim' : ''}" data-tip="No. ${k}: ${esc(themeOf(k))}">${k}</span>`; }).join('')}`).join('')}</div><p class="hint">Columns are weeks. The shaded ${N === 12 ? 'last two weeks repeat' : 'last week repeats'} the five days of the board in order.</p>`;
+  const N = S.set.target;
+  return `<div class="roster weeks" style="--cols:${N}">${blocks().map(b => { const k = blockN(b) - 1; return `<span class="rl">${BLOCK[b][0]}</span>${Array.from({ length: N }, (_, w) => { const got = Math.max(0, Math.min(7, k - w * 7)); return `<span class="wk ${got > 3 ? 'hi' : ''}" style="--f:${(got / 7).toFixed(2)}" data-tip="${BLOCK[b][0]}, week ${w + 1}: ${got} of 7">${got || ''}</span>`; }).join('')}`; }).join('')}</div><p class="hint">Columns are weeks. A square fills as that week's sessions are finished.</p>`;
+}
+
+function pastPapers() {
+  const l = [...QB.real.values()].sort((a, b) => b.year - a.year || a.name.localeCompare(b.name)), best = id => { const s = of('exam').filter(t => t.paper === id); return s.length ? `, best ${Math.max(...s.map(t => t.pc))}% of a part` : ''; };
+  return `<li><div><b>Real past papers</b><small>${l.length ? `${plural(l.length, 'paper')} on this device. They stay on this device and are never part of the website.` : 'None on this device yet. On the laptop they load by themselves from the private folder; on a phone, load the file once.'}</small></div><label class="ghost btn">Load a past-papers file<input type="file" id="pack" accept=".json,application/json" hidden></label></li>${l.map(p => { const u = usableQ(p).length, parts = Math.ceil(u / 40); return `<li><div><b>${esc(p.name)}</b><small>${u} of ${p.total} questions with an official key and no figure${best(p.id)}${p.src ? ` · <a href="${esc(p.src)}" target="_blank" rel="noopener">official PDF</a>` : ''}</small></div><div class="row"><button class="ghost" data-k="paper" data-o="${esc(JSON.stringify({ id: p.id }))}">Whole, ${Math.round(p.mins * u / p.total)} min</button>${Array.from({ length: parts }, (_, i) => `<button class="ghost" data-k="paper" data-o="${esc(JSON.stringify({ id: p.id, from: i * 40, n: 40 }))}">Part ${i + 1}</button>`).join('')}</div></li>`; }).join('')}`;
+}
+// every answered question of a test, newest data first; older tests may only have a total
+function qaList(t) {
+  const rows = rowsOf(t); if (!rows.length) return `<p>${t.pc !== undefined ? Number(t.pc) + '% correct. ' : ''}Tests from before this update kept only the total.</p>`;
+  const right = rows.filter(r => r[2]).length, left = rows.filter(r => r[1] === null).length;
+  return `<p>${right} of ${rows.length} correct${left ? `, ${left} left` : ''}${t.net !== undefined && t.mark !== 'ssb' ? `. Marks as in the exam: ${Number(t.net)} of ${Number(t.max)}` : ''}. Average ${Math.round(avg(rows.map(r => r[3])))} s a question.</p><label class="only"><input type="checkbox"> Show only wrong and left</label><ol class="qa">${rows.map((r, i) => { const q = QB.get(r[0]), st = r[2] ? 'ok' : r[1] === null ? 'skip' : 'bad'; return `<li class="${st}"><details><summary><b>${r[2] ? '✓' : r[1] === null ? '–' : '✗'}</b><span>${i + 1}. ${esc(r[4] || '')}</span><small>${q && r[1] >= 0 ? `you ${r[1] + 1}, ` : ''}${q ? `answer ${q.ans + 1}, ` : ''}${Number(r[3])} s</small></summary>${q ? qView(q, r[1] === -1 ? q.ans : r[1]) : '<p>This question is not available on this device.</p>'}</details></li>`; }).join('')}</ol>`;
+}
+const titleOf = t => t.paper ? QB.real.get(t.paper)?.name || 'Past paper' : t.k === 'exam' ? (t.sec === 'mock' ? NAME.mock : SEC[t.sec] || NAME.exam) : t.kind || NAME[t.k] || t.k;
+
+// one row per day: how much was done and how well, to compare days
+function daysTable() {
+  const m = new Map(); for (const t of S.tries) { if (!m.has(t.on)) m.set(t.on, []); m.get(t.on).push(t); }
+  const rows = [...m].sort((a, b) => a[0] < b[0] ? 1 : -1).slice(0, 45).map(([on, l]) => {
+    const rs = k => l.filter(t => k.includes(t.k)).flatMap(rowsOf), o = rs(['oir']), e = rs(['exam', 'def']), acc = r => r.length ? Math.round(avg(r.map(x => x[2])) * 100) : null;
+    return { on, o: acc(o), oN: o.length, oS: o.length ? Math.round(avg(o.map(x => x[3]))) : 0, e: acc(e), eN: e.length, p: l.filter(t => t.k === 'ppdt').length, st: l.filter(t => ST2.includes(t.k)).length, mins: S.sessions.filter(x => x.on === on).reduce((a, x) => a + (+x.mins || 0), 0) };
+  });
+  const ch = (i, k) => { const v = rows[i][k], prev = rows.slice(i + 1).find(r => r[k] !== null); if (v === null || !prev) return ''; const d = v - prev[k]; return d ? ` <small class="${d > 0 ? 'up' : 'down'}">${d > 0 ? '▲' : '▼'}${Math.abs(d)}</small>` : ''; };
+  return rows.length ? `<table class="days"><thead><tr><th>Day</th><th>Reasoning</th><th>Written exams</th><th>Other tests</th><th>Minutes</th></tr></thead><tbody>${rows.map((r, i) => `<tr><td><a href="#day/${r.on}">${nice(r.on)}</a></td><td>${r.o !== null ? `${r.o}%${ch(i, 'o')}<small>${r.oN} questions, ${r.oS} s each</small>` : '–'}</td><td>${r.e !== null ? `${r.e}%${ch(i, 'e')}<small>${r.eN} questions</small>` : '–'}</td><td>${r.p + r.st || '–'}</td><td>${r.mins || '–'}</td></tr>`).join('')}</tbody></table><p class="hint">Percent of questions answered correctly. The arrows compare with the last day that had the same kind of test. Open a day to see every question.</p>` : '<p>Nothing yet.</p>';
+}
+// each written section: this week against last week, speed, and the weakest topic
+function secTable() {
+  const wk = ahead(-7), wk2 = ahead(-14), rows = Object.keys(SEC).map(sec => { const r = of('exam', 'def', 'mist', 'oir').flatMap(t => rowsOf(t).filter(x => secOf(x[0]) === sec).map(x => [...x, t.on])); return [sec, r]; }).filter(x => x[1].length);
+  const pc = l => l.length ? Math.round(avg(l.map(x => x[2])) * 100) + '%' : '–';
+  return rows.length ? `<table class="days"><thead><tr><th>Section</th><th>Done</th><th>Last 7 days</th><th>Week before</th><th>Secs each</th></tr></thead><tbody>${rows.map(([sec, r]) => { const w = Object.entries(topicStats(sec)).filter(x => x[1].n >= 5).sort((a, b) => a[1].acc - b[1].acc)[0]; return `<tr><td><b>${SEC[sec]}</b>${w ? `<small>Weakest: ${esc(w[0])}, ${Math.round(w[1].acc * 100)}%</small>` : ''}</td><td>${r.length}</td><td>${pc(r.filter(x => x[5] > wk))}</td><td>${pc(r.filter(x => x[5] > wk2 && x[5] <= wk))}</td><td>${Math.round(avg(r.slice(-100).map(x => x[3])))}</td></tr>`; }).join('')}</tbody></table>` : '<p>Take one reasoning or written test to fill this.</p>';
 }
 
 function viewTry(t) {
@@ -130,7 +197,7 @@ function viewTry(t) {
   switch (t.k) {
     case 'wat': case 'srt': return tab(t.k === 'wat' ? ['Word', 'Sentence', 'Rewritten'] : ['Situation', 'Reaction', 'Rewritten'], t.a.map(x => [esc(x[0]), esc(x[1]) || '<em>blank</em>', esc(x[3])]));
     case 'tat': case 'ppdt': return (t.a || [{ p: t.p, x: t.x }]).map(s => `<article class="story"><div class="shot">${showPic(s.p, t.k === 'ppdt')}</div><div>${p(s.x) || '<em>Nothing written.</em>'}${s.x ? checkList(storyChecks(s.x)) : ''}</div></article>`).join('');
-    case 'oir': { const bad = t.a.filter(x => !x[1] && OIR.CATS[x[0]]); return `<p>${t.a.length - bad.length} of ${t.a.length} correct.</p>${bad.map(([g, , , seed, lv]) => { const q = OIR.make({ g, seed: Number(seed), lv: Number(lv) }); return `<article class="fix"><div class="ask">${q.q}</div>${q.fig || ''}<div class="opts done ${q.opts[0].startsWith('<svg') ? 'figs' : ''}">${q.opts.map((o, j) => `<div class="${j === q.ans ? 'right' : ''}"><b>${j === q.ans ? '✓' : ''}</b><span>${o}</span></div>`).join('')}</div><p>${q.why}</p></article>`; }).join('')}`; }
+    case 'oir': case 'exam': case 'def': case 'mist': return qaList(t);
     case 'sdt': return BANK.SDT.map(([k, q]) => `<h3>${esc(q)}</h3>${p(t.a[k])}`).join('');
     case 'int': case 'conf': return tab(['Question', 'Spoken', 'Your note'], t.a.map(x => [esc(x[0]), sec(x[1]), esc(x[2])])) + kv([['Most yourself', t.best], ['Went badly', t.worst], ['Next', t.next]]);
     case 'gd': return kv([['Topic', t.topic], ['Turns taken', t.log.length], ['Share of time', t.share + '%'], ['Cut others off', t.cuts]]) + p(t.x);
@@ -153,7 +220,7 @@ function drawTrend() {
 /* ---------- wiring ---------- */
 function route() {
   if (Room.on) return; const [p, a] = location.hash.slice(1).split('/'), k = PAGE[p] ? p : 'today'; CLIP.clear();
-  $('#page').innerHTML = PAGE[k](a || ''); $$('nav.top a').forEach(e => e.toggleAttribute('aria-current', e.hash === '#' + (k === 'log' ? 'progress' : k))); drawTrend(); scrollTo(0, 0);
+  $('#page').innerHTML = PAGE[k](a || ''); $$('nav.top a').forEach(e => e.toggleAttribute('aria-current', e.hash === '#' + ({ log: 'progress', day: 'progress', mine: 'practice' }[k] || k))); drawTrend(); scrollTo(0, 0);
 }
 function backup() {
   S.saved = today(); persist(); const u = URL.createObjectURL(new Blob([JSON.stringify(S)], { type: 'application/json' }));
@@ -162,23 +229,27 @@ function backup() {
 document.addEventListener('click', e => {
   if (Room.on) return; const k = e.target.closest('[data-k]'), d = e.target.closest('[data-do]')?.dataset.do;
   if (k) free(k.dataset.k, JSON.parse(k.dataset.o));
-  if (d === 'hour') runHour(); if (d === 'backup') backup(); if (d === 'print') print();
+  const b = e.target.closest('[data-block]')?.dataset.block; if (b) runBlock(b);
+  if (d === 'backup') backup(); if (d === 'print') print();
+  if (d === 'mine-del' && confirm('Delete this question?')) { S.mine = S.mine.filter(x => x.id !== e.target.closest('[data-id]').dataset.id); persist(); route(); }
   if (d === 'wipe' && confirm('Delete every session, answer and note from this browser? This cannot be undone. Download a backup first if you may want them later.')) { S = FRESH(); persist(); go('today'); route(); }
 });
 document.addEventListener('submit', e => {
   e.preventDefault();
   if (e.target.id === 'setup') { const first = !S.ready; readSetup(e.target); first ? route() : toast('Settings saved.'); }
+  if (e.target.id === 'mine') { const f = e.target.elements, { out, bad } = parseMine(f.text.value, $('[name="sec"]:checked', e.target).value); S.mine.push(...out); if (persist()) { toast(`${plural(out.length, 'question')} added.${bad.length ? ` ${bad.length} not understood, starting: ${bad[0]}` : ''}`, !!bad.length); if (out.length) route(); } }
   if (e.target.id === 'piq') { BANK.PIQ.forEach(([k]) => S.piq[k] = e.target.elements[k].value.trim()); if (persist()) toast('Your file is saved.'); }
 });
 document.addEventListener('change', async e => {
+  if (e.target.id === 'pack' && e.target.files[0]) { let o; try { o = JSON.parse(await e.target.files[0].text()); } catch { } const n = takePack(o); if (!n) toast('That file has no past papers this app can read. Nothing was changed.', true); else { keepPacks().then(() => toast(`${plural(n, 'paper')} loaded and kept on this device.`), () => toast('Loaded for now, but this browser would not keep them.', true)); route(); } e.target.value = ''; return; }
   if (e.target.id !== 'restore' || !e.target.files[0]) return; let o; try { o = JSON.parse(await e.target.files[0].text()); } catch { }
   if (!usable(o)) toast('That file is not a backup from this app. Nothing was changed.', true);
-  else if (confirm(`Replace what is here (${plural(S.sessions.length, 'session')}, ${S.tries.length} entries) with the backup (${plural(o.sessions.length, 'session')}, ${o.tries.length} entries)?`)) { S = { ...FRESH(), ...o, set: { ...FRESH().set, ...o.set } }; persist(); toast('Backup restored.'); route(); }
+  else if (confirm(`Replace what is here (${plural(S.sessions.length, 'session')}, ${S.tries.length} entries) with the backup (${plural(o.sessions.length, 'session')}, ${o.tries.length} entries)?`)) { S = fit(o); persist(); toast('Backup restored.'); route(); }
   e.target.value = '';
 });
 const tip = e => { const t = $('#tip'), a = e.target.closest?.('[data-tip]'); if (!a) return t.hidden = true; const r = a.getBoundingClientRect(); t.textContent = a.dataset.tip; t.hidden = false; t.style.left = Math.max(8, Math.min(innerWidth - t.offsetWidth - 8, r.left + r.width / 2 - t.offsetWidth / 2)) + 'px'; t.style.top = (r.top > 50 ? r.top - t.offsetHeight - 6 : r.bottom + 6) + 'px'; };
 addEventListener('pointerover', tip); addEventListener('focusin', tip); addEventListener('scroll', () => $('#tip').hidden = true, true);
 addEventListener('hashchange', route); addEventListener('resize', drawTrend);
 addEventListener('storage', e => { if (e.key === KEY && !Room.on) { S = load(); route(); } }); // another tab saved
-document.body.insertAdjacentHTML('afterbegin', OIR.HATCH); route();
+document.body.insertAdjacentHTML('afterbegin', OIR.HATCH); route(); loadPapers();
 if (location.protocol !== 'file:') { navigator.serviceWorker?.register('sw.js').catch(() => { }); navigator.storage?.persist?.(); } // on the web: opens offline, and asks the browser not to clear saved work
