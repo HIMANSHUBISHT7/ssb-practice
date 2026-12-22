@@ -1,4 +1,4 @@
 # backups hold personal answers
 ssb-backup-*.json
-# real past papers: for personal study on this device only, never published
+# papers that are someone else's (AFCAT from coaching sites): personal study only, never published
 private/

@@ -166,7 +166,7 @@ function roster() {
 function pastPapers() {
   const l = [...QB.real.values()].sort((a, b) => b.year - a.year || a.name.localeCompare(b.name)), best = id => { const s = of('exam').filter(t => t.paper === id); return s.length ? `, best ${Math.max(...s.map(t => t.pc))}% of a part` : ''; };
   const G = { cds: 'CDS', afcat: 'AFCAT', nda: 'NDA General Ability' }, grp = p => G[p.id.split('-')[0]] ? p.id.split('-')[0] : 'other';
-  return `<li><div><b>Real past papers</b><small>${l.length ? `${plural(l.length, 'paper')} on this device. They stay on this device and are never part of the website.` : 'None on this device yet. Pick all the files once; the papers then stay on this device.'}</small></div><label class="ghost btn">Load past-papers files<input type="file" id="pack" accept=".json,application/json" multiple hidden></label></li>${['cds', 'afcat', 'nda', 'other'].map(g => [g, l.filter(p => grp(p) === g)]).filter(x => x[1].length).map(([g, ps]) => `<li class="papers"><details><summary><b>${G[g] || 'Other papers'}</b>, ${plural(ps.length, 'paper')}, newest first</summary><ul class="plain">${ps.map(p => { const u = usableQ(p).length, parts = Math.ceil(u / 40); return `<li><div><b>${esc(p.name)}</b><small>${u} of ${p.total} questions with an answer${best(p.id)}${p.src ? ` · <a href="${esc(p.src)}" target="_blank" rel="noopener">official PDF</a>` : ''}</small></div><div class="row"><button class="ghost" data-k="paper" data-o="${esc(JSON.stringify({ id: p.id }))}">Whole, ${Math.round(p.mins * u / p.total)} min</button>${Array.from({ length: parts }, (_, i) => `<button class="ghost" data-k="paper" data-o="${esc(JSON.stringify({ id: p.id, from: i * 40, n: 40 }))}">Part ${i + 1}</button>`).join('')}</div></li>`; }).join('')}</ul></details></li>`).join('')}`;
+  return `<li><div><b>Real past papers</b><small>${l.length ? `${plural(l.length, 'paper')} on this device, ready without internet.` : 'None on this device yet.'} CDS and NDA question papers are UPSC's, from upsc.gov.in, typed out from the scans for practice: if a question looks wrong, check the official PDF linked under it. Downloading them takes about 260 MB, once.</small></div><div class="row"><button class="go" data-do="webpapers">Get the CDS and NDA papers</button><label class="ghost btn">Load from files<input type="file" id="pack" accept=".json,application/json" multiple hidden></label></div></li>${['cds', 'afcat', 'nda', 'other'].map(g => [g, l.filter(p => grp(p) === g)]).filter(x => x[1].length).map(([g, ps]) => `<li class="papers"><details><summary><b>${G[g] || 'Other papers'}</b>, ${plural(ps.length, 'paper')}, newest first</summary><ul class="plain">${ps.map(p => { const u = usableQ(p).length, parts = Math.ceil(u / 40); return `<li><div><b>${esc(p.name)}</b><small>${u} of ${p.total} questions with an answer${best(p.id)}${p.src ? ` · <a href="${esc(p.src)}" target="_blank" rel="noopener">${/upsc\.gov\.in/.test(p.src) ? 'official PDF' : 'source'}</a>` : ''}</small></div><div class="row"><button class="ghost" data-k="paper" data-o="${esc(JSON.stringify({ id: p.id }))}">Whole, ${Math.round(p.mins * u / p.total)} min</button>${Array.from({ length: parts }, (_, i) => `<button class="ghost" data-k="paper" data-o="${esc(JSON.stringify({ id: p.id, from: i * 40, n: 40 }))}">Part ${i + 1}</button>`).join('')}</div></li>`; }).join('')}</ul></details></li>`).join('')}`;
 }
 // every answered question of a test, newest data first; older tests may only have a total
 function qaList(t) {
@@ -231,7 +231,7 @@ document.addEventListener('click', e => {
   if (Room.on) return; const k = e.target.closest('[data-k]'), d = e.target.closest('[data-do]')?.dataset.do;
   if (k) free(k.dataset.k, JSON.parse(k.dataset.o));
   const b = e.target.closest('[data-block]')?.dataset.block; if (b) runBlock(b);
-  if (d === 'backup') backup(); if (d === 'print') print();
+  if (d === 'backup') backup(); if (d === 'print') print(); if (d === 'webpapers') { toast('Downloading the papers…'); webPapers(); }
   if (d === 'mine-del' && confirm('Delete this question?')) { S.mine = S.mine.filter(x => x.id !== e.target.closest('[data-id]').dataset.id); persist(); route(); }
   if (d === 'wipe' && confirm('Delete every session, answer and note from this browser? This cannot be undone. Download a backup first if you may want them later.')) { S = FRESH(); persist(); go('today'); route(); }
 });
@@ -241,12 +241,15 @@ document.addEventListener('submit', e => {
   if (e.target.id === 'mine') { const f = e.target.elements, { out, bad } = parseMine(f.text.value, $('[name="sec"]:checked', e.target).value); S.mine.push(...out); if (persist()) { toast(`${plural(out.length, 'question')} added.${bad.length ? ` ${bad.length} not understood, starting: ${bad[0]}` : ''}`, !!bad.length); if (out.length) route(); } }
   if (e.target.id === 'piq') { BANK.PIQ.forEach(([k]) => S.piq[k] = e.target.elements[k].value.trim()); if (persist()) toast('Your file is saved.'); }
 });
+async function addPacks(gets, none) { // one file at a time, so only one file's pictures are in memory
+  let n = 0, bad = 0, kept = true;
+  for (const get of gets) { let o; try { o = JSON.parse(await get()); } catch { } const k = takePack(o); if (!k) { bad++; continue; } n += k; if (n === k) route(); toast(`${plural(n, 'paper')} loaded so far…`); await keepPacks().catch(() => kept = false); }
+  if (!n) return toast(none, true);
+  toast(kept ? `${plural(n, 'paper')} loaded and kept on this device.${bad ? ` ${plural(bad, 'file')} could not be read.` : ''}` : 'Loaded for now, but this browser would not keep them.', !kept || !!bad); route();
+}
+const webPapers = () => fetch('papers/index.json').then(r => r.json()).then(l => addPacks(l.map(f => () => fetch('papers/' + f).then(r => r.text())), 'Nothing could be downloaded. Check your internet connection and try again.'), () => toast('Could not reach the website. Check your internet connection and try again.', true));
 document.addEventListener('change', async e => {
-  if (e.target.id === 'pack' && e.target.files[0]) { // one file at a time, so only one file's pictures are in memory
-    const fs = [...e.target.files]; let n = 0, bad = 0, kept = true;
-    for (const f of fs) { let o; try { o = JSON.parse(await f.text()); } catch { } const k = takePack(o); if (!k) { bad++; continue; } n += k; if (n === k) route(); toast(`${plural(n, 'paper')} loaded so far…`); await keepPacks().catch(() => kept = false); }
-    e.target.value = ''; const skip = bad ? ` ${plural(bad, 'file')} had no past papers this app can read.` : '';
-    if (!n) toast(`${fs.length > 1 ? 'Those files have' : 'That file has'} no past papers this app can read. Nothing was changed.`, true); else { toast(kept ? `${plural(n, 'paper')} loaded and kept on this device.${skip}` : 'Loaded for now, but this browser would not keep them.', !kept || !!bad); route(); } return; }
+  if (e.target.id === 'pack' && e.target.files[0]) { const fs = [...e.target.files]; await addPacks(fs.map(f => () => f.text()), `${fs.length > 1 ? 'Those files have' : 'That file has'} no past papers this app can read. Nothing was changed.`); e.target.value = ''; return; }
   if (e.target.id !== 'restore' || !e.target.files[0]) return; let o; try { o = JSON.parse(await e.target.files[0].text()); } catch { }
   if (!usable(o)) toast('That file is not a backup from this app. Nothing was changed.', true);
   else if (confirm(`Replace what is here (${plural(S.sessions.length, 'session')}, ${S.tries.length} entries) with the backup (${plural(o.sessions.length, 'session')}, ${o.tries.length} entries)?`)) { S = fit(o); persist(); toast('Backup restored.'); route(); }

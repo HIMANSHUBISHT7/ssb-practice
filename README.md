@@ -27,7 +27,7 @@ On a phone, open https://himanshubisht7.github.io/ssb-practice/ in Chrome or Saf
 - **Reasoning:** generated, 31 question types. Each test uses the types in about the proportions of the real OIR booklets.
 - **Maths:** generated, 44 CDS and AFCAT topics, weighted like the CDS paper.
 - **English, general knowledge, defence and current affairs:** 2,812 questions written for this app in the styles of recent papers. Current affairs cover January 2025 to December 2026.
-- **Real past papers:** these are not part of the website. See below.
+- **Real past papers:** 90 CDS and NDA papers from UPSC. See below.
 
 ## Keeping it up to date
 
@@ -47,9 +47,13 @@ Your own questions come first in the next test of their section.
 
 ## Real past papers
 
-CDS and NDA papers are UPSC's; the AFCAT papers are memory-based papers from coaching sites. They are kept for personal study only, in `private/` on this computer. That folder is never committed or published. Each paper's name says when its key is provisional or unofficial.
+`papers/` holds 90 question papers with their answer keys: CDS (English, GK, Maths) from 2013 to 2026, and NDA General Ability (English and GK). They are UPSC's question papers, from [upsc.gov.in](https://upsc.gov.in/examinations/previous-question-papers), typed out from the scans so they can be practised against a clock. Questions with diagrams or formulas keep their picture from the scan. Each paper links to the PDF it came from. If a question looks wrong, that PDF is the authority. A paper's name says when its key is provisional (UPSC has not yet published the final key) or unofficial (no UPSC key; the answers are where at least 2 of 3 coaching keys agree).
 
-To use them, open Practice → Load past-papers files and select all the files in `private/` in one go (you can also pick them a few at a time). On a phone, copy the files to the phone first. The papers then stay on that device.
+To practise them, open Practice → Written exams → **Get the CDS and NDA papers**. It downloads about 260 MB once, and the papers then stay on that device and work without internet.
+
+AFCAT papers are not published here. The ones that exist online are memory-based papers written up by coaching sites, and they belong to those sites. Anyone who has such files in this app's format can still load them with **Load from files**. `private/` is for files like that, and it is never committed.
+
+`node check.js papers` refuses anything in `papers/` that is not a UPSC CDS or NDA paper, or that carries someone else's explanations.
 
 ## Your data
 
@@ -82,6 +86,7 @@ Run `node check.js`. It checks:
 - the generated reasoning and maths questions;
 - every question in the banks;
 - the planning exercises and obstacle courses;
+- that `papers/` holds only UPSC's CDS and NDA papers;
 - the list of files kept for offline use.
 
 A new file that the page loads must be added to the list in `sw.js`.

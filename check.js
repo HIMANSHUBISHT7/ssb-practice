@@ -1,4 +1,4 @@
-// Self-check for the generators. Run: node check.js   (or one part: node check.js q0|q1|q2|q3|m0|m1|banks|gpe|course|offline)
+// Self-check for the generators. Run: node check.js   (or one part: node check.js q0|q1|q2|q3|m0|m1|banks|gpe|course|papers|offline)
 const fs = require('fs'), vm = require('vm'), assert = require('assert'), { spawn } = require('child_process');
 const SHARDS = 4, part = process.argv[2];
 
@@ -65,6 +65,12 @@ const PARTS = {
     }
     for (const [sec, c] of Object.entries(pos)) { const t = c.reduce((a, b) => a + b); assert(c.every(x => x / t >= .15 && x / t <= .35), `${sec}: right answers bunched, A-D ${c}`); }
     return `${n} bank questions`;
+  },
+  papers() { // only UPSC's own papers may be published here: anything else would be someone else's copyright
+    const dir = `${__dirname}/papers`, list = JSON.parse(fs.readFileSync(`${dir}/index.json`, 'utf8')), files = fs.readdirSync(dir).filter(f => f !== 'index.json');
+    assert(files.length === list.length && list.every(f => files.includes(f)), 'papers/index.json must list every file in papers/');
+    let n = 0; for (const f of list) for (const p of JSON.parse(fs.readFileSync(`${dir}/${f}`, 'utf8')).papers) { n++; assert(/^(cds|nda)-/.test(p.id), `${f} ${p.id}: only UPSC's CDS and NDA papers are published`); assert(p.q.every(x => !x.why), `${f} ${p.id}: explanations are someone else's writing`); }
+    return `${n} published UPSC papers`;
   },
   offline() { // sw.js must keep every file the page needs, and only files that exist
     const read = f => fs.readFileSync(`${__dirname}/${f}`, 'utf8'), kept = eval(read('sw.js').match(/FILES = (\[.*?\]);/s)[1]);
