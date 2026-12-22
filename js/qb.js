@@ -26,12 +26,12 @@ const QB = (() => {
       if (k === 'i' && items.has(a)) return show(items.get(a), ref);
       if (k === 'd' && BANK.DEF[a]) { const [q, ...o] = BANK.DEF[a]; return show({ sec: 'def', topic: 'Defence', q, opts: o, ans: 0, why: `The answer is ${o[0]}.` }, ref, esc, 1); }
       if (k === 'u') { const u = S.mine.find(x => x.id === a); return u && show(u, ref, esc); }
-      if (k === 'p') { const p = real.get(a), x = p?.q[b]; return x && { ...show({ ...x, sec: x.sec || p.sec, topic: x.topic || p.name }, ref, plain), ctx: x.ctx ? `<p>${plain(x.ctx).replace(/\n+/g, '</p><p>')}</p>` : '', fig: x.img ? `<img class="scan" src="${x.img}" alt="The question as printed in the paper">` : '' }; }
+      if (k === 'p') { const p = real.get(a), x = p?.q[b]; return x && { ...show({ ...x, sec: x.sec || p.sec, topic: x.topic || p.name }, ref, plain), ctx: x.ctx ? `<p>${plain(x.ctx)}</p>` : '', fig: x.img ? `<img class="scan" src="${x.img}" alt="The question as printed in the paper">` : '' }; }
     } catch (e) { console.warn('cannot rebuild', ref, e); }
     return null;
   }
-  // pack text is escaped; only the paper's underlines come back (antonyms and synonyms need them)
-  const plain = s => esc(s).replace(/&lt;u&gt;([\s\S]*?)&lt;\/u&gt;/g, '<u>$1</u>');
+  // pack text is escaped; only the paper's underlines (antonyms and synonyms need them) and line breaks (numbered statements, lists) come back
+  const plain = s => esc(s).replace(/&lt;u&gt;([\s\S]*?)&lt;\/u&gt;/g, '<u>$1</u>').replace(/\n/g, '<br>');
   // a stored answer: [ref, chosen (or null), right 1/0, seconds, topic]
   const row = (q, chosen, secs) => [q.ref, chosen, +(chosen === q.ans), Math.round(secs), q.topic];
   return { add, passage, get, row, items, real, hash };

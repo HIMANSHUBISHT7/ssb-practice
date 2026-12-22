@@ -130,3 +130,5 @@ fieldset{border:0;padding:0;margin:0 0 20px}legend{font-weight:600;padding:0;mar
 .opts.figs>*{min-width:0}.figs .fig.wide{max-width:100%;height:auto;aspect-ratio:3}
 /* a past-paper question kept as the printed scan */
 .scan{display:block;max-width:100%;height:auto;background:#fff;border-radius:4px;margin:0 0 12px}
+/* long blanks (____) and unspaced strings in real papers wrap instead of widening the page */
+.ask,.psg,.opts span{overflow-wrap:anywhere}
