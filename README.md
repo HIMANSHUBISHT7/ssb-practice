@@ -49,7 +49,7 @@ Your own questions come first in the next test of their section.
 
 Official CDS papers are UPSC's. They are kept for personal study only, in `private/` on this computer. That folder is never committed or published.
 
-On the laptop, opening `index.html` loads them by itself. On a phone, copy a file from `private/` to the phone, then use Practice → Load a past-papers file. The papers then stay on that phone.
+To use them, open Practice → Load a past-papers file and pick each file in `private/` once. On a phone, copy the files to the phone first. The papers then stay on that device.
 
 ## Your data
 

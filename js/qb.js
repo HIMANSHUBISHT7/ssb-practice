@@ -124,8 +124,7 @@ function takePack(pack) { // a file from outside: keep only well-formed papers a
 }
 const usableQ = p => p.q.map((_, i) => i).filter(i => p.q[i].ans !== null && !p.q[i].fig);
 const keepPacks = () => IDB('readwrite', s => s.put({ papers: [...QB.real.values()] }, 'papers'));
-// on the laptop the private folder loads by itself; any device can also keep a pack it was given
+// papers come only from files the user loads, kept on that device
 function loadPapers() {
   IDB('readonly', s => s.get('papers')).then(p => { if (takePack(p)) route(); }).catch(() => { });
-  if (location.protocol === 'file:') { const s = document.createElement('script'); s.src = 'private/papers.js'; s.onload = () => { if (takePack(self.REAL_PAPERS)) route(); }; s.onerror = () => s.remove(); document.head.append(s); }
 }
