@@ -26,7 +26,7 @@ const QB = (() => {
       if (k === 'i' && items.has(a)) return show(items.get(a), ref);
       if (k === 'd' && BANK.DEF[a]) { const [q, ...o] = BANK.DEF[a]; return show({ sec: 'def', topic: 'Defence', q, opts: o, ans: 0, why: `The answer is ${o[0]}.` }, ref, esc, 1); }
       if (k === 'u') { const u = S.mine.find(x => x.id === a); return u && show(u, ref, esc); }
-      if (k === 'p') { const p = real.get(a), x = p?.q[b]; return x && { ...show({ ...x, sec: x.sec || p.sec, topic: x.topic || p.name }, ref, plain), ctx: x.ctx ? `<p>${plain(x.ctx)}</p>` : '', fig: x.img ? `<img class="scan" src="${x.img}" alt="The question as printed in the paper">` : '' }; }
+      if (k === 'p') { const p = real.get(a), x = p?.q[b]; return x && { ...show({ ...x, sec: x.sec || p.sec, topic: x.topic || p.name }, ref, plain), ctx: x.ctx ? `<p>${plain(x.ctx)}</p>` : '', fig: x.img ? `<img class="scan" data-scan="${a}:${b}" alt="The question as printed in the paper">` : '' }; }
     } catch (e) { console.warn('cannot rebuild', ref, e); }
     return null;
   }
@@ -112,19 +112,24 @@ What I paste:
 /* ---------- real past papers: kept on this device only, never in the app's public files ---------- */
 // a pack: { papers: [{ id, name, sec, mark, mins, src, year, q: [{ q, opts, ans, fig, topic }] }] }; ans is null where no official key exists
 const IDB = (mode, f) => new Promise((ok, no) => { const r = indexedDB.open('ssb', 1); r.onupgradeneeded = () => r.result.createObjectStore('kv'); r.onerror = () => no(r.error); r.onsuccess = () => { const tx = r.result.transaction('kv', mode), q = f(tx.objectStore('kv')); tx.oncomplete = () => ok(q.result); tx.onerror = () => no(tx.error); }; });
+// scanned pictures stay in device storage, one record per paper, and only those on screen are read: all of them in memory is too much for a phone
+let unsaved = []; const scans = new Map();
+const scanOf = id => { const u = unsaved.find(x => x[0] === id); if (u) return Promise.resolve(u[1]); if (!scans.has(id)) { if (scans.size > 1) scans.delete(scans.keys().next().value); scans.set(id, IDB('readonly', s => s.get('img:' + id)).catch(() => null)); } return scans.get(id); };
+new MutationObserver(() => { for (const im of document.querySelectorAll('img[data-scan]')) { const [id, i] = im.dataset.scan.split(':'); im.removeAttribute('data-scan'); scanOf(id).then(m => { if (m?.[i]) im.src = m[i]; }); } }).observe(document.documentElement, { childList: true, subtree: true });
 function takePack(pack) { // a file from outside: keep only well-formed papers and questions
   let n = 0; const str = (x, max) => typeof x === 'string' && x.length <= max;
   for (const p of Array.isArray(pack?.papers) ? pack.papers : []) {
     if (!str(p.id, 60) || !/^[\w.-]+$/.test(p.id) || !str(p.name, 120) || !SEC[p.sec] || !Array.isArray(p.q)) continue;
     const q = p.q.filter(x => x && str(x.q, 6000) && Array.isArray(x.opts) && x.opts.length >= 2 && x.opts.length <= 5 && x.opts.every(o => str(o, 600)) && (x.ans === null || (Number.isInteger(x.ans) && x.ans >= 0 && x.ans < x.opts.length)));
     if (!q.length) continue;
-    QB.real.set(p.id, { id: p.id, name: p.name, sec: p.sec, mark: MARKS[p.mark] ? p.mark : 'cds', mins: Math.min(300, Math.max(5, +p.mins || q.length)), year: +p.year || 0, src: /^https:\/\/[^\s"'<>]+$/.test(p.src || '') ? p.src : '', total: q.length, q: q.map(x => ({ q: x.q, opts: x.opts, ans: x.ans ?? null, fig: !!x.fig, topic: str(x.topic, 40) ? x.topic : '', sec: SEC[x.sec] ? x.sec : '', why: str(x.why, 3000) ? x.why : '', ctx: str(x.ctx, 8000) ? x.ctx : '', img: str(x.img, 400000) && /^data:image\/(webp|jpeg|png);base64,[A-Za-z0-9+/]+=*$/.test(x.img) ? x.img : '' })) }); n++;
+    const imgs = {}; q.forEach((x, i) => { if (str(x.img, 400000) && /^data:image\/(webp|jpeg|png);base64,[A-Za-z0-9+/]+=*$/.test(x.img)) imgs[i] = x.img; }); if (Object.keys(imgs).length) unsaved = unsaved.filter(u => u[0] !== p.id).concat([[p.id, imgs]]);
+    QB.real.set(p.id, { id: p.id, name: p.name, sec: p.sec, mark: MARKS[p.mark] ? p.mark : 'cds', mins: Math.min(300, Math.max(5, +p.mins || q.length)), year: +p.year || 0, src: /^https:\/\/[^\s"'<>]+$/.test(p.src || '') ? p.src : '', total: q.length, q: q.map(x => ({ q: x.q, opts: x.opts, ans: x.ans ?? null, fig: !!x.fig, topic: str(x.topic, 40) ? x.topic : '', sec: SEC[x.sec] ? x.sec : '', why: str(x.why, 3000) ? x.why : '', ctx: str(x.ctx, 8000) ? x.ctx : '', img: x.img === 1 || str(x.img, 400000) && /^data:image\/(webp|jpeg|png);base64,[A-Za-z0-9+/]+=*$/.test(x.img) ? 1 : 0 })) }); n++;
   }
   return n;
 }
 const usableQ = p => p.q.map((_, i) => i).filter(i => p.q[i].ans !== null && !p.q[i].fig);
-const keepPacks = () => IDB('readwrite', s => s.put({ papers: [...QB.real.values()] }, 'papers'));
+const keepPacks = () => { const w = unsaved.slice(); return IDB('readwrite', s => { w.forEach(([id, m]) => s.put(m, 'img:' + id)); return s.put({ papers: [...QB.real.values()] }, 'papers'); }).then(r => { unsaved = unsaved.filter(u => !w.includes(u)); scans.clear(); return r; }); };
 // papers come only from files the user loads, kept on that device
 function loadPapers() {
-  IDB('readonly', s => s.get('papers')).then(p => { if (takePack(p)) route(); }).catch(() => { });
+  IDB('readonly', s => s.get('papers')).then(p => { if (takePack(p)) route(); if (unsaved.length) return keepPacks(); }).catch(() => { }); // papers kept before the pictures moved out are rewritten once
 }
