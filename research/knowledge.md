@@ -45,6 +45,16 @@ Some photos show the same type in another country's service, for example an RAF 
 - Leading Seaman Chiman Singh: a group photo;
 - Able Seaman Jaswant Singh Bawa: a map.
 
+## Pictures on the wars page
+
+24 of the 60 entries have a picture: photos from the wars, the 1971 Instrument of Surrender, memorials, relief operations, and two historical maps (Operations Trident and Python, and Hyderabad State in 1909). Removed after checking by eye:
+- **Border maps** for Galwan, the 2016 surgical strikes, Operation Sindoor and Goa 1961. They are foreign-made maps that draw India's borders differently from the official map of India, so this app does not show them.
+- **Repeats:** Jhangar, Zoji La, Tiger Hill and the Rezang La battle repeated another entry's picture.
+- **Not of the event:**
+  - Operation Cactus: an Il-76 in Hawaii.
+  - Operation Mahadev: a valley landscape.
+  - Vijay Diwas: Bangladesh's national memorial.
+
 ## Gallantry awards and the Param Vir Chakra
 
 60 entries and table rows, from 98 sources. Sections: India's gallantry award system, Param Vir Chakra recipients, Param Vir Chakra: verified facts.

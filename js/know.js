@@ -30,7 +30,7 @@ function knowPage(a) {
   if (D === false && L !== 'en') { D = needKnow(a, 'en'); note = T.notYet; }
   const head = `<section class="band know"><p><a href="#know">← ${T.all}</a></p><h1>${esc(top[1][L])}</h1>${bar}`;
   if (!D) return `${head}<p>${D === null ? T.loading : T.failed}</p></section>`;
-  const I = ['equipment', 'awards', 'heroes'].includes(a) ? needKnow(a, 'img') || {} : {}; // pictures are the same in every language
+  const I = ['equipment', 'awards', 'heroes', 'wars'].includes(a) ? needKnow(a, 'img') || {} : {}; // pictures are the same in every language
   const fig = ([f, w, h, by, lic, u], alt) => `<figure class="kimg"><img src="${esc(f)}" width="${w}" height="${h}" loading="lazy" alt="${esc(alt)}"><figcaption>${T.photo}: ${esc(by)} · ${esc(lic)}${/^https:\/\//.test(u) ? ` · <a href="${esc(u)}" target="_blank" rel="noopener">Wikimedia Commons</a>` : ''}</figcaption></figure>`;
   const src = l => l?.length ? `<p class="src">${T.src}: ${l.map(([n, u]) => /^https:\/\//.test(u) ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>` : esc(n)).join(' · ')}</p>` : '';
   const table = t => t?.rows?.length ? `<div class="tscroll"><table class="facts grid"><thead><tr>${t.head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${t.rows.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : '';
