@@ -1,4 +1,4 @@
-// photos for the equipment page: free licences on Wikimedia Commons; each one's photographer and licence show under it
+// pictures for the equipment page: free licences on Wikimedia Commons; each one's author and licence show under it
 KNOW['equipment.img'] = {
  "arjun-mk1a": [
   "img/know/arjun-mk1a.jpg",

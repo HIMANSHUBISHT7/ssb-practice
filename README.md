@@ -48,7 +48,7 @@ Each part has buttons to practise it. CDS and NDA dates update by themselves (se
 
 **Knowledge** has seven topics: gallantry awards and every Param Vir Chakra; heroes' stories; wars and operations; ranks, units and regiments; weapons, ships and aircraft; borders, coasts and bases; briefings, customs, exercises and a glossary. Each page can be read in English, हिंदी or Hinglish, has a search box, and every entry names its sources with links, mostly official ones (gallantryawards.gov.in, the three services, MoD, PIB, MHA). Any entry can be turned into a practice question with **Make a question**.
 
-The weapons, ships and aircraft page has 83 photos from Wikimedia Commons, each under a free licence and credited under the picture. Each is the lead photo of that item's Wikipedia article, checked by eye. Some show the same type in another country's service, and the page says so. They are in `img/know/`, listed with their credits in `js/know/equipment.img.js`.
+117 pictures come from Wikimedia Commons, each under a free licence and credited under the picture: 83 on the weapons, ships and aircraft page, and 17 each of medals and heroes. Each is the lead picture of that item's or person's Wikipedia article, checked by eye. Some equipment photos show the same type in another country's service, and the page says so. Some heroes are shown on their India Post stamp. They are in `img/know/`, listed with their credits in `js/know/<topic>.img.js`.
 
 The pages are in `js/know/<topic>.<en|hi|hn>.js`. How they were researched, and what was left out because it could not be confirmed, is in [`research/knowledge.md`](research/knowledge.md). `node check.js know` refuses an entry without a source, and a Hindi or Hinglish page that does not match the English one.
 

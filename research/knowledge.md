@@ -33,6 +33,18 @@ No free photo was found for:
 
 Some photos show the same type in another country's service, for example an RAF Hawk, a Swiss PC-7 and Russian T-72 and T-90 tanks. The page says so above the first entry. The defence companies have no photos, because their logos are trademarks.
 
+## Pictures of medals and heroes
+
+**Medals (awards page).** Seven medals have pictures: the Maha Vir Chakra, Vir Chakra, Ashoka Chakra, Kirti Chakra, Sena Medal, Nao Sena Medal and Vayu Sena Medal. There is none of the Param Vir Chakra or the Shaurya Chakra, because their Wikipedia pictures are not freely licensed.
+
+**Param Vir Chakra holders.** Ten have pictures. Four of them (Somnath Sharma, Karam Singh, Albert Ekka and Nirmal Jit Singh Sekhon) are India Post stamps. The rest have none, because the only pictures on Wikipedia are used there under fair use, which this app cannot copy. Captain Manoj Kumar Pandey's picture was removed, because it showed his signature, not him.
+
+**Heroes.** 17 have pictures. Each person's article was found by searching Wikipedia for their name, and a match was kept only when the article was about that person. Wrong matches were removed by hand, for example "Major Sonam Wangchuk", which matched the engineer of the same name. Also removed after checking by eye:
+- eleven Ashoka Chakra heroes, whose picture was the medal itself;
+- Lt Col Hanut Singh: a memorial;
+- Leading Seaman Chiman Singh: a group photo;
+- Able Seaman Jaswant Singh Bawa: a map.
+
 ## Gallantry awards and the Param Vir Chakra
 
 60 entries and table rows, from 98 sources. Sections: India's gallantry award system, Param Vir Chakra recipients, Param Vir Chakra: verified facts.
