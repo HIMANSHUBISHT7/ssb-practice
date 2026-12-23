@@ -22,15 +22,27 @@ On a phone, open https://himanshubisht7.github.io/ssb-practice/ in Chrome or Saf
 - **Progress → Day by day:** each day's percentage, with arrows against the last comparable day.
 - **Progress → Sections:** the last 7 days against the 7 before, seconds per question, and your weakest topic.
 
+## In a written test
+
+- **Back** and **Skip** move between questions; the numbers below jump to any of them.
+- **Clear answer** takes an answer back. In CDS and AFCAT a wrong answer loses marks and a blank does not.
+- **Mark for review** puts a yellow line under that number, and Finish warns you about marked and unanswered questions.
+- **Show solution** shows the answer and why. That question then counts as not answered and goes to the mistake notebook. Strict mode has no Show solution.
+- Each question says **New** or **Revision: seen 2 times, wrong last time, 20 Dec**, so you know whether you have met it before.
+- **Leave** keeps your place. Start the same test again (the same day's part, paper or section) and it asks whether to carry on, with the same questions, answers and time left. Today reminds you about it.
+- After the test every wrong and left question is shown with its answer. Real past papers have the answer key but no worked solution.
+- Questions are picked at random, ones you have not seen first. Options stay in the printed order.
+
 ## The exams page
 
 **Exams** has:
-- the next written-exam dates, with a countdown on Today;
+- the next written-exam dates and application deadlines, with a countdown on Today;
+- a trainer's plan: what to do each day and week, when stuck, when to guess, and in the last four weeks;
 - each exam's pattern, marking, recent cut-offs and a safe target;
 - what each SSB test is like at the board;
 - the common screening mistakes.
 
-Each part has buttons to practise it. The numbers are in `js/facts.js`: when a new notice comes out, change them there. The full research notes, with every source, are in [`research/exams.md`](research/exams.md) (CDS and AFCAT) and [`research/ssb.md`](research/ssb.md) (SSB tests).
+Each part has buttons to practise it. CDS and NDA dates update by themselves (see below). Everything else is in `js/facts.js`: when a new notice comes out, change it there. The full research notes, with every source, are in [`research/exams.md`](research/exams.md) (CDS and AFCAT) and [`research/ssb.md`](research/ssb.md) (SSB tests).
 
 ## Where the questions come from
 
@@ -39,7 +51,19 @@ Each part has buttons to practise it. The numbers are in `js/facts.js`: when a n
 - **English, general knowledge, defence and current affairs:** 2,812 questions written for this app in the styles of recent papers. Current affairs cover January 2025 to December 2026.
 - **Real past papers:** 90 CDS and NDA papers from UPSC. See below.
 
-## Keeping it up to date
+## Current affairs and dates, updated every morning
+
+A free GitHub Action ([`.github/workflows/update.yml`](.github/workflows/update.yml)) runs [`scripts/update.py`](scripts/update.py) at 07:00 India time and saves [`data/live.json`](data/live.json). It reads:
+- **upsc.gov.in, active exams:** CDS and NDA exam dates and application deadlines;
+- **afcat.edcil.co.in:** the AFCAT notices on its home page;
+- **Wikipedia, Portal:Current events:** world events for the last three days (CC BY-SA 4.0);
+- **PIB, Government of India:** press-release headlines (the feed is in Hindi).
+
+The **News** page lists 45 days of it, defence items first, with filters, Mark read, and **Make a question**, which opens Your own questions with the item filled in. Once the app has been opened online, the latest copy also works offline. Opened from the folder (`index.html`), the app has no News page data: use the website for that.
+
+If a source fails, the last good data stays and the failure is written in `errors` inside `data/live.json`. To run it by hand: Actions → Update exam dates and current affairs → Run workflow, or `python scripts/update.py`. GitHub pauses scheduled actions in a repository with no activity for 60 days; the daily commit counts as activity, but if it ever stops, re-enable it on the Actions tab.
+
+## Adding your own questions
 
 Use Practice → Written exams → Your own questions to paste new questions from news or notes, in this form:
 
@@ -67,7 +91,7 @@ AFCAT papers are not published here. The ones that exist online are memory-based
 
 ## Your data
 
-Answers and progress are saved in the browser, not in this folder and not on GitHub. To keep them safe or move to another computer, use Settings to download a backup, then restore it there.
+Answers and progress are saved in the browser, not in this folder and not on GitHub. Each device keeps its own. To keep them safe, or to use a phone and a computer, download a backup in Settings on one device and choose **Restore or combine** on the other. **Combine** keeps the work of both, each test once, with this device's settings. Replace swaps everything for the backup.
 
 ## Your own pictures
 
@@ -91,6 +115,8 @@ Put practice pictures in `pictures/` as `1.jpg`, `2.jpg` and so on. The app find
 | `js/facts.js` | Exam dates, patterns, cut-offs and SSB timings from the research |
 | `research/` | The research notes behind them, with sources |
 | `papers/` | UPSC's CDS and NDA past papers, for Get the CDS and NDA papers |
+| `scripts/update.py`, `.github/workflows/update.yml` | The morning update of dates and current affairs |
+| `data/live.json` | What the morning update found |
 | `sw.js`, `app.webmanifest` | Offline use and home-screen icon for the web version |
 
 ## After changing the code
@@ -107,5 +133,5 @@ A new file that the page loads must be added to the list in `sw.js`.
 ## Good to know
 
 - The app does not score personality or predict selection.
-- Exam patterns and current affairs change. Check the latest notice on upsc.gov.in and afcat.cdac.in.
+- Exam patterns and current affairs change. Check the latest notice on upsc.gov.in and afcat.edcil.co.in.
 - The fonts (Hind, Khand) are under the SIL Open Font License, see `fonts/OFL.txt`.

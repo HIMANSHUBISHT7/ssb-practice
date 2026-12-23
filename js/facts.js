@@ -4,8 +4,18 @@ const FACTS = {
   checked: '2026-12-23',
   dates: [ // [exam, name, written exam date, note, notice]
     ['afcat', 'AFCAT 01/2027', '2027-01-31', 'Sunday, 10:00 to 12:00, online. Admit card from 27 Jan; answer-key objections 3 to 5 Feb.', 'https://afcat.edcil.co.in/assets/images/news/Notification%20for%20AFCAT%2001%20of%202027%20Final.pdf'],
-    ['cds', 'CDS (I) 2027', '2027-04-11', 'Applications closed on 22 Dec 2026.', 'https://upsc.gov.in/uploads/2026/09/Notif-CDSE-I-27-Engl-02122027.pdf'],
+    ['cds', 'CDS (I) 2027', '2027-04-11', 'Applications close on 24 Dec 2026, 6 PM (extended).', 'https://upsc.gov.in/uploads/2026/09/Notif-CDSE-I-27-Engl-02122027.pdf'],
     ['cds', 'CDS (II) 2027', '2027-09-19', 'Notice expected on 12 May 2027, as reported from the UPSC calendar.', '']
+  ],
+  plan: [ // how a trainer would use this app, from the research notes
+    ['Every day, 2 hours', 'The three parts on Today: screening 30 minutes, after screening 30, written 60. A day moves on only when all three are done, so no topic is quietly dropped.'],
+    ['Every day, 10 minutes', 'Current affairs: read the defence and India items on the News page, and turn two of them into questions with Make a question. They then come up in your practice.'],
+    ['Once a week', 'One whole past paper in the real time, on a fixed day. Before the next day starts, go through every wrong and left question in the review.'],
+    ['When you are stuck', 'Give a question its share of the time (CDS maths: about 70 seconds), mark it for review and move on; the palette shows what is marked. Come back at the end. Afterwards read the solution; past papers have only the answer key, so look the topic up and redo it from the mistake notebook.'],
+    ['Guessing', 'CDS takes a third of the marks for a wrong answer, AFCAT one mark of three. A blind guess gains nothing on average, but once you can rule out one option a guess pays. OIR has no negative marking: answer everything.'],
+    ['Mistakes', 'Every wrong, left or peeked question goes to the mistake notebook. It comes back the next day, then at longer gaps, until you get it right three times. A question you have met before carries a Revision tag.'],
+    ['Last four weeks', 'A full paper every two or three days, the mistake notebook in between. No new topics in the last week: revise formulae and sleep at the hours of the exam.'],
+    ['SSB', 'Fill in the PIQ truthfully; the interview is built on it. Write TAT, WAT and SRT every day in the after screening part, and read them back the next day: are they things you would really do?']
   ],
   exams: [
     {

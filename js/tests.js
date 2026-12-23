@@ -24,24 +24,40 @@ async function hear(name, text, who = 0, show = true) { // the officer speaks; t
   alive(id);
 }
 
-async function quiz(name, qs, secs, blind) {
-  const a = qs.map(() => null), t = qs.map(() => 0); let i = 0, since = performance.now();
+// a written test left halfway comes back with the same questions, answers and time left
+// shortcut: one half-done test is kept, the newest; keep a list if people juggle several
+const resume = (key, make) => {
+  const L = S.live?.key === key && Array.isArray(S.live.refs) && Array.isArray(S.live.a) && S.live.a.length === S.live.refs.length ? S.live : null, qs = L?.refs.map(r => QB.get(r));
+  if (L && qs.every(Boolean) && confirm(`You left ${L.name} halfway on ${nice(L.on)}, with ${L.a.filter(x => x !== null).length} of ${qs.length} answered. Carry on with it?\n\nCancel starts a new one.`)) return [qs, L];
+  return [make(), null];
+};
+// every question you met before, and how it went the last time
+const history = () => { const m = new Map(); for (const t of S.tries) for (const r of rowsOf(t)) { const h = m.get(r[0]) || { n: 0 }; h.n++; h.right = !!r[2]; h.on = t.on; m.set(r[0], h); } return m; };
+async function quiz(name, qs, secs, blind, key = '', L = null) {
+  const a = L ? L.a : qs.map(() => null), t = L ? L.t : qs.map(() => 0), flag = L?.flag || qs.map(() => 0), peek = L?.peek || qs.map(() => 0), seen = history(); let i = L?.i || 0, since = performance.now();
+  if (L) secs = Math.max(60, Math.round(secs - t.reduce((x, y) => x + y, 0)));
   const spend = () => { const n = performance.now(); t[i] += (n - since) / 1000; since = n; };
+  const save = () => { if (key) { S.live = { key, name, on: L?.on || today(), refs: qs.map(q => q.ref), a, t, flag, peek, i }; persist(); } };
   await phase({
-    name, secs, blind, next: 'Finish the test', sure: () => { const k = a.filter(x => x === null).length; return k ? `${plural(k, 'question')} not answered. Finish anyway?` : ''; },
-    body: '<div id="q"></div><nav id="qs" class="qs" aria-label="Questions"></nav>', mount(R) {
-      const go = j => { spend(); i = Math.max(0, Math.min(qs.length - 1, j)); show(); };
-      const mark = j => { a[i] = j; if (i < qs.length - 1) go(i + 1); else show(); };
+    name, secs, blind, next: 'Finish the test', sure: () => { const k = a.filter(x => x === null).length, f = flag.filter(Boolean).length; return k || f ? `${k ? `${plural(k, 'question')} not answered. ` : ''}${f ? `${plural(f, 'question')} marked for review. ` : ''}Finish anyway?` : ''; },
+    body: '<div id="q"></div><div id="qt" class="row qtools"></div><nav id="qs" class="qs" aria-label="Questions"></nav>', mount(R) {
+      const go = j => { spend(); i = Math.max(0, Math.min(qs.length - 1, j)); show(); save(); };
+      const mark = j => { if (peek[i]) return; a[i] = j; if (i < qs.length - 1) go(i + 1); else { show(); save(); } };
       const show = () => {
-        const q = qs[i]; $('#q').innerHTML = `<p class="qn">Question ${i + 1} of ${qs.length}</p>${q.ctx ? `<div class="psg">${q.ctx}</div>` : ''}<div class="ask">${q.q}</div>${q.fig || ''}<div class="opts ${q.opts[0].startsWith('<svg') ? 'figs' : ''}">${q.opts.map((o, j) => `<button data-o="${j}" class="${a[i] === j ? 'on' : ''}"><b>${j + 1}</b><span>${o}</span></button>`).join('')}</div>`;
-        $('#qs').innerHTML = qs.map((_, j) => `<button data-i="${j}" class="${j === i ? 'at' : ''} ${a[j] !== null ? 'on' : ''}">${j + 1}</button>`).join('');
+        const q = qs[i], h = seen.get(q.ref);
+        $('#q').innerHTML = `<p class="qn"><span>Question ${i + 1} of ${qs.length}</span><span><span class="tag ${h ? 'rev' : 'new'}">${h ? `Revision: seen ${plural(h.n, 'time')}, ${h.right ? 'right' : 'wrong'} last time, ${nice(h.on)}` : 'New'}</span>${flag[i] ? ' <span class="tag fl">Marked for review</span>' : ''}</span></p>` + (peek[i]
+          ? `<div class="sol">${qView(q, a[i])}<p class="hint">${a[i] === null ? 'You saw the solution before answering, so this counts as left and comes back in your mistake notebook.' : 'Your answer was locked when you opened the solution.'}</p></div>`
+          : `${q.ctx ? `<div class="psg">${q.ctx}</div>` : ''}<div class="ask">${q.q}</div>${q.fig || ''}<div class="opts ${q.opts[0].startsWith('<svg') ? 'figs' : ''}">${q.opts.map((o, j) => `<button data-o="${j}" class="${a[i] === j ? 'on' : ''}"><b>${j + 1}</b><span>${o}</span></button>`).join('')}</div>`);
+        $('#qt').innerHTML = [['back', '← Back', i > 0], ['clear', 'Clear answer', a[i] !== null && !peek[i]], ['flag', flag[i] ? 'Unmark' : 'Mark for review', 1], ['peek', 'Show solution', !peek[i] && !S.set.strict], ['skip', 'Skip →', i < qs.length - 1]].filter(x => x[2]).map(([k, l]) => `<button class="ghost" data-t="${k}">${l}</button>`).join('');
+        $('#qs').innerHTML = qs.map((_, j) => `<button data-i="${j}" class="${j === i ? 'at' : ''} ${a[j] !== null ? 'on' : ''} ${flag[j] ? 'fl' : ''} ${peek[j] ? 'pk' : ''}" aria-label="Question ${j + 1}${a[j] !== null ? ', answered' : ''}${flag[j] ? ', marked' : ''}">${j + 1}</button>`).join('');
       };
-      $('main', R).onclick = e => { const o = e.target.closest('[data-o]'), n = e.target.closest('[data-i]'); if (o) mark(+o.dataset.o); if (n) go(+n.dataset.i); };
+      const tool = { back: () => go(i - 1), skip: () => go(i + 1), clear: () => { a[i] = null; show(); save(); }, flag: () => { flag[i] = flag[i] ? 0 : 1; show(); save(); }, peek: () => { peek[i] = 1; show(); save(); } };
+      $('main', R).onclick = e => { const o = e.target.closest('[data-o]'), n = e.target.closest('[data-i]'), k = e.target.closest('[data-t]'); if (o) mark(+o.dataset.o); if (n) go(+n.dataset.i); if (k) tool[k.dataset.t](); };
       Room.keys = e => { if (e.target.closest?.('footer,header')) return; if (e.key >= '1' && e.key <= String(qs[i].opts.length)) mark(e.key - 1); else if (e.key === 'ArrowRight') go(i + 1); else if (e.key === 'ArrowLeft') go(i - 1); };
-      show();
+      show(); save();
     }
   });
-  spend(); return { a, t };
+  spend(); if (key) { delete S.live; persist(); } return { a, t };
 }
 async function quizBack(name, qs, a, extra = '') {
   const bad = [...qs.keys()].filter(i => a[i] !== qs[i].ans);
@@ -52,7 +68,7 @@ async function quizBack(name, qs, a, extra = '') {
 // how often each type comes up in real booklets, per 50 questions (counted from DIPR-style sets); unlisted types count 1
 const OIR_W = { groupa: 9, figseries: 7, dict: 6, oddword: 5, figanalogy: 4, jumble: 4, analogy: 3, cubes: 2, twonext: 2, missdig: 2, digcount: 2, arith: 2, figclass: 2, series: 2, water: .5, spatial: .5, matrix: .5 };
 // one question with your answer marked; chosen is null when left, -1 when only "right" was kept
-const qView = (q, chosen) => `${q.ctx ? `<details class="psg"><summary>Passage</summary>${q.ctx}</details>` : ''}<div class="ask">${q.q}</div>${q.fig || ''}<div class="opts done ${q.opts[0].startsWith('<svg') ? 'figs' : ''}">${q.opts.map((o, j) => `<div class="${j === q.ans ? 'right' : j === chosen ? 'wrong' : ''}"><b>${j === q.ans ? '✓' : j === chosen ? '✗' : ''}</b><span>${o}</span></div>`).join('')}</div><p>${chosen === null ? '<b>Not answered.</b> ' : ''}${q.why}</p>`;
+const qView = (q, chosen) => `${q.ctx ? `<details class="psg"><summary>Passage</summary>${q.ctx}</details>` : ''}<div class="ask">${q.q}</div>${q.fig || ''}<div class="opts done ${q.opts[0].startsWith('<svg') ? 'figs' : ''}">${q.opts.map((o, j) => `<div class="${j === q.ans ? 'right' : j === chosen ? 'wrong' : ''}"><b>${j === q.ans ? '✓' : j === chosen ? '✗' : ''}</b><span>${o}</span></div>`).join('')}</div><p>${chosen === null ? '<b>Not answered.</b> ' : ''}${q.why || 'No worked solution is on file for this one; the tick shows the answer key.'}</p>`;
 const PACE = { oir: 20, eng: 60, gk: 60, def: 40, ca: 40, math: 72, num: 60, rma: 50 }; // seconds a question, as in the real papers
 const ahead = d => { const x = new Date(); x.setDate(x.getDate() + d); return today(x); };
 const refOf = w => w.r || (w.g ? `g:${w.g}:${w.seed}:${w.lv}` : 'd:' + w.d); // notebook entries from before the store existed
@@ -114,17 +130,17 @@ const T = {
   },
   /* ---------- written exams ---------- */
   async exam({ sec, n = 20, mark = 'cds' }) {
-    const qs = pickSec(sec, n); if (!qs.length) { await phase({ name: SEC[sec], body: `<h2>No ${esc(SEC[sec])} questions yet</h2><p>Add your own under Practice, then this part will use them.</p>` }); return; }
-    const { a, t } = await quiz(SEC[sec], qs, Math.round(qs.reduce((s, q) => s + (PACE[secOf(q.ref)] || 60), 0))); await finish('exam', SEC[sec], qs, a, t, { sec }, mark);
+    const key = `exam:${sec}:${n}:${mark}`, [qs, L] = resume(key, () => pickSec(sec, n)); if (!qs.length) { await phase({ name: SEC[sec], body: `<h2>No ${esc(SEC[sec])} questions yet</h2><p>Add your own under Practice, then this part will use them.</p>` }); return; }
+    const { a, t } = await quiz(SEC[sec], qs, Math.round(qs.reduce((s, q) => s + (PACE[secOf(q.ref)] || 60), 0)), false, key, L); await finish('exam', SEC[sec], qs, a, t, { sec }, mark);
   },
   async paper({ id, from = 0, n }) {
-    const p = QB.real.get(id); if (!p) return; const idx = usableQ(p).slice(from, n ? from + n : undefined), qs = idx.map(i => QB.get(`p:${id}:${i}`)).filter(Boolean);
-    const { a, t } = await quiz(p.name, qs, Math.round(qs.length * p.mins * 60 / p.total)); await finish('exam', p.name, qs, a, t, { sec: p.sec, paper: id, from }, p.mark);
+    const p = QB.real.get(id); if (!p) return; const key = `paper:${id}:${from}:${n || ''}`, [qs, L] = resume(key, () => usableQ(p).slice(from, n ? from + n : undefined).map(i => QB.get(`p:${id}:${i}`)).filter(Boolean));
+    const { a, t } = await quiz(p.name, qs, Math.round(qs.length * p.mins * 60 / p.total), false, key, L); await finish('exam', p.name, qs, a, t, { sec: p.sec, paper: id, from }, p.mark);
   },
   // AFCAT order: general awareness, English, numerical ability, then reasoning and military aptitude
   async mock({ n = 50 }) {
-    const qs = AFCAT_MIX.flatMap(([s, share]) => pickSec(s, Math.round(n * share))), name = NAME.mock;
-    if (!qs.length) return; const { a, t } = await quiz(name, qs, Math.round(qs.length * 72)); await finish('exam', name, qs, a, t, { sec: 'mock' }, 'afcat');
+    const key = `mock:${n}`, [qs, L] = resume(key, () => AFCAT_MIX.flatMap(([s, share]) => pickSec(s, Math.round(n * share)))), name = NAME.mock;
+    if (!qs.length) return; const { a, t } = await quiz(name, qs, Math.round(qs.length * 72), false, key, L); await finish('exam', name, qs, a, t, { sec: 'mock' }, 'afcat');
   },
 
   /* ---------- picture stories ---------- */

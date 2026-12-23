@@ -10,9 +10,9 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
 
 /* ---------- saved data: everything stays in this browser ---------- */
 const KEY = 'ssb.v1';
-const FRESH = () => ({ v: 1, ready: false, set: { level: 1, target: 12, strict: false, paper: false, sound: true, board: '', exams: ['cds', 'afcat'] }, sessions: [], tries: [], wrong: [], piq: {}, seen: {}, cur: {}, mine: [], saved: '' });
+const FRESH = () => ({ v: 1, ready: false, set: { level: 1, target: 12, strict: false, paper: false, sound: true, board: '', exams: ['cds', 'afcat'] }, sessions: [], tries: [], wrong: [], piq: {}, seen: {}, cur: {}, mine: [], read: [], saved: '' });
 // fills in what older saves and backups lack; a part-finished hour from before the three blocks starts again
-const fit = o => ({ ...FRESH(), ...o, set: { ...FRESH().set, ...o.set }, cur: o.cur && !o.cur.steps ? o.cur : {}, mine: Array.isArray(o.mine) ? o.mine : [] });
+const fit = o => ({ ...FRESH(), ...o, set: { ...FRESH().set, ...o.set }, cur: o.cur && !o.cur.steps ? o.cur : {}, mine: Array.isArray(o.mine) ? o.mine : [], read: Array.isArray(o.read) ? o.read : [] });
 const usable = o => o && typeof o === 'object' && ['sessions', 'tries', 'wrong'].every(k => Array.isArray(o[k])) && o.tries.every(t => t && typeof t.k === 'string');
 let S = load();
 function load() {
@@ -123,7 +123,7 @@ async function speak(o) {
     return { ...f, voice: m && await m.stop() };
   } finally { m?.stop(); }
 }
-function leaveRoom() { if (confirm('Leave this exercise? Finished parts are saved. The part you are in will start again next time.')) { Room.id++; hush(); Room.kill?.(); } }
+function leaveRoom() { if (confirm('Leave this exercise? Finished parts are saved. A written test keeps its answers and carries on when you start it again; anything else starts again.')) { Room.id++; hush(); Room.kill?.(); } }
 
 async function enter(title, job) {
   if (Room.on) return; Room.on = true; Room.id++; Room.title = title; document.body.classList.add('running'); awake(); let ok = false;
