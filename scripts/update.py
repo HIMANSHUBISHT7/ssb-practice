@@ -50,7 +50,7 @@ def afcat():
     for m in re.finditer(r'AFCAT\s*(0[12])/(\d{4})[^.]{0,120}?(?:HELD|SCHEDULED|CONDUCTED)\s+ON\s+(\d{2})/(\d{2})/(\d{4})', t, re.I):
         d = {'name': f'AFCAT {m[1]}/{m[2]}', 'date': f'{m[5]}-{m[4]}-{m[3]}'}
         if d not in dates: dates.append(d)
-    return {'news': news[:6], 'dates': dates}
+    return {'news': news[:6], 'dates': dates, 'checked': today.isoformat()}  # the site refuses GitHub's machines, so this can be old
 
 
 def pib():

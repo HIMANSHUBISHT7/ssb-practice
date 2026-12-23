@@ -55,7 +55,7 @@ Each part has buttons to practise it. CDS and NDA dates update by themselves (se
 
 A free GitHub Action ([`.github/workflows/update.yml`](.github/workflows/update.yml)) runs [`scripts/update.py`](scripts/update.py) at 07:00 India time and saves [`data/live.json`](data/live.json). It reads:
 - **upsc.gov.in, active exams:** CDS and NDA exam dates and application deadlines;
-- **afcat.edcil.co.in:** the AFCAT notices on its home page;
+- **afcat.edcil.co.in:** the AFCAT notices on its home page. That site refuses GitHub's machines, so these refresh only when someone runs the script on their own computer and pushes `data/live.json`; the app shows their date. AFCAT exam dates are in `js/facts.js`;
 - **Wikipedia, Portal:Current events:** world events for the last three days (CC BY-SA 4.0);
 - **PIB, Government of India:** press-release headlines (the feed is in Hindi).
 
