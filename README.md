@@ -44,6 +44,12 @@ On a phone, open https://himanshubisht7.github.io/ssb-practice/ in Chrome or Saf
 
 Each part has buttons to practise it. CDS and NDA dates update by themselves (see below). Everything else is in `js/facts.js`: when a new notice comes out, change it there. The full research notes, with every source, are in [`research/exams.md`](research/exams.md) (CDS and AFCAT) and [`research/ssb.md`](research/ssb.md) (SSB tests).
 
+## Know your forces
+
+**Knowledge** has seven topics: gallantry awards and every Param Vir Chakra; heroes' stories; wars and operations; ranks, units and regiments; weapons, ships and aircraft; borders, coasts and bases; briefings, customs, exercises and a glossary. Each page can be read in English, हिंदी or Hinglish, has a search box, and every entry names its sources with links, mostly official ones (gallantryawards.gov.in, the three services, MoD, PIB, MHA). Any entry can be turned into a practice question with **Make a question**.
+
+The pages are in `js/know/<topic>.<en|hi|hn>.js`. How they were researched, and what was left out because it could not be confirmed, is in [`research/knowledge.md`](research/knowledge.md). `node check.js know` refuses an entry without a source, and a Hindi or Hinglish page that does not match the English one.
+
 ## Where the questions come from
 
 - **Reasoning:** generated, 31 question types. Each test uses the types in about the proportions of the real OIR booklets.
@@ -91,7 +97,9 @@ AFCAT papers are not published here. The ones that exist online are memory-based
 
 ## Your data
 
-Answers and progress are saved in the browser, not in this folder and not on GitHub. Each device keeps its own. To keep them safe, or to use a phone and a computer, download a backup in Settings on one device and choose **Restore or combine** on the other. **Combine** keeps the work of both, each test once, with this device's settings. Replace swaps everything for the backup.
+Answers and progress are saved in the browser, not in this folder and not on GitHub. Each device keeps its own.
+
+Several people can share one device: Settings → **Who is practising**. Give yourself a name, then **Add a new person** for anyone else. Each person has their own days, answers, mistake notebook and file; past papers are shared. Today shows who is practising. To keep them safe, or to use a phone and a computer, download a backup in Settings on one device and choose **Restore or combine** on the other. **Combine** keeps the work of both, each test once, with this device's settings. Replace swaps everything for the backup.
 
 ## Your own pictures
 
@@ -112,6 +120,7 @@ Put practice pictures in `pictures/` as `1.jpg`, `2.jpg` and so on. The app find
 | `js/mirror.js` | Compares what you write, say and do |
 | `js/tests.js` | Each exercise, step by step |
 | `js/app.js` | Daily plans and pages |
+| `js/know.js`, `js/know/` | Knowledge pages, in English, Hindi and Hinglish |
 | `js/facts.js` | Exam dates, patterns, cut-offs and SSB timings from the research |
 | `research/` | The research notes behind them, with sources |
 | `papers/` | UPSC's CDS and NDA past papers, for Get the CDS and NDA papers |
@@ -126,6 +135,7 @@ Run `node check.js`. It checks:
 - every question in the banks;
 - the planning exercises and obstacle courses;
 - that `papers/` holds only UPSC's CDS and NDA papers;
+- that every Knowledge entry has a source, and the translations match the English;
 - the list of files kept for offline use.
 
 A new file that the page loads must be added to the list in `sw.js`.

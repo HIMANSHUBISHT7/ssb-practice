@@ -1,4 +1,4 @@
-// Self-check for the generators. Run: node check.js   (or one part: node check.js q0|q1|q2|q3|m0|m1|banks|gpe|course|papers|offline)
+// Self-check for the generators. Run: node check.js   (or one part: node check.js q0|q1|q2|q3|m0|m1|banks|gpe|course|papers|know|offline)
 const fs = require('fs'), vm = require('vm'), assert = require('assert'), { spawn } = require('child_process');
 const SHARDS = 4, part = process.argv[2];
 
@@ -71,6 +71,30 @@ const PARTS = {
     assert(files.length === list.length && list.every(f => files.includes(f)), 'papers/index.json must list every file in papers/');
     let n = 0; for (const f of list) for (const p of JSON.parse(fs.readFileSync(`${dir}/${f}`, 'utf8')).papers) { n++; assert(/^(cds|nda)-/.test(p.id), `${f} ${p.id}: only UPSC's CDS and NDA papers are published`); assert(p.q.every(x => !x.why), `${f} ${p.id}: explanations are someone else's writing`); }
     return `${n} published UPSC papers`;
+  },
+  know() { // every fact names an https source, and the Hindi and Hinglish pages match the English one entry for entry
+    const dir = `${__dirname}/js/know`, kept = eval(fs.readFileSync(`${__dirname}/sw.js`, 'utf8').match(/FILES = (\[.*?\]);/s)[1]);
+    const topics = [...fs.readFileSync(`${__dirname}/js/know.js`, 'utf8').matchAll(/^  \['(\w+)', \{ en:/gm)].map(m => m[1]), url = u => assert(/^https:\/\/[^\s"<>]+$/.test(u), 'not an https link: ' + u);
+    const load = f => { const m = fs.readFileSync(`${dir}/${f}`, 'utf8').match(/^KNOW\['(\w+\.(?:en|hi|hn))'\] = ([\s\S]*);\s*$/); assert(m && m[1] + '.js' === f, f + ": must hold KNOW['<topic>.<lang>'] = {...};"); return JSON.parse(m[2]); };
+    const shape = D => JSON.stringify(D.sections.map(s => [s.id, s.table ? [s.table.head.length, s.table.rows.length] : 0, (s.src || []).map(x => x[1]), (s.entries || []).map(x => [x.id, x.src.map(y => y[1]), (x.facts || []).length])]));
+    assert(topics.length >= 7, 'topics not found in js/know.js'); let n = 0, files = 0;
+    for (const t of topics) {
+      const en = load(`${t}.en.js`), want = shape(en);
+      for (const l of ['en', 'hi', 'hn']) {
+        const f = `${t}.${l}.js`; if (l !== 'en' && !fs.existsSync(`${dir}/${f}`)) continue; files++; // a missing translation shows the English page
+        const D = l === 'en' ? en : load(f), at = f + ': '; assert(kept.includes('js/know/' + f), at + 'missing from sw.js'); assert(/^\d{4}-\d\d-\d\d$/.test(D.checked), at + 'checked date');
+        assert(D.sections.length && new Set(D.sections.map(s => s.id)).size === D.sections.length, at + 'sections');
+        for (const s of D.sections) {
+          assert(/^[a-z0-9-]+$/.test(s.id) && s.title, at + s.id + ': id and title');
+          if (s.table) { assert(s.table.rows.every(r => r.length === s.table.head.length && r.every(c => typeof c === 'string' && c)), at + s.id + ': table rows'); assert(s.src?.length, at + s.id + ': a table needs its sources'); }
+          (s.src || []).forEach(x => url(x[1]));
+          const ids = (s.entries || []).map(x => x.id); assert(new Set(ids).size === ids.length, at + s.id + ': same entry twice');
+          for (const x of s.entries || []) { assert(/^[a-z0-9-]+$/.test(x.id) && x.title && x.text && x.src?.length, at + x.id + ': id, title, text and a source'); x.src.forEach(y => url(y[1])); assert(!/\bundefined\b|\[object|<script/i.test(JSON.stringify(x)), at + x.id + ': bad text'); if (l === 'en') n++; }
+        }
+        if (l !== 'en') assert(shape(D) === want, at + 'its sections, entries, facts and sources must match the English page');
+      }
+    }
+    return `${n} entries with sources, ${files} pages`;
   },
   offline() { // sw.js must keep every file the page needs, and only files that exist
     const read = f => fs.readFileSync(`${__dirname}/${f}`, 'utf8'), kept = eval(read('sw.js').match(/FILES = (\[.*?\]);/s)[1]);

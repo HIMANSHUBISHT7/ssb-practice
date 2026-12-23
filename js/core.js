@@ -9,7 +9,10 @@ const seedNow = () => Math.floor(Math.random() * 1e9);
 const wait = ms => new Promise(r => setTimeout(r, ms));
 
 /* ---------- saved data: everything stays in this browser ---------- */
-const KEY = 'ssb.v1';
+// several people can practise on one device: each has their own saved data under their own key; papers are shared
+const PEOPLE = () => { try { const l = JSON.parse(localStorage.getItem('ssb.people')); return Array.isArray(l) ? l : []; } catch { return []; } };
+let KEY = PEOPLE().some(p => p.k === localStorage.getItem('ssb.who')) ? localStorage.getItem('ssb.who') : 'ssb.v1';
+const whoName = () => PEOPLE().find(p => p.k === KEY)?.n || '';
 const FRESH = () => ({ v: 1, ready: false, set: { level: 1, target: 12, strict: false, paper: false, sound: true, board: '', exams: ['cds', 'afcat'] }, sessions: [], tries: [], wrong: [], piq: {}, seen: {}, cur: {}, mine: [], read: [], saved: '' });
 // fills in what older saves and backups lack; a part-finished hour from before the three blocks starts again
 const fit = o => ({ ...FRESH(), ...o, set: { ...FRESH().set, ...o.set }, cur: o.cur && !o.cur.steps ? o.cur : {}, mine: Array.isArray(o.mine) ? o.mine : [], read: Array.isArray(o.read) ? o.read : [] });

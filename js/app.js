@@ -75,7 +75,7 @@ const bib = n => { const s = String(n); return `<svg class="bib" viewBox="0 0 32
 const go = h => location.hash = h;
 const daysTo = s => Math.round((new Date(s + 'T00:00') - new Date(today() + 'T00:00')) / 864e5);
 const when = s => new Date(s + 'T00:00').toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
-let LIVE = null, pendingQ = ''; // LIVE: data/live.json, refreshed every morning by .github/workflows/update.yml
+let LIVE = null, pendingQ = null; // pendingQ: {sec, text} to fill into Your own questions // LIVE: data/live.json, refreshed every morning by .github/workflows/update.yml
 // exam dates: UPSC's own list from LIVE beats the dates typed into facts.js
 const examDates = () => {
   const up = (LIVE?.exams || []).filter(x => x.date >= today()).map(x => [x.exam, x.name, x.date, x.deadline >= today() ? `Apply by ${x.deadlineText}.` : 'Applications closed.', 'https://upsc.gov.in/examinations/active-exams']);
@@ -100,7 +100,7 @@ const PAGE = {
       const cur = S.cur[b], wait = blockN(b) > n, steps = cur ? cur.steps : plan(b, blockN(b)), mins = steps.slice(cur?.i || 0).reduce((t, s) => t + s.m, 0);
       return `<article class="block ${wait ? 'done' : ''}"><h2>${BLOCK[b][0]}</h2><p>${wait ? `<b>Done for day ${n}.</b> Day ${n + 1} opens when the other parts of day ${n} are finished.` : esc(BLOCK[b][1])}</p>${wait ? '' : `<ol class="parts">${steps.map((s, i) => `<li class="${cur && i < cur.i ? 'done' : ''}"><span>${esc(labelOf(s))}</span><b>${s.m}<small> min</small></b></li>`).join('')}</ol>`}<div class="row">${wait ? '<a class="btn ghost" href="#practice">Practise freely meanwhile</a>' : `<button class="go" data-block="${b}">${cur ? `Continue at part ${cur.i + 1}` : 'Begin'}</button><small>Day ${n} of ${N}, about ${mins} min</small>`}</div></article>`;
     };
-    return `<section class="hero"><div class="lead"><h1>Day ${n}</h1><p>${justDone ? `Day ${n - 1} is complete. Day ${n} is ready whenever you are; tomorrow is fine.` : `${bs.length === 3 ? 'Three' : 'Two'} parts, in any order, at any time of the day. The day moves on only when all of them are finished, and a part you leave halfway waits for you.`}${left >= 0 ? ` Your board is ${left ? `in ${plural(left, 'day')}` : 'today'}.` : ''}</p>${next.length ? `<p>${next.map(x => `${esc(x[1])} is in ${plural(daysTo(x[2]), 'day')}${/^Apply/.test(x[3]) ? ` (${esc(x[3].replace(/\.$/, '').replace(/^A/, 'a'))})` : ''}.`).join(' ')} <a href="#exams">What each exam asks</a></p>` : ''}${fresh ? `<p><a href="#news">Current affairs: ${fresh} new since yesterday</a></p>` : ''}${S.live ? `<p>You left <b>${esc(S.live.name)}</b> halfway on ${nice(S.live.on)}. Start the same test again and it carries on from question ${S.live.i + 1}.</p>` : ''}<p><a class="btn quiet" href="#day/${today()}">Today's results, question by question</a></p></div><div class="flag">${bib(n)}</div></section>
+    return `<section class="hero"><div class="lead">${PEOPLE().length > 1 ? `<p class="who">Practising as <b>${esc(whoName())}</b> · <a href="#settings/people">change</a></p>` : ''}<h1>Day ${n}</h1><p>${justDone ? `Day ${n - 1} is complete. Day ${n} is ready whenever you are; tomorrow is fine.` : `${bs.length === 3 ? 'Three' : 'Two'} parts, in any order, at any time of the day. The day moves on only when all of them are finished, and a part you leave halfway waits for you.`}${left >= 0 ? ` Your board is ${left ? `in ${plural(left, 'day')}` : 'today'}.` : ''}</p>${next.length ? `<p>${next.map(x => `${esc(x[1])} is in ${plural(daysTo(x[2]), 'day')}${/^Apply/.test(x[3]) ? ` (${esc(x[3].replace(/\.$/, '').replace(/^A/, 'a'))})` : ''}.`).join(' ')} <a href="#exams">What each exam asks</a></p>` : ''}${fresh ? `<p><a href="#news">Current affairs: ${fresh} new since yesterday</a></p>` : ''}${S.live ? `<p>You left <b>${esc(S.live.name)}</b> halfway on ${nice(S.live.on)}. Start the same test again and it carries on from question ${S.live.i + 1}.</p>` : ''}<p><a class="btn quiet" href="#day/${today()}">Today's results, question by question</a></p></div><div class="flag">${bib(n)}</div></section>
       <section class="band blocks">${bs.map(card).join('')}</section>
       <section class="band"><h2>${N} days in the programme</h2><p>A day moves on only when all its parts are finished. Skip one and you stay on that day, so nothing is missed${streak() > 1 ? `. You have practised ${streak()} days in a row` : ''}.</p>${roster()}</section>
       <section class="strands"><a href="#mirror" class="t"><h2>Thought <span lang="hi">मनसा</span></h2><p>The psychologist reads what you write.</p><b>${th}</b><small>answers written</small></a><a href="#mirror" class="w"><h2>Word <span lang="hi">वाचा</span></h2><p>The interviewing officer hears what you say.</p><b>${sp}</b><small>times you spoke</small></a><a href="#mirror" class="d"><h2>Deed <span lang="hi">कर्मणा</span></h2><p>The GTO watches what you do.</p><b>${dd}</b><small>real deeds noted</small></a></section>
@@ -137,6 +137,8 @@ const PAGE = {
       ${days.map(d => `<h2>${when(d)}</h2><ul class="plain news">${list.filter(x => x.d === d).sort((a, b) => (b.tag === 'defence') - (a.tag === 'defence')).map(x => `<li class="${read.has(x.id) ? 'read' : ''}"><div><b${x.lang === 'hi' ? ' lang="hi"' : ''}>${esc(x.t)}</b><small>${x.src === 'pib' ? 'Government of India press release (PIB)' : 'Wikipedia, Current events'}${x.tag === 'defence' ? ' · Defence' : ''}${/^https:\/\//.test(x.link) ? ` · <a href="${esc(x.link)}" target="_blank" rel="noopener">Read more</a>` : ''}</small></div><div class="row"><button class="ghost" data-do="newsread" data-id="${esc(x.id)}">${read.has(x.id) ? 'Read ✓' : 'Mark read'}</button><button class="ghost" data-do="newsq" data-id="${esc(x.id)}">Make a question</button></div></li>`).join('')}</ul>`).join('') || '<p>Nothing here yet.</p>'}
       <p class="hint">World: Wikipedia, Portal:Current events, CC BY-SA 4.0. India: Press Information Bureau, Government of India; its feed gives headlines in Hindi.</p></section>`;
   },
+
+  know(a) { return knowPage(a); },
 
   mirror() {
     const { rows, total } = strands(), h = habits(), ins = insights(), pc = x => Math.round(x * 100) + '%', mark = (on, v, w) => `<td class="${w}"><i class="${on ? 'on' : v ? 'some' : ''}"></i>${v || '–'}</td>`;
@@ -188,12 +190,20 @@ const PAGE = {
 
   settings() {
     return `<section class="band"><h1>Settings</h1><form id="setup">${setupForm()}<button class="go">Save settings</button></form></section>
+      <section class="band" id="people"><h2>Who is practising</h2>${people()}</section>
       <section class="band"><h2>Backup</h2><p>Your work is stored in this browser only. Clearing the browser's site data deletes it, so keep a backup in this folder once a week. Using two devices? Download a backup on one and choose Restore or combine on the other: Combine keeps the work from both. ${S.saved ? `Last one: ${nice(S.saved)}.` : 'You have not made one yet.'}</p><div class="row"><button class="go" data-do="backup">Download a backup</button><label class="ghost btn">Restore or combine<input type="file" id="restore" accept=".json,application/json" hidden></label></div></section>
       <section class="band"><h2>Your own pictures</h2><p>Put real practice pictures in the <b>pictures</b> folder, named 1.jpg, 2.jpg, 3.jpg and so on. They are mixed with the drawn ones. ${own.length ? `${plural(own.length, 'picture')} found.` : 'None found yet.'}</p></section>
       <section class="band"><h2>Start over</h2><p>Deletes every session, answer and note from this browser.</p><button class="ghost" data-do="wipe">Delete everything</button></section>`;
   }
 };
 
+function people() {
+  const l = PEOPLE(), me = whoName();
+  return `<p>Each person on this device has their own days, answers and notebook. Past papers are shared. ${l.length ? `Now: <b>${esc(me || 'no name yet')}</b>.` : 'Give yourself a name first, then add anyone else who uses this device.'}</p>
+    ${l.filter(p => p.k !== KEY).length ? `<ul class="plain">${l.filter(p => p.k !== KEY).map(p => `<li><div><b>${esc(p.n)}</b></div><div class="row"><button class="ghost" data-do="whogo" data-who="${esc(p.k)}">Switch to ${esc(p.n)}</button><button class="ghost" data-do="whodel" data-who="${esc(p.k)}">Remove</button></div></li>`).join('')}</ul>` : ''}
+    <form id="who" class="row">${field('name', me ? 'Your name' : 'Your name on this device', { val: me })}<button class="ghost" name="do" value="name">Save name</button>${me ? `<button class="ghost" name="do" value="add">Add a new person</button>` : ''}</form>`;
+}
+function switchTo(k) { persist(); KEY = k; localStorage.setItem('ssb.who', k); S = load(); toast(`Now practising as ${whoName()}.`); go('today'); route(); }
 function roster() {
   const N = S.set.target;
   return `<div class="roster weeks" style="--cols:${N}">${blocks().map(b => { const k = blockN(b) - 1; return `<span class="rl">${BLOCK[b][0]}</span>${Array.from({ length: N }, (_, w) => { const got = Math.max(0, Math.min(7, k - w * 7)); return `<span class="wk ${got > 3 ? 'hi' : ''}" style="--f:${(got / 7).toFixed(2)}" data-tip="${BLOCK[b][0]}, week ${w + 1}: ${got} of 7">${got || ''}</span>`; }).join('')}`; }).join('')}</div><p class="hint">Columns are weeks. A square fills as that week's sessions are finished.</p>`;
@@ -258,11 +268,11 @@ function drawTrend() {
 function route() {
   if (Room.on) return; const [p, a] = location.hash.slice(1).split('/'), k = PAGE[p] ? p : 'today'; CLIP.clear();
   $('#page').innerHTML = PAGE[k](a || ''); $$('nav.top a').forEach(e => e.toggleAttribute('aria-current', e.hash === '#' + ({ log: 'progress', day: 'progress', mine: 'practice' }[k] || k))); drawTrend(); scrollTo(0, 0); const at = a && document.getElementById(a); if (at) at.scrollIntoView();
-  if (k === 'mine' && pendingQ && $('#mine')) { const f = $('#mine'); f.elements.text.value = pendingQ; pendingQ = ''; const r = $('[name=sec][value=ca]', f); if (r) r.checked = true; f.elements.text.focus(); }
+  if (k === 'mine' && pendingQ && $('#mine')) { const f = $('#mine'); f.elements.text.value = pendingQ.text; const r = $(`[name=sec][value=${pendingQ.sec}]`, f); pendingQ = null; if (r) r.checked = true; f.elements.text.focus(); }
 }
 function backup() {
   S.saved = today(); persist(); const u = URL.createObjectURL(new Blob([JSON.stringify(S)], { type: 'application/json' }));
-  Object.assign(document.createElement('a'), { href: u, download: `ssb-backup-${today()}.json` }).click(); setTimeout(() => URL.revokeObjectURL(u), 5000); toast('Backup downloaded. Keep it in your SSB folder.');
+  Object.assign(document.createElement('a'), { href: u, download: `ssb-backup-${whoName() ? whoName().replace(/[^\w-]+/g, '-') + '-' : ''}${today()}.json` }).click(); setTimeout(() => URL.revokeObjectURL(u), 5000); toast('Backup downloaded. Keep it in your SSB folder.');
 }
 // two devices' records as one: everything from both, nothing twice; this device's settings win
 function merge(a, b) {
@@ -278,12 +288,21 @@ document.addEventListener('click', e => {
   if (d === 'backup') backup(); if (d === 'print') print(); if (d === 'webpapers') { toast('Downloading the papers…'); webPapers(); }
   if (d === 'randpaper') { const l = [...QB.real.values()].filter(p => usableQ(p).length && (p.mark !== 'afcat' || S.set.exams.includes('afcat')) && !S.tries.some(t => t.paper === p.id)); if (!l.length) toast('You have tried every paper on this device. Pick one to do again.'); else { const p = l[Math.floor(Math.random() * l.length)]; toast(`${p.name}, the whole paper.`); free('paper', { id: p.id }); } }
   if (d === 'newsread') { const id = e.target.dataset.id, on = !S.read.includes(id); S.read = on ? [...S.read, id].slice(-2000) : S.read.filter(x => x !== id); persist(); e.target.closest('li').classList.toggle('read', on); e.target.textContent = on ? 'Read ✓' : 'Mark read'; }
-  if (d === 'newsq') { const x = LIVE?.news.find(n => n.id === e.target.dataset.id); if (x) { pendingQ = `Q: \nA) \nB) \nC) \nD) \nAns: \nWhy: ${x.t} (${x.link})\nTopic: Current affairs`; go('mine'); toast('Write one question about it and four options, then add it.'); } }
+  if (d === 'newsq') { const x = LIVE?.news.find(n => n.id === e.target.dataset.id); if (x) { pendingQ = { sec: 'ca', text: `Q: \nA) \nB) \nC) \nD) \nAns: \nWhy: ${x.t} (${x.link})\nTopic: Current affairs` }; go('mine'); toast('Write one question about it and four options, then add it.'); } }
   if (d === 'mine-del' && confirm('Delete this question?')) { S.mine = S.mine.filter(x => x.id !== e.target.closest('[data-id]').dataset.id); persist(); route(); }
+  if (d === 'whogo') switchTo(e.target.dataset.who);
+  if (d === 'whodel') { const p = PEOPLE().find(x => x.k === e.target.dataset.who); if (p && p.k !== KEY && confirm(`Remove ${p.n} and all of ${p.n}'s progress from this device? Download their backup first if it may be wanted.`)) { localStorage.removeItem(p.k); localStorage.setItem('ssb.people', JSON.stringify(PEOPLE().filter(x => x.k !== p.k))); toast(`${p.n} removed.`); route(); } }
   if (d === 'wipe' && confirm('Delete every session, answer and note from this browser? This cannot be undone. Download a backup first if you may want them later.')) { S = FRESH(); persist(); go('today'); route(); }
 });
 document.addEventListener('submit', e => {
   e.preventDefault();
+  if (e.target.id === 'who') {
+    const name = e.target.elements.name.value.trim().slice(0, 40), l = PEOPLE(), add = e.submitter?.value === 'add';
+    if (!name) return toast('Write a name first.', true);
+    if (l.some(p => p.n.toLowerCase() === name.toLowerCase() && (add || p.k !== KEY))) return toast(`${name} is already on this device. Switch to them below.`, true);
+    if (add) { const k = 'ssb.v1.' + Date.now().toString(36); localStorage.setItem('ssb.people', JSON.stringify([...l, { n: name, k }])); return switchTo(k); }
+    localStorage.setItem('ssb.people', JSON.stringify(l.some(p => p.k === KEY) ? l.map(p => p.k === KEY ? { ...p, n: name } : p) : [...l, { n: name, k: KEY }])); toast(`Saved. This is ${name}'s progress.`); route();
+  }
   if (e.target.id === 'setup') { const first = !S.ready; readSetup(e.target); first ? route() : toast('Settings saved.'); }
   if (e.target.id === 'mine') { const f = e.target.elements, { out, bad } = parseMine(f.text.value, $('[name="sec"]:checked', e.target).value); S.mine.push(...out); if (persist()) { toast(`${plural(out.length, 'question')} added.${bad.length ? ` ${bad.length} not understood, starting: ${bad[0]}` : ''}`, !!bad.length); if (out.length) route(); } }
   if (e.target.id === 'piq') { BANK.PIQ.forEach(([k]) => S.piq[k] = e.target.elements[k].value.trim()); if (persist()) toast('Your file is saved.'); }
