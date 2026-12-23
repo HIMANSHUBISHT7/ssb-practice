@@ -15,6 +15,24 @@ The Hindi (हिंदी) and Hinglish pages are translations of the English o
 
 Found a mistake? The source linked under the entry is the authority. Correct `js/know/<topic>.en.js` and its `.hi.js` and `.hn.js` files, then run `node check.js know`.
 
+## Photos (weapons, ships and aircraft)
+
+83 of the 95 weapons, vehicles, ships, aircraft and missiles have a photo. Each one is the lead photo of the item's English Wikipedia article, taken only when the file is on Wikimedia Commons under a free licence: public domain, CC0, CC BY, CC BY-SA, GFDL, GODL-India or a Government of India edict. Each photo is credited under the picture with its photographer, its licence and a link to its Commons page. Each was shrunk to 520 pixels wide, and its camera data was removed.
+
+Every photo was checked by eye against its entry. Removed after checking:
+- Il-76MD: the entry's source was a list page, whose photo was a Jaguar. It now uses the Il-76 article's photo.
+- Helina and Dhruvastra: the photo showed the ground-launched Nag.
+- Mission Divyastra, Tejas Mk1A and Rafale-M: the photo repeated another entry's and did not show that test or version.
+- Nagastra-1: the photo mostly showed people at an exhibition.
+
+No free photo was found for:
+- Arihant-class submarines and the K-4 missile;
+- the Arnala-class corvettes, Sandhayak-class survey ships and MQ-9B;
+- the long-range hypersonic missile;
+- the light and protected vehicles.
+
+Some photos show the same type in another country's service, for example an RAF Hawk, a Swiss PC-7 and Russian T-72 and T-90 tanks. The page says so above the first entry. The defence companies have no photos, because their logos are trademarks.
+
 ## Gallantry awards and the Param Vir Chakra
 
 60 entries and table rows, from 98 sources. Sections: India's gallantry award system, Param Vir Chakra recipients, Param Vir Chakra: verified facts.

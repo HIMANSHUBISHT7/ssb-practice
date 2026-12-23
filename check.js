@@ -77,7 +77,7 @@ const PARTS = {
     const topics = [...fs.readFileSync(`${__dirname}/js/know.js`, 'utf8').matchAll(/^  \['(\w+)', \{ en:/gm)].map(m => m[1]), url = u => assert(/^https:\/\/[^\s"<>]+$/.test(u), 'not an https link: ' + u);
     const load = f => { const m = fs.readFileSync(`${dir}/${f}`, 'utf8').match(/^KNOW\['(\w+\.(?:en|hi|hn))'\] = ([\s\S]*);\s*$/); assert(m && m[1] + '.js' === f, f + ": must hold KNOW['<topic>.<lang>'] = {...};"); return JSON.parse(m[2]); };
     const shape = D => JSON.stringify(D.sections.map(s => [s.id, s.table ? [s.table.head.length, s.table.rows.length] : 0, (s.src || []).map(x => x[1]), (s.entries || []).map(x => [x.id, x.src.map(y => y[1]), (x.facts || []).length])]));
-    assert(topics.length >= 7, 'topics not found in js/know.js'); let n = 0, files = 0;
+    assert(topics.length >= 7, 'topics not found in js/know.js'); let n = 0, files = 0, photos = 0; const used = new Set();
     for (const t of topics) {
       const en = load(`${t}.en.js`), want = shape(en);
       for (const l of ['en', 'hi', 'hn']) {
@@ -93,8 +93,14 @@ const PARTS = {
         }
         if (l !== 'en') assert(shape(D) === want, at + 'its sections, entries, facts and sources must match the English page');
       }
+      const fi = `${t}.img.js`; if (fs.existsSync(`${dir}/${fi}`)) { // photos: each for a real entry, on disk, with its photographer, licence and Commons page
+        const m = fs.readFileSync(`${dir}/${fi}`, 'utf8').match(/KNOW\['(\w+)\.img'\] = ([\s\S]*);\s*$/); assert(m && m[1] === t, fi + ": must hold KNOW['<topic>.img'] = {...};"); assert(kept.includes('js/know/' + fi), fi + ': missing from sw.js'); files++;
+        const ids = new Set(en.sections.flatMap(s => (s.entries || []).map(x => x.id)));
+        for (const [k, [f, w, h, by, lic, u]] of Object.entries(JSON.parse(m[2]))) { assert(ids.has(k), fi + ': no entry ' + k); assert(/^img\/know\/[\w-]+\.jpg$/.test(f) && fs.existsSync(`${__dirname}/${f}`) && w > 0 && h > 0 && by && lic && /^https:\/\/commons\.wikimedia\.org\/wiki\/File:\S+$/.test(u), fi + ': ' + k + ': file, size, photographer, licence and Commons page'); used.add(f); photos++; }
+      }
     }
-    return `${n} entries with sources, ${files} pages`;
+    const loose = fs.readdirSync(`${__dirname}/img/know`).filter(f => !used.has('img/know/' + f)); assert(!loose.length, 'photos no page uses: ' + loose.join(', '));
+    return `${n} entries with sources, ${photos} photos with credits, ${files} files`;
   },
   offline() { // sw.js must keep every file the page needs, and only files that exist
     const read = f => fs.readFileSync(`${__dirname}/${f}`, 'utf8'), kept = eval(read('sw.js').match(/FILES = (\[.*?\]);/s)[1]);
