@@ -1,6 +1,8 @@
 {
-"checked": "2026-12-23T05:11Z",
-"errors": [],
+"checked": "2026-12-23T05:27Z",
+"errors": [
+"afcat: HTTPError: HTTP Error 403: Forbidden"
+],
 "exams": [
 {
 "exam": "cds",
