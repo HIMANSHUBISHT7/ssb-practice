@@ -13,9 +13,9 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
 const PEOPLE = () => { try { const l = JSON.parse(localStorage.getItem('ssb.people')); return Array.isArray(l) ? l : []; } catch { return []; } };
 let KEY = PEOPLE().some(p => p.k === localStorage.getItem('ssb.who')) ? localStorage.getItem('ssb.who') : 'ssb.v1';
 const whoName = () => PEOPLE().find(p => p.k === KEY)?.n || '';
-const FRESH = () => ({ v: 1, ready: false, set: { level: 1, target: 12, strict: false, paper: false, sound: true, board: '', exams: ['cds', 'afcat'] }, sessions: [], tries: [], wrong: [], piq: {}, seen: {}, cur: {}, mine: [], read: [], saved: '' });
+const FRESH = () => ({ v: 1, ready: false, set: { level: 1, target: 12, strict: false, paper: false, sound: true, board: '', exams: ['cds', 'afcat'] }, sessions: [], tries: [], wrong: [], piq: {}, seen: {}, cur: {}, mine: [], gone: [], read: [], saved: '' });
 // fills in what older saves and backups lack; a part-finished hour from before the three blocks starts again
-const fit = o => ({ ...FRESH(), ...o, set: { ...FRESH().set, ...o.set }, cur: o.cur && !o.cur.steps ? o.cur : {}, mine: Array.isArray(o.mine) ? o.mine : [], read: Array.isArray(o.read) ? o.read : [] });
+const fit = o => ({ ...FRESH(), ...o, set: { ...FRESH().set, ...o.set }, cur: o.cur && !o.cur.steps ? o.cur : {}, mine: Array.isArray(o.mine) ? o.mine : [], read: Array.isArray(o.read) ? o.read : [], gone: Array.isArray(o.gone) ? o.gone : [] });
 const usable = o => o && typeof o === 'object' && ['sessions', 'tries', 'wrong'].every(k => Array.isArray(o[k])) && o.tries.every(t => t && typeof t.k === 'string');
 let S = load();
 function load() {
@@ -25,7 +25,7 @@ function load() {
   return FRESH();
 }
 function persist() {
-  try { localStorage.setItem(KEY, JSON.stringify(S)); return true; }
+  try { localStorage.setItem(KEY, JSON.stringify(S)); self.syncSoon?.(); return true; }
   catch { toast('The browser could not save. Download a backup from Settings now.', true); return false; }
 }
 function record(k, data) { const t = { id: Date.now().toString(36) + S.tries.length, on: today(), n: Room.n, k, ...data }; S.tries.push(t); persist(); return t; }

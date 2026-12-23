@@ -1,0 +1,9 @@
+rules_version = '2';
+// each account can read and write only its own progress; nothing else is stored
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /progress/{uid} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+  }
+}

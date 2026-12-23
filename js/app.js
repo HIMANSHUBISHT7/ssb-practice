@@ -191,7 +191,8 @@ const PAGE = {
   settings() {
     return `<section class="band"><h1>Settings</h1><form id="setup">${setupForm()}<button class="go">Save settings</button></form></section>
       <section class="band" id="people"><h2>Who is practising</h2>${people()}</section>
-      <section class="band"><h2>Backup</h2><p>Your work is stored in this browser only. Clearing the browser's site data deletes it, so keep a backup in this folder once a week. Using two devices? Download a backup on one and choose Restore or combine on the other: Combine keeps the work from both. ${S.saved ? `Last one: ${nice(S.saved)}.` : 'You have not made one yet.'}</p><div class="row"><button class="go" data-do="backup">Download a backup</button><label class="ghost btn">Restore or combine<input type="file" id="restore" accept=".json,application/json" hidden></label></div></section>
+      <section class="band" id="account"><h2>Your account</h2>${acctBand()}</section>
+      <section class="band"><h2>Backup</h2><p>Your work is stored in this browser${ACCT() ? ' and in your account' : ' only'}. Clearing the browser's site data deletes it, so keep a backup in this folder once a week. Using two devices? Download a backup on one and choose Restore or combine on the other: Combine keeps the work from both. ${S.saved ? `Last one: ${nice(S.saved)}.` : 'You have not made one yet.'}</p><div class="row"><button class="go" data-do="backup">Download a backup</button><label class="ghost btn">Restore or combine<input type="file" id="restore" accept=".json,application/json" hidden></label></div></section>
       <section class="band"><h2>Your own pictures</h2><p>Put real practice pictures in the <b>pictures</b> folder, named 1.jpg, 2.jpg, 3.jpg and so on. They are mixed with the drawn ones. ${own.length ? `${plural(own.length, 'picture')} found.` : 'None found yet.'}</p></section>
       <section class="band"><h2>Start over</h2><p>Deletes every session, answer and note from this browser.</p><button class="ghost" data-do="wipe">Delete everything</button></section>`;
   }
@@ -278,7 +279,7 @@ function backup() {
 function merge(a, b) {
   const once = (l, k) => { const m = new Map(); for (const x of l) if (!m.has(k(x))) m.set(k(x), x); return [...m.values()]; }, by = (x, y) => x.on < y.on ? -1 : x.on > y.on ? 1 : 0;
   const seen = Object.fromEntries([...new Set([...Object.keys(a.seen), ...Object.keys(b.seen)])].map(k => [k, [...new Set([...(a.seen[k] || []), ...(b.seen[k] || [])])]]));
-  return { ...a, tries: once([...a.tries, ...b.tries], t => t.id).sort(by), sessions: once([...a.sessions, ...b.sessions].sort(by), s => s.b + s.n), wrong: once([...a.wrong, ...b.wrong], refOf), mine: once([...a.mine, ...b.mine], x => x.id), read: [...new Set([...a.read, ...b.read])], seen, piq: Object.keys(a.piq).length ? a.piq : b.piq };
+  return { ...a, tries: once([...a.tries, ...b.tries], t => t.id).sort(by), sessions: once([...a.sessions, ...b.sessions].sort(by), s => s.b + s.n), wrong: once([...a.wrong, ...b.wrong], refOf), gone: [...new Set([...a.gone, ...b.gone])], mine: once([...a.mine, ...b.mine], x => x.id).filter(x => !a.gone.includes(x.id) && !b.gone.includes(x.id)), read: [...new Set([...a.read, ...b.read])], seen, piq: Object.keys(a.piq).length ? a.piq : b.piq };
 }
 document.addEventListener('click', e => {
   if (Room.on) return; const k = e.target.closest('[data-k]'), d = e.target.closest('[data-do]')?.dataset.do;
@@ -289,10 +290,10 @@ document.addEventListener('click', e => {
   if (d === 'randpaper') { const l = [...QB.real.values()].filter(p => usableQ(p).length && (p.mark !== 'afcat' || S.set.exams.includes('afcat')) && !S.tries.some(t => t.paper === p.id)); if (!l.length) toast('You have tried every paper on this device. Pick one to do again.'); else { const p = l[Math.floor(Math.random() * l.length)]; toast(`${p.name}, the whole paper.`); free('paper', { id: p.id }); } }
   if (d === 'newsread') { const id = e.target.dataset.id, on = !S.read.includes(id); S.read = on ? [...S.read, id].slice(-2000) : S.read.filter(x => x !== id); persist(); e.target.closest('li').classList.toggle('read', on); e.target.textContent = on ? 'Read ✓' : 'Mark read'; }
   if (d === 'newsq') { const x = LIVE?.news.find(n => n.id === e.target.dataset.id); if (x) { pendingQ = { sec: 'ca', text: `Q: \nA) \nB) \nC) \nD) \nAns: \nWhy: ${x.t} (${x.link})\nTopic: Current affairs` }; go('mine'); toast('Write one question about it and four options, then add it.'); } }
-  if (d === 'mine-del' && confirm('Delete this question?')) { S.mine = S.mine.filter(x => x.id !== e.target.closest('[data-id]').dataset.id); persist(); route(); }
+  if (d === 'mine-del' && confirm('Delete this question?')) { const id = e.target.closest('[data-id]').dataset.id; S.mine = S.mine.filter(x => x.id !== id); S.gone.push(id); persist(); route(); } // remembered, so another device does not bring it back
   if (d === 'whogo') switchTo(e.target.dataset.who);
-  if (d === 'whodel') { const p = PEOPLE().find(x => x.k === e.target.dataset.who); if (p && p.k !== KEY && confirm(`Remove ${p.n} and all of ${p.n}'s progress from this device? Download their backup first if it may be wanted.`)) { localStorage.removeItem(p.k); localStorage.setItem('ssb.people', JSON.stringify(PEOPLE().filter(x => x.k !== p.k))); toast(`${p.n} removed.`); route(); } }
-  if (d === 'wipe' && confirm('Delete every session, answer and note from this browser? This cannot be undone. Download a backup first if you may want them later.')) { S = FRESH(); persist(); go('today'); route(); }
+  if (d === 'whodel') { const p = PEOPLE().find(x => x.k === e.target.dataset.who); if (p && p.k !== KEY && confirm(`Remove ${p.n} and all of ${p.n}'s progress from this device? Download their backup first if it may be wanted.`)) { localStorage.removeItem(p.k); localStorage.removeItem('ssb.acct:' + p.k); localStorage.setItem('ssb.people', JSON.stringify(PEOPLE().filter(x => x.k !== p.k))); toast(`${p.n} removed.`); route(); } }
+  if (d === 'wipe' && confirm('Delete every session, answer and note from this browser? This cannot be undone. Download a backup first if you may want them later.' + (ACCT() ? ' Your account is emptied too, but a device still signed in to it keeps its own copy and brings it back: sign out there first.' : ''))) { S = FRESH(); replaceNext = true; persist(); go('today'); route(); }
 });
 document.addEventListener('submit', e => {
   e.preventDefault();
@@ -319,7 +320,7 @@ document.addEventListener('change', async e => {
   if (e.target.id !== 'restore' || !e.target.files[0]) return; let o; try { o = JSON.parse(await e.target.files[0].text()); } catch { }
   if (!usable(o)) toast('That file is not a backup from this app. Nothing was changed.', true);
   else if (confirm(`Combine this backup (${plural(o.sessions.length, 'session')}, ${o.tries.length} entries) with what is on this device (${plural(S.sessions.length, 'session')}, ${S.tries.length} entries)? Everything from both is kept, each only once.\n\nCancel to replace instead.`)) { S = merge(S, fit(o)); persist(); toast('Backup combined with this device.'); route(); }
-  else if (confirm(`Replace what is here (${plural(S.sessions.length, 'session')}, ${S.tries.length} entries) with the backup (${plural(o.sessions.length, 'session')}, ${o.tries.length} entries)?`)) { S = fit(o); persist(); toast('Backup restored.'); route(); }
+  else if (confirm(`Replace what is here (${plural(S.sessions.length, 'session')}, ${S.tries.length} entries) with the backup (${plural(o.sessions.length, 'session')}, ${o.tries.length} entries)?`)) { S = fit(o); replaceNext = true; persist(); toast('Backup restored.'); route(); }
   e.target.value = '';
 });
 const tip = e => { const t = $('#tip'), a = e.target.closest?.('[data-tip]'); if (!a) return t.hidden = true; const r = a.getBoundingClientRect(); t.textContent = a.dataset.tip; t.hidden = false; t.style.left = Math.max(8, Math.min(innerWidth - t.offsetWidth - 8, r.left + r.width / 2 - t.offsetWidth / 2)) + 'px'; t.style.top = (r.top > 50 ? r.top - t.offsetHeight - 6 : r.bottom + 6) + 'px'; };

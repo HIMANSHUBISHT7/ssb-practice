@@ -97,9 +97,17 @@ AFCAT papers are not published here. The ones that exist online are memory-based
 
 ## Your data
 
-Answers and progress are saved in the browser, not in this folder and not on GitHub. Each device keeps its own.
+Answers and progress are saved in the browser, not in this folder and not on GitHub. Each device keeps its own, unless you sign in to an account (below).
 
 Several people can share one device: Settings → **Who is practising**. Give yourself a name, then **Add a new person** for anyone else. Each person has their own days, answers, mistake notebook and file; past papers are shared. Today shows who is practising. To keep them safe, or to use a phone and a computer, download a backup in Settings on one device and choose **Restore or combine** on the other. **Combine** keeps the work of both, each test once, with this device's settings. Replace swaps everything for the backup.
+
+### Accounts: the same progress on every device
+
+Settings → **Your account**. Signed in, your progress is combined with the account whenever you are online, so a phone and a computer show the same days and answers. Work done on either is kept, each once; a question you delete stays deleted. Without an account, nothing changes.
+
+Only the owner makes accounts: public sign-up is switched off, so the sign-in form refuses anyone the owner has not added. Each account can read and write only its own progress. The owner can see the progress kept in every account, so tell people that before giving them one.
+
+**To give someone an account**, open the [Firebase console](https://console.firebase.google.com/project/ssb-practice-zp9dd/authentication/users) → Authentication → Users → **Add user**, enter their email and a password, and send both to them privately. To take an account away, choose **Disable account** or **Delete account** on that user. The setup itself is in `firebase/`, with how to change it in `firebase/README.md`.
 
 ## Your own pictures
 
@@ -121,6 +129,7 @@ Put practice pictures in `pictures/` as `1.jpg`, `2.jpg` and so on. The app find
 | `js/tests.js` | Each exercise, step by step |
 | `js/app.js` | Daily plans and pages |
 | `js/know.js`, `js/know/` | Knowledge pages, in English, Hindi and Hinglish |
+| `js/account.js`, `firebase/` | Accounts: signing in, and combining progress with the account |
 | `js/facts.js` | Exam dates, patterns, cut-offs and SSB timings from the research |
 | `research/` | The research notes behind them, with sources |
 | `papers/` | UPSC's CDS and NDA past papers, for Get the CDS and NDA papers |
