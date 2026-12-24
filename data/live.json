@@ -1,5 +1,5 @@
 {
-"checked": "2026-12-23T05:27Z",
+"checked": "2026-12-24T07:48Z",
 "errors": [
 "afcat: HTTPError: HTTP Error 403: Forbidden"
 ],
@@ -66,6 +66,195 @@
 "checked": "2026-12-23"
 },
 "news": [
+{
+"src": "pib",
+"tag": "india",
+"lang": "hi",
+"t": "भविष्य निधि न्यासों के लिए आम माफी योजना, 2026 की अवधि छह महीने बढ़ाई गई",
+"link": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2354451",
+"id": "410fd6659b59",
+"d": "2026-12-24"
+},
+{
+"src": "pib",
+"tag": "india",
+"lang": "hi",
+"t": "राष्ट्रीय मानवाधिकार आयोग भारत ने मई 2026 में दिल्ली में आग लगने की घटना में नौ लोगों की मृत्‍यु के मामले में न्‍यायायिक जांच में सामने आई एमसीडी एवं अन्य अधिकारियों की कथित लापरवाही पर स्वतः संज्ञान लिया",
+"link": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2354435",
+"id": "d1009521b904",
+"d": "2026-12-24"
+},
+{
+"src": "pib",
+"tag": "india",
+"lang": "hi",
+"t": "श्री तोखन साहू ने पांच केंद्रशासित प्रदेशों में प्रमुख शहरी मिशनों की प्रगति की समीक्षा की; योजनाओं का शत-प्रतिशत लाभ सुनिश्चित करने तथा परियोजनाओं को समय पर पूरा करने का आह्वान किया",
+"link": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2354409",
+"id": "30d81c255a24",
+"d": "2026-12-24"
+},
+{
+"src": "pib",
+"tag": "india",
+"lang": "hi",
+"t": "प्रधानमंत्री ने सामाजिक कल्याण के लिए सत्य, सरलता और धर्मपरायणता की प्रेरणा देने वाला एक संस्कृत सुभाषितम् साझा किया",
+"link": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2354379",
+"id": "4b37818279ea",
+"d": "2026-12-24"
+},
+{
+"src": "pib",
+"tag": "india",
+"lang": "hi",
+"t": "विद्युत क्षेत्र को कोयले की आपूर्ति 512 रेक प्रतिदिन तक पहुँचने से ताप विद्युत संयंत्रों में कोयले का भंडार बढ़कर 25.87 मिलियन टन हुआ",
+"link": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2354381",
+"id": "d29cbb867b82",
+"d": "2026-12-24"
+},
+{
+"src": "pib",
+"tag": "india",
+"lang": "hi",
+"t": "भारत ने राष्ट्रीय सुपरकंप्यूटिंग मिशन के तहत 100 पेटाफ्लॉप्स की कंप्यूटिंग क्षमता वाले 43 स्वदेशी सुपरकंप्यूटर स्थापित किए",
+"link": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2354376",
+"id": "2630c45056f8",
+"d": "2026-12-24"
+},
+{
+"src": "pib",
+"tag": "india",
+"lang": "hi",
+"t": "डीपीडीपी अधिनियम, 2023 के तहत बच्चों के व्यक्तिगत डेटा को प्रोसेस करने से पहले माता-पिता की सत्यापन योग्य सहमति लेना अनिवार्य",
+"link": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2354369",
+"id": "b5847321ca20",
+"d": "2026-12-24"
+},
+{
+"src": "pib",
+"tag": "india",
+"lang": "hi",
+"t": "प्रधानमंत्री श्री नरेन्द्र मोदी से आज कैप्टन स्मित मच्छार ने भेंट की, श्री मोदी ने कैप्टन स्मित के साहस की प्रशंसा की",
+"link": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2354313",
+"id": "60a12faee854",
+"d": "2026-12-24"
+},
+{
+"src": "pib",
+"tag": "india",
+"lang": "hi",
+"t": "राष्ट्रीय मानवाधिकार आयोग-एनएचआरसी, ने पश्चिम बंगाल के बर्धमान जिले में एक खदान में 42 कोयला खदान श्रमिकों की मौत के परिणामस्वरूप ईसीएल और डीजीएमएस द्वारा लापरवाही के आरोपों की शिकायत पर संज्ञान लिया है",
+"link": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2354314",
+"id": "6964bfe54e25",
+"d": "2026-12-24"
+},
+{
+"src": "pib",
+"tag": "india",
+"lang": "hi",
+"t": "एमओएसजेई वेंचर कैपिटल फंड के माध्यम से अनुसूचित जातियों में उद्यमिता व आर्थिक सशक्तिकरण को कर रहा मजबूत",
+"link": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2354303",
+"id": "c694be467ee3",
+"d": "2026-12-24"
+},
+{
+"src": "pib",
+"tag": "india",
+"lang": "hi",
+"t": "सामाजिक न्याय और अधिकारिता मंत्रालय(एमओएसजेई) ने अन्य पिछड़ा वर्ग के कल्याण और सामाजिक-आर्थिक सशक्तीकरण के प्रति अपनी प्रतिबद्धता दोहराई",
+"link": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2354247",
+"id": "203c1ad7c0bb",
+"d": "2026-12-24"
+},
+{
+"src": "pib",
+"tag": "defence",
+"lang": "hi",
+"t": "वाइस एडमिरल अनिल जग्गी ने पश्चिमी नौसेना कमान के चीफ ऑफ स्टाफ के रूप में पदभार संभाला",
+"link": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2354196",
+"id": "91b5c8946403",
+"d": "2026-12-24"
+},
+{
+"src": "pib",
+"tag": "india",
+"lang": "hi",
+"t": "व्यापक कल्याणकारी योजनाओं के माध्यम से अनुसूचित जातियों और अन्य पिछड़े वर्गों के शैक्षिक एवं आर्थिक सशक्तिकरण को मजबूती",
+"link": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2354208",
+"id": "7be5c7e7e167",
+"d": "2026-12-24"
+},
+{
+"src": "pib",
+"tag": "india",
+"lang": "hi",
+"t": "सामाजिक न्याय और अधिकारिता मंत्रालय ने पोस्ट-मैट्रिक छात्रवृत्ति योजना के माध्यम से अनुसूचित जाति के विद्यार्थियों के शैक्षिक सशक्तीकरण को और मजबूत किया",
+"link": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2354205",
+"id": "b9bea8367c7c",
+"d": "2026-12-24"
+},
+{
+"src": "pib",
+"tag": "india",
+"lang": "hi",
+"t": "लद्दाख की कृषि, बागवानी और ग्रामीण विकास को नई गति देने के लिए केंद्र सरकार मिशन मोड में करेगी काम: शिवराज सिंह चौहान",
+"link": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2354068",
+"id": "2af3baf0d0a7",
+"d": "2026-12-24"
+},
+{
+"src": "pib",
+"tag": "india",
+"lang": "hi",
+"t": "जनगणना 2027 में दिव्यांगता की गणना",
+"link": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2354308",
+"id": "0f30e752e719",
+"d": "2026-12-24"
+},
+{
+"src": "pib",
+"tag": "india",
+"lang": "hi",
+"t": "यात्रियों के लिए त्वरित आप्रवासन",
+"link": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2354307",
+"id": "cd9f10a7f3f9",
+"d": "2026-12-24"
+},
+{
+"src": "pib",
+"tag": "india",
+"lang": "hi",
+"t": "महिलाओं के खिलाफ साइबर अपराध और ऑनलाइन उत्पीड़न की रोकथाम",
+"link": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2354345",
+"id": "a75980078364",
+"d": "2026-12-24"
+},
+{
+"src": "pib",
+"tag": "india",
+"lang": "hi",
+"t": "आपदा प्रबंधन (संशोधन) अधिनियम, 2025 का कार्यान्वयन",
+"link": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2354260",
+"id": "304cca446b27",
+"d": "2026-12-24"
+},
+{
+"src": "pib",
+"tag": "india",
+"lang": "hi",
+"t": "नीति आयोग ने भारत में अनुसंधान के व्यावहारिक उपयोग और नवाचार व्यवस्था को मजबूत करने के लिए संस्थागत अनुसंधान रूपांतरण स्कोर (आईआरटीएस) रिपोर्ट जारी की",
+"link": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2354353",
+"id": "4ddf78617d24",
+"d": "2026-12-24"
+},
+{
+"src": "wiki",
+"tag": "world",
+"lang": "en",
+"t": "The Hong Kong Court of Final Appeal grants eleven pro-democracy activists permission to appeal their 2024 convictions for conspiracy to commit subversion in connection with their involvement in an unofficial primary election in 2020. (AFP)",
+"link": "https://en.wikipedia.org/wiki/Portal:Current_events/2026_December_24",
+"d": "2026-12-24",
+"id": "0609ae2dfa4a"
+},
 {
 "src": "pib",
 "tag": "india",
@@ -218,6 +407,159 @@
 "link": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2353533",
 "id": "327f06035cf0",
 "d": "2026-12-23"
+},
+{
+"src": "wiki",
+"tag": "defence",
+"lang": "en",
+"t": "The Islamic Revolutionary Guard Corps Navy says that four oil tankers caught fire after hitting naval mines near the Strait of Hormuz. (Al Jazeera)",
+"link": "https://en.wikipedia.org/wiki/Portal:Current_events/2026_December_23",
+"d": "2026-12-23",
+"id": "85293aab1580"
+},
+{
+"src": "wiki",
+"tag": "world",
+"lang": "en",
+"t": "Three oil tankers are attacked by projectiles in Iraqi territorial waters near the Basra Oil Terminal. The Basra Provincial Council reports that the attacks did not originate in Iraqi territory. (Al Jazeera)",
+"link": "https://en.wikipedia.org/wiki/Portal:Current_events/2026_December_23",
+"d": "2026-12-23",
+"id": "dc484efb5068"
+},
+{
+"src": "wiki",
+"tag": "world",
+"lang": "en",
+"t": "Yemen 's internationally-recognized government says that 649 Houthis have been eliminated and 116 pieces of equipment have been destroyed in recent operations across Yemen, the majority of which were in Taiz. ( Arab News) ( Middle East Eye)",
+"link": "https://en.wikipedia.org/wiki/Portal:Current_events/2026_December_23",
+"d": "2026-12-23",
+"id": "791673f028a8"
+},
+{
+"src": "wiki",
+"tag": "world",
+"lang": "en",
+"t": "Five civilians are injured by shelling in Taiz, Yemen. (Al Jazeera)",
+"link": "https://en.wikipedia.org/wiki/Portal:Current_events/2026_December_23",
+"d": "2026-12-23",
+"id": "db9274a5ef16"
+},
+{
+"src": "wiki",
+"tag": "defence",
+"lang": "en",
+"t": "Houthi-led government spokesman Yahya Saree says that Saudi warplanes have launched 156 airstrikes and missile attacks in the past 24 hours, including at Sanaa, causing \"dozens\" of casualties. (Al Jazeera) (Al Jazeera)",
+"link": "https://en.wikipedia.org/wiki/Portal:Current_events/2026_December_23",
+"d": "2026-12-23",
+"id": "a6ca206040ad"
+},
+{
+"src": "wiki",
+"tag": "defence",
+"lang": "en",
+"t": "Saudi Arabia intercepts four drones launched by the Houthis towards the Riyadh Governorate. (Al Jazeera)",
+"link": "https://en.wikipedia.org/wiki/Portal:Current_events/2026_December_23",
+"d": "2026-12-23",
+"id": "27576d56e7ae"
+},
+{
+"src": "wiki",
+"tag": "world",
+"lang": "en",
+"t": "At least six Palestinians are killed by Israeli strikes in the previous 24 hours, according to Gaza 's health ministry. (Al Jazeera)",
+"link": "https://en.wikipedia.org/wiki/Portal:Current_events/2026_December_23",
+"d": "2026-12-23",
+"id": "0ccfd148e4ef"
+},
+{
+"src": "wiki",
+"tag": "world",
+"lang": "en",
+"t": "At least 8 civilians are killed and 19 are injured, according to the United Nations, by a Pakistani airstrike in Afghanistan, which Pakistan says targeted militants. The Afghan Taliban government says that most of the victims were women and children. (Reuters)",
+"link": "https://en.wikipedia.org/wiki/Portal:Current_events/2026_December_23",
+"d": "2026-12-23",
+"id": "0337474eb0cc"
+},
+{
+"src": "wiki",
+"tag": "defence",
+"lang": "en",
+"t": "A Finnish Air Force F/A-18 Hornet jet shoots down an unmanned aerial vehicle near the town of Pihtipudas in Central Finland. (Yle)",
+"link": "https://en.wikipedia.org/wiki/Portal:Current_events/2026_December_23",
+"d": "2026-12-23",
+"id": "a1c13e13c5b1"
+},
+{
+"src": "wiki",
+"tag": "world",
+"lang": "en",
+"t": "United States president Donald Trump announces that China and the U.S. have agreed to extend their trade truce under the Busan Agreement for six months, maintaining existing tariff rates until July 10, 2027. (AFP)",
+"link": "https://en.wikipedia.org/wiki/Portal:Current_events/2026_December_23",
+"d": "2026-12-23",
+"id": "d188a32be77e"
+},
+{
+"src": "wiki",
+"tag": "world",
+"lang": "en",
+"t": "At least two people are killed in an explosion at a chemical plant in Xinjiang County, Shanxi, China. (Xinhua in Chinese)",
+"link": "https://en.wikipedia.org/wiki/Portal:Current_events/2026_December_23",
+"d": "2026-12-23",
+"id": "d64fbd2b6124"
+},
+{
+"src": "wiki",
+"tag": "world",
+"lang": "en",
+"t": "Kenya 's Ministry of Health declares the country Ebola -free after forty-two days of no new infections. (DW) (Reuters)",
+"link": "https://en.wikipedia.org/wiki/Portal:Current_events/2026_December_23",
+"d": "2026-12-23",
+"id": "6631e45c425f"
+},
+{
+"src": "wiki",
+"tag": "world",
+"lang": "en",
+"t": "Chile 's Ministry of Mining orders the Los Bronces mine to remain closed until it complies with four safety requirements following repeated discharges of acidic solution into a tributary of the Mapocho River, contaminating Santiago 's drinking water. (AFP)",
+"link": "https://en.wikipedia.org/wiki/Portal:Current_events/2026_December_23",
+"d": "2026-12-23",
+"id": "f24188c3fa47"
+},
+{
+"src": "wiki",
+"tag": "world",
+"lang": "en",
+"t": "Catherine Pollard of Guyana is sworn in to a two-month caretaker term as United Nations Secretary-General. (Euronews)",
+"link": "https://en.wikipedia.org/wiki/Portal:Current_events/2026_December_23",
+"d": "2026-12-23",
+"id": "d92bfa2c64c0"
+},
+{
+"src": "wiki",
+"tag": "world",
+"lang": "en",
+"t": "Saudi Arabia provides US$ 59.6 million (224 million SAR) in funding to Yemen 's internationally-recognized government for economic stability and development in the country, and to strengthen state institutions, according to Yemeni president Rashad al-Alimi. (Al Arabiya) (Al Jazeera)",
+"link": "https://en.wikipedia.org/wiki/Portal:Current_events/2026_December_23",
+"d": "2026-12-23",
+"id": "ca11b2c160c1"
+},
+{
+"src": "wiki",
+"tag": "world",
+"lang": "en",
+"t": "The Philippine Congress confirms senator Tito Sotto as vice president, succeeding Sara Duterte who was convicted by impeachment and removed from office. (Reuters)",
+"link": "https://en.wikipedia.org/wiki/Portal:Current_events/2026_December_23",
+"d": "2026-12-23",
+"id": "a662160f6ba7"
+},
+{
+"src": "wiki",
+"tag": "world",
+"lang": "en",
+"t": "The Nigerian Court of Appeal upholds a ruling invalidating the African Democratic Congress 's nomination of former vice president Atiku Abubakar for the 2027 presidential election over a party leadership dispute. The party maintains that he remains its candidate. (AFP via France 24)",
+"link": "https://en.wikipedia.org/wiki/Portal:Current_events/2026_December_23",
+"d": "2026-12-23",
+"id": "002a03d39304"
 },
 {
 "src": "wiki",
@@ -398,6 +740,33 @@
 "link": "https://en.wikipedia.org/wiki/Portal:Current_events/2026_December_22",
 "d": "2026-12-22",
 "id": "f58502c2bc81"
+},
+{
+"src": "wiki",
+"tag": "world",
+"lang": "en",
+"t": "Rentrak reports that the North American box office will surpass $10 billion revenue mark for the first time since 2019, a year before the COVID-19 pandemic. (Axios)",
+"link": "https://en.wikipedia.org/wiki/Portal:Current_events/2026_December_22",
+"d": "2026-12-22",
+"id": "3bfcd108658b"
+},
+{
+"src": "wiki",
+"tag": "world",
+"lang": "en",
+"t": "At least 23 people are killed and several others are missing following a landslide in Puno Department, Peru. This comes five days after another mudslide killed at least 25 people in Huancavelica Department. (BBC News) (UPI)",
+"link": "https://en.wikipedia.org/wiki/Portal:Current_events/2026_December_22",
+"d": "2026-12-22",
+"id": "2f75309571f0"
+},
+{
+"src": "wiki",
+"tag": "world",
+"lang": "en",
+"t": "Eighteen people are killed and 22 others are injured after a passenger bus catches fire along National Route 6, near Fana, Mali. (AMAP)",
+"link": "https://en.wikipedia.org/wiki/Portal:Current_events/2026_December_22",
+"d": "2026-12-22",
+"id": "42af09c71e71"
 },
 {
 "src": "wiki",
