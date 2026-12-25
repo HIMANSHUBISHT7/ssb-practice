@@ -1,5 +1,5 @@
 {
-"checked": "2026-12-24T07:48Z",
+"checked": "2026-12-25T08:00Z",
 "errors": [
 "afcat: HTTPError: HTTP Error 403: Forbidden"
 ],
@@ -66,6 +66,186 @@
 "checked": "2026-12-23"
 },
 "news": [
+{
+"src": "pib",
+"tag": "india",
+"lang": "hi",
+"t": "शहरी अवसंरचना के वित्तपोषण के लिए कार्बन क्रेडिट का लाभ उठाने हेतु आवासन और शहरी कार्य मंत्रालय ने शहरी स्थानीय निकायों की क्षमता को मजबूत किया",
+"link": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2355176",
+"id": "e618c0ef14d4",
+"d": "2026-12-25"
+},
+{
+"src": "pib",
+"tag": "india",
+"lang": "hi",
+"t": "उनकी प्रगति, भारत की प्रगति",
+"link": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2355143",
+"id": "794a40c634f2",
+"d": "2026-12-25"
+},
+{
+"src": "pib",
+"tag": "india",
+"lang": "hi",
+"t": "प्रधानमंत्री ने क्रिसमस के अवसर पर शुभकामनाएँ दीं",
+"link": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2355173",
+"id": "de1e3ad3c7df",
+"d": "2026-12-25"
+},
+{
+"src": "pib",
+"tag": "india",
+"lang": "hi",
+"t": "प्रधानमंत्री ने भौतिक संपदा से परे अमूल्य निधियों को रेखांकित करते हुए एक संस्कृत सुभाषितम् साझा किया",
+"link": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2355171",
+"id": "0070bb2758fa",
+"d": "2026-12-25"
+},
+{
+"src": "pib",
+"tag": "india",
+"lang": "hi",
+"t": "प्रधानमंत्री ने भारत रत्न महामना पंडित मदन मोहन मालवीय को उनकी जयंती पर श्रद्धांजलि अर्पित की",
+"link": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2355167",
+"id": "c34097440653",
+"d": "2026-12-25"
+},
+{
+"src": "pib",
+"tag": "india",
+"lang": "hi",
+"t": "प्रधानमंत्री ने पूर्व प्रधानमंत्री और भारत रत्न श्री अटल बिहारी वाजपेयी को उनकी जयंती पर श्रद्धांजलि दी",
+"link": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2355168",
+"id": "0cd36947a197",
+"d": "2026-12-25"
+},
+{
+"src": "pib",
+"tag": "india",
+"lang": "hi",
+"t": "डीआरआई ने 615 किलोग्राम से अधिक स्यूडोएफेड्रिन/ एफेड्रिन, 2 किलोग्राम एम्फेटामाइन और 41 किलोग्राम से अधिक ब्यूटालबिटल फॉर्मूलेशन जब्त किए; एक शख्स को गिरफ्तार किया गया",
+"link": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2355144",
+"id": "a4fdbfe59bb6",
+"d": "2026-12-25"
+},
+{
+"src": "pib",
+"tag": "india",
+"lang": "hi",
+"t": "डीआरआई ने असम में 18 किलोग्राम मेथंफेटामाइन की गोलियां जब्त कीं; तीन शख्स गिरफ्तार",
+"link": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2355139",
+"id": "068b8030faa5",
+"d": "2026-12-25"
+},
+{
+"src": "pib",
+"tag": "india",
+"lang": "hi",
+"t": "मत्स्यपालन, पशुपालन और डेयरी मंत्रालय, भारत सरकार की संयुक्त हिंदी सलाहकार समिति की चतुर्थ बैठक का आयोजन",
+"link": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2355098",
+"id": "55adbf74427e",
+"d": "2026-12-25"
+},
+{
+"src": "pib",
+"tag": "india",
+"lang": "hi",
+"t": "पेट्रोलियम एवं प्राकृतिक गैस राज्य मंत्री श्री सुरेश गोपी ने डीपीएनजी कनेक्शन की प्रगति को लेकर बिना विधायिका वाले केन्द्र शासित प्रदेशों के साथ पहली निगरानी और समीक्षा बैठक की अध्यक्षता की",
+"link": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2355121",
+"id": "04ac6f931282",
+"d": "2026-12-25"
+},
+{
+"src": "pib",
+"tag": "india",
+"lang": "hi",
+"t": "राष्ट्रीय मानव अधिकार आयोग, भारत की पूर्ण आयोग जूरी ने वैध पाई गई 328 प्रविष्टियों में से छह पुरस्कार-विजेता फिल्मों का चयन किया",
+"link": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2355119",
+"id": "db3ed6373163",
+"d": "2026-12-25"
+},
+{
+"src": "pib",
+"tag": "india",
+"lang": "hi",
+"t": "नवंबर 2026 के अंत में दूरसंचार ग्राहक डेटा की मुख्य बातें",
+"link": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2355142",
+"id": "fc09ab5b2680",
+"d": "2026-12-25"
+},
+{
+"src": "pib",
+"tag": "india",
+"lang": "hi",
+"t": "सीएक्यूएम की संरक्षण एवं प्रवर्तन संबंधी उप-समिति ने दिल्ली-एनसीआर और आसपास के क्षेत्रों में वायु प्रदूषण के विरुद्ध की गई कार्रवाई की व्यापक समीक्षा की",
+"link": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2355116",
+"id": "a642d8ab25db",
+"d": "2026-12-25"
+},
+{
+"src": "pib",
+"tag": "india",
+"lang": "hi",
+"t": "भारत की राष्ट्रपति की क्रिसमस की पूर्व संध्या पर शुभकामनाएं",
+"link": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2354958",
+"id": "e7e633af995d",
+"d": "2026-12-25"
+},
+{
+"src": "pib",
+"tag": "india",
+"lang": "hi",
+"t": "केन्द्रीय गृह मंत्री श्री अमित शाह ने ग्वालियर में एशिया के पहले टेलीकॉम मैन्यूफैक्चरिंग जोन का भूमि पूजन किया और देश में डिजिटल बदलाव को रेखांकित करते हुए ब्रॉडबैंड कनेक्शन की संख्या बढ़कर 106 करोड़ होने तथा डेटा की कीमत घटकर 7 रुपये प्रति जीबी रह जाने के बारे में बताया",
+"link": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2355207",
+"id": "3f3c73004eda",
+"d": "2026-12-25"
+},
+{
+"src": "pib",
+"tag": "india",
+"lang": "hi",
+"t": "भारत ने सांस्कृतिक सहयोग को मजबूत करने के लिए ब्रिक्स कलाकार पंजीकरण की पायलट पहल की शुरुआत की",
+"link": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2355047",
+"id": "730cd8704902",
+"d": "2026-12-25"
+},
+{
+"src": "pib",
+"tag": "india",
+"lang": "hi",
+"t": "पूरे भारत में घरेलू एलपीजी की निर्बाध आपूर्ति सुनिश्चित करने के लिए पेट्रोलियम एवं प्राकृतिक गैस मंत्रालय द्वारा किए गए व्यापक उपाय",
+"link": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2354963",
+"id": "2b25b35476e8",
+"d": "2026-12-25"
+},
+{
+"src": "pib",
+"tag": "india",
+"lang": "hi",
+"t": "स्मारक डाक टिकट जारी करने और पेसा ऐप के शुभारंभ के साथ पेसा अधिनियम के 30 वर्ष पूरे होने पर समारोह आयोजित",
+"link": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2354993",
+"id": "cec5a0ad8d77",
+"d": "2026-12-25"
+},
+{
+"src": "pib",
+"tag": "india",
+"lang": "hi",
+"t": "उर्वरक विभाग की राजभाषा हिंदी के क्षेत्र में उल्लेखनीय प्रगति एवं उपलब्धियां",
+"link": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2354914",
+"id": "f0e017646df3",
+"d": "2026-12-25"
+},
+{
+"src": "wiki",
+"tag": "world",
+"lang": "en",
+"t": "A state of emergency is declared in Christchurch and neighbouring Selwyn District in New Zealand as a bushfire threatens the town of West Melton, burning through 2,300 hectares and destroying homes. (One News New Zealand)",
+"link": "https://en.wikipedia.org/wiki/Portal:Current_events/2026_December_25",
+"d": "2026-12-25",
+"id": "e4d2c21dc885"
+},
 {
 "src": "pib",
 "tag": "india",
@@ -254,6 +434,105 @@
 "link": "https://en.wikipedia.org/wiki/Portal:Current_events/2026_December_24",
 "d": "2026-12-24",
 "id": "0609ae2dfa4a"
+},
+{
+"src": "wiki",
+"tag": "defence",
+"lang": "en",
+"t": "The Islamic Revolutionary Guard Corps Navy says it destroyed a United States Navy autonomous unmanned surface vessel in the Strait of Hormuz. ( Asharq al-Awsat)",
+"link": "https://en.wikipedia.org/wiki/Portal:Current_events/2026_December_24",
+"d": "2026-12-24",
+"id": "85b947fc74ff"
+},
+{
+"src": "wiki",
+"tag": "world",
+"lang": "en",
+"t": "A tanker is attacked while transiting the Strait of Hormuz. ( Iran International)",
+"link": "https://en.wikipedia.org/wiki/Portal:Current_events/2026_December_24",
+"d": "2026-12-24",
+"id": "31505e8253d6"
+},
+{
+"src": "wiki",
+"tag": "world",
+"lang": "en",
+"t": "Five people are killed after airstrikes against two vehicles targeting Kata'ib Hezbollah militants in Jurf al-Sakhar, Iraq. (Al Jazeera)",
+"link": "https://en.wikipedia.org/wiki/Portal:Current_events/2026_December_24",
+"d": "2026-12-24",
+"id": "8d0e5f484970"
+},
+{
+"src": "wiki",
+"tag": "defence",
+"lang": "en",
+"t": "The Houthis attempt to storm Taiz after capturing the highest point near the city, resulting in the deaths of at least 25 troops of Yemen 's internationally-recognized government and 92 Houthi fighters, the latter mostly from Saudi-led coalition airstrikes. ( Times of Israel)",
+"link": "https://en.wikipedia.org/wiki/Portal:Current_events/2026_December_24",
+"d": "2026-12-24",
+"id": "dce3a06be615"
+},
+{
+"src": "wiki",
+"tag": "world",
+"lang": "en",
+"t": "A suicide bomber blows himself up at a funeral in Qambar Khel, Khyber Pakhtunkhwa, Pakistan, killing 27 people and injuring 52 others. (Al Jazeera)",
+"link": "https://en.wikipedia.org/wiki/Portal:Current_events/2026_December_24",
+"d": "2026-12-24",
+"id": "5835d98a336c"
+},
+{
+"src": "wiki",
+"tag": "world",
+"lang": "en",
+"t": "At least three people are killed and seven others are injured in a car bombing in Mezzeh, Damascus, Syria. (Al Jazeera)",
+"link": "https://en.wikipedia.org/wiki/Portal:Current_events/2026_December_24",
+"d": "2026-12-24",
+"id": "c3466f1c8998"
+},
+{
+"src": "wiki",
+"tag": "world",
+"lang": "en",
+"t": "The death toll from significant flooding in recent days across Kinshasa, Democratic Republic of the Congo, rises to 115, with 12 others reported missing. (Xinhua)",
+"link": "https://en.wikipedia.org/wiki/Portal:Current_events/2026_December_24",
+"d": "2026-12-24",
+"id": "f44525f53597"
+},
+{
+"src": "wiki",
+"tag": "defence",
+"lang": "en",
+"t": "The Tokyo District Court in Japan sentences a former army officer to 18 months in prison, suspended for four years, for unlawfully entering the Chinese embassy in Tokyo and threatening its diplomats. (AFP via RFI)",
+"link": "https://en.wikipedia.org/wiki/Portal:Current_events/2026_December_24",
+"d": "2026-12-24",
+"id": "4aa1d106c9ed"
+},
+{
+"src": "wiki",
+"tag": "world",
+"lang": "en",
+"t": "Indian police arrest two executives of the Innovative Mining Projects over the December 13 explosion at the Chinakuri coal mine in Kulti, West Bengal, which killed at least 42 workers, bringing total arrests to ten. (AFP via RNZ)",
+"link": "https://en.wikipedia.org/wiki/Portal:Current_events/2026_December_24",
+"d": "2026-12-24",
+"id": "509106d6376d"
+},
+{
+"src": "wiki",
+"tag": "world",
+"lang": "en",
+"t": "The district court in Amsterdam, Netherlands, bans sales of Meta smart glasses in the country over privacy concerns and prohibits the company from using recordings of Dutch residents to train artificial intelligence models. (CNN)",
+"link": "https://en.wikipedia.org/wiki/Portal:Current_events/2026_December_24",
+"d": "2026-12-24",
+"id": "0b4c8856e5e0"
+},
+{
+"src": "wiki",
+"tag": "world",
+"lang": "en",
+"t": "In Singapore, the personal information of 1.1 million NHG Health customers was accessed without authorisation, including their names, contact details, and National Registration Identity Card numbers. (CNA)",
+"link": "https://en.wikipedia.org/wiki/Portal:Current_events/2026_December_24",
+"d": "2026-12-24",
+"id": "c7c4111dae26"
 },
 {
 "src": "pib",
@@ -560,6 +839,33 @@
 "link": "https://en.wikipedia.org/wiki/Portal:Current_events/2026_December_23",
 "d": "2026-12-23",
 "id": "002a03d39304"
+},
+{
+"src": "wiki",
+"tag": "world",
+"lang": "en",
+"t": "A vehicle ramming attack involving a runaway bus damages at least 45 vehicles across the Central and Bukit Timah Expressways in Singapore, causing 21 injuries. The bus driver involved in the crash was fatally shot by the police around two hours later. ( The Straits Times)",
+"link": "https://en.wikipedia.org/wiki/Portal:Current_events/2026_December_23",
+"d": "2026-12-23",
+"id": "2561072c0a6b"
+},
+{
+"src": "wiki",
+"tag": "world",
+"lang": "en",
+"t": "Three people are killed and several others are seriously injured when a helicopter crashes near Inoni Falaise, Democratic Republic of the Congo. (Xinhua)",
+"link": "https://en.wikipedia.org/wiki/Portal:Current_events/2026_December_23",
+"d": "2026-12-23",
+"id": "c008d3189130"
+},
+{
+"src": "wiki",
+"tag": "world",
+"lang": "en",
+"t": "At least two people are killed, another is injured and five are reported missing in a massive explosion at a chemical plant in Xinjiang County, Shanxi, China. (AP)",
+"link": "https://en.wikipedia.org/wiki/Portal:Current_events/2026_December_23",
+"d": "2026-12-23",
+"id": "fbb067fdf31d"
 },
 {
 "src": "wiki",
