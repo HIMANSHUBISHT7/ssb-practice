@@ -1,5 +1,5 @@
 {
-"checked": "2026-12-25T08:00Z",
+"checked": "2026-12-26T07:44Z",
 "errors": [
 "afcat: HTTPError: HTTP Error 403: Forbidden"
 ],
@@ -66,6 +66,186 @@
 "checked": "2026-12-23"
 },
 "news": [
+{
+"src": "pib",
+"tag": "india",
+"lang": "hi",
+"t": "प्रधानमंत्री ने वीर बाल दिवस पर वीर साहिबजादों और माता गुजरी जी को श्रद्धांजलि अर्पित की",
+"link": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2355434",
+"id": "fb71e1e2a7fc",
+"d": "2026-12-26"
+},
+{
+"src": "pib",
+"tag": "india",
+"lang": "hi",
+"t": "पूंजीगत वस्तुएं: भारत की औद्योगिक प्रगति की शक्ति",
+"link": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2355431",
+"id": "8dbd055f7753",
+"d": "2026-12-26"
+},
+{
+"src": "pib",
+"tag": "india",
+"lang": "hi",
+"t": "पूर्वोत्तर क्षेत्र विकास मंत्रालय ने पूर्वोत्तर राज्यों के मुख्य सचिवों के साथ विचार-मंथन सत्र आयोजित किया",
+"link": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2355435",
+"id": "99acdfc8b6f9",
+"d": "2026-12-26"
+},
+{
+"src": "pib",
+"tag": "india",
+"lang": "hi",
+"t": "बीआईएस ने बच्चों के बच्चों के उपयोग के लिए प्लास्टिक के खाने-पीने के बर्तन उत्पादों के लिए भारतीय मानक आईएस 20326:2026 पेश किया",
+"link": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2355394",
+"id": "4c6021173aa2",
+"d": "2026-12-26"
+},
+{
+"src": "pib",
+"tag": "india",
+"lang": "hi",
+"t": "केन्द्रीय गृह एवं सहकारिता मंत्री श्री अमित शाह ने पूर्व प्रधानमंत्री भारत रत्न अटल बिहारी वाजपेयी जी की जयंती पर उन्हें श्रद्धांजलि अर्पित की",
+"link": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2355330",
+"id": "f27ef4b23770",
+"d": "2026-12-26"
+},
+{
+"src": "pib",
+"tag": "india",
+"lang": "hi",
+"t": "भारत ने पेंशन सुधारों में बड़ी छलांग लगाई; 'एक पेंशनर, एक पोर्टल' से कई पेंशन सेवाएं एक डिजिटल प्लेटफॉर्म के अंतर्गत आएंगी: केंद्रीय मंत्री डॉ. जितेंद्र सिंह",
+"link": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2355347",
+"id": "3f1a440304ba",
+"d": "2026-12-26"
+},
+{
+"src": "pib",
+"tag": "india",
+"lang": "hi",
+"t": "अटल जी की जयंती पर तेलंगाना को बड़ी सौगात: केंद्रीय मंत्री श्री शिवराज सिंह चौहान ने सौंपी 401 करोड़ रुपए की ग्रामीण सड़कें और 43 पुलों की स्वीकृति",
+"link": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2355309",
+"id": "0daac8c3fb04",
+"d": "2026-12-26"
+},
+{
+"src": "pib",
+"tag": "defence",
+"lang": "hi",
+"t": "केंद्रीय गृह एवं सहकारिता मंत्री श्री अमित शाह ने आज मध्य प्रदेश के नीमच में असम के वीर अहोम सेनापति लाचित बरफुकन की प्रतिमा का अनावरण किया",
+"link": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2355300",
+"id": "e0e9944e7f5d",
+"d": "2026-12-26"
+},
+{
+"src": "pib",
+"tag": "india",
+"lang": "hi",
+"t": "उपराष्ट्रपति ने बेंगलुरु में पिंछी परिवर्तन समारोह में भाग लिया; विश्व शांति के मार्ग के रूप में जैन धर्म के अहिंसा और अनेकांतवाद के सिद्धांतों को रेखांकित किया",
+"link": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2355331",
+"id": "e39d1fcea507",
+"d": "2026-12-26"
+},
+{
+"src": "pib",
+"tag": "india",
+"lang": "hi",
+"t": "लोक सभा अध्यक्ष ने महामना पंडित मदन मोहन मालवीय और श्री अटल बिहारी वाजपेयी को पुष्पांजलि अर्पित की",
+"link": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2355289",
+"id": "d77937662b36",
+"d": "2026-12-26"
+},
+{
+"src": "pib",
+"tag": "india",
+"lang": "hi",
+"t": "उपराष्ट्रपति ने बेंगलुरु में 'ग्लोबल एक्सेलेरेटर्स एंड विज़न समिट' (जीएवीएस) में युवाओं से सफल उद्यमों के निर्माता बनने का आह्वान किया",
+"link": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2355298",
+"id": "4a5ddf7861f1",
+"d": "2026-12-26"
+},
+{
+"src": "pib",
+"tag": "india",
+"lang": "hi",
+"t": "नया अध्ययन ‘गुजरात से भारत तक: डिजिटल शासन और दुनिया के लिए सबक’ सार्वजनिक सेवाओं की आपूर्ति में बदलाव और डिजिटल सुधारों के जरिए वित्तीय समावेशन के विस्तार को रेखांकित करता है",
+"link": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2355395",
+"id": "86b25f4429f3",
+"d": "2026-12-26"
+},
+{
+"src": "pib",
+"tag": "india",
+"lang": "hi",
+"t": "केंद्रीय गृह एवं सहकारिता मंत्री श्री अमित शाह आज मध्य प्रदेश के भोपाल में सशस्त्र सीमा बल (SSB) के 63वें स्थापना दिवस समारोह में मुख्य अतिथि के रूप में शामिल हुए",
+"link": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2355236",
+"id": "a8194fb3d3d3",
+"d": "2026-12-26"
+},
+{
+"src": "pib",
+"tag": "india",
+"lang": "hi",
+"t": "व्यापार और निवेश कानून केन्द्र तथा चाणक्य राष्ट्रीय विधि विश्वविदयालय ने जेंडर और अंतरराष्ट्रीय व्यापार पर पहली 'भारत-पेरू संयुक्त डब्ल्यूटीओ चेयर प्रोग्राम एकेडमिक रिसर्च कॉन्फ्रेंस' का आयोजन किया",
+"link": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2355277",
+"id": "9b2744375d81",
+"d": "2026-12-26"
+},
+{
+"src": "pib",
+"tag": "india",
+"lang": "hi",
+"t": "प्रधानमंत्री ने एक केस स्टडी साझा कर बताया कि कैसे भारत ने दुनिया की सबसे व्यापक डिजिटल गवर्नेंस प्रणालियों में से एक का निर्माण किया",
+"link": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2355246",
+"id": "4fdaaeccb32f",
+"d": "2026-12-26"
+},
+{
+"src": "pib",
+"tag": "defence",
+"lang": "hi",
+"t": "रक्षा अनुसंधान एवं विकास संगठन ने हाई एंड्योरेंस ऑटोनॉमस अंडरवाटर व्हीकल के गहरे समुद्र में सफल परीक्षण किए",
+"link": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2355222",
+"id": "1e6880f6045d",
+"d": "2026-12-26"
+},
+{
+"src": "pib",
+"tag": "india",
+"lang": "hi",
+"t": "महिला एवं बाल विकास मंत्रालय राष्ट्रीय स्तर पर ‘वीर बाल दिवस’ मनाएगा; कल ‘प्रधानमंत्री राष्ट्रीय बाल पुरस्कार’ प्रदान किए जाएंगे",
+"link": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2355238",
+"id": "7925bd99228b",
+"d": "2026-12-26"
+},
+{
+"src": "pib",
+"tag": "india",
+"lang": "hi",
+"t": "प्रधानमंत्री 26-27 दिसंबर को दिल्ली में मुख्य सचिवों के छठे राष्ट्रीय सम्मेलन की अध्यक्षता करेंगे",
+"link": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2355221",
+"id": "e468349b0e7b",
+"d": "2026-12-26"
+},
+{
+"src": "pib",
+"tag": "india",
+"lang": "hi",
+"t": "वर्षांत समीक्षा 2026: नवीन और नवीकरणीय ऊर्जा मंत्रालय",
+"link": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2355239",
+"id": "7cd44502fde4",
+"d": "2026-12-26"
+},
+{
+"src": "pib",
+"tag": "india",
+"lang": "hi",
+"t": "वर्षांत समीक्षा 2026 - आयुष मंत्रालय",
+"link": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2355280",
+"id": "ed8e546a6e7b",
+"d": "2026-12-26"
+},
 {
 "src": "pib",
 "tag": "india",
@@ -245,6 +425,123 @@
 "link": "https://en.wikipedia.org/wiki/Portal:Current_events/2026_December_25",
 "d": "2026-12-25",
 "id": "e4d2c21dc885"
+},
+{
+"src": "wiki",
+"tag": "world",
+"lang": "en",
+"t": "A Saudi-led coalition airstrike hits a vessel unloading fuel at a port in the Houthi-controlled territory of Yemen, killing two people and injuring 10. (Al Jazeera) (AFP via The New Arab)",
+"link": "https://en.wikipedia.org/wiki/Portal:Current_events/2026_December_25",
+"d": "2026-12-25",
+"id": "085d2e6ef1f3"
+},
+{
+"src": "wiki",
+"tag": "world",
+"lang": "en",
+"t": "A local Bangladesh Nationalist Party leader is killed and over 50 others, including MP Sarowar Alamgir, an Upazila Nirbahi Officer, and seven police, are injured in clashes over the reopening of a mosque in Fatikchhari Upazila, Chattogram District, leading authorities to impose Section 144. ( The Business Standard) ( The Daily Star)",
+"link": "https://en.wikipedia.org/wiki/Portal:Current_events/2026_December_25",
+"d": "2026-12-25",
+"id": "dec63518ee73"
+},
+{
+"src": "wiki",
+"tag": "world",
+"lang": "en",
+"t": "At least five police officers are injured during clashes with Awami League supporters attempting to free a detained party leader in Shayestaganj Upazila, Habiganj District, Bangladesh. ( The Daily Star) ( The Business Standard)",
+"link": "https://en.wikipedia.org/wiki/Portal:Current_events/2026_December_25",
+"d": "2026-12-25",
+"id": "49fd1a6b00f9"
+},
+{
+"src": "wiki",
+"tag": "world",
+"lang": "en",
+"t": "The Sudanese Armed Forces defeats a cross-border attack from Ethiopia by the Rapid Support Forces and claims to have killed and wounded dozens of militants. (Al Jazeera) (Reuters)",
+"link": "https://en.wikipedia.org/wiki/Portal:Current_events/2026_December_25",
+"d": "2026-12-25",
+"id": "666ec1a423dc"
+},
+{
+"src": "wiki",
+"tag": "world",
+"lang": "en",
+"t": "Landslides caused by heavy rainfall associated with El Niño kill at least 17 people in Atacames and Esmeraldas, Ecuador. (Reuters)",
+"link": "https://en.wikipedia.org/wiki/Portal:Current_events/2026_December_25",
+"d": "2026-12-25",
+"id": "3430a3a31526"
+},
+{
+"src": "wiki",
+"tag": "defence",
+"lang": "en",
+"t": "A Paraguayan Army official reports that storms and floods associated with El Niño have killed at least 28 people nationwide since December 8, while the Paraguay River reaches a record level of 9.02 metres (29.6 ft) in Asunción. (AFP)",
+"link": "https://en.wikipedia.org/wiki/Portal:Current_events/2026_December_25",
+"d": "2026-12-25",
+"id": "e9574104aa64"
+},
+{
+"src": "wiki",
+"tag": "world",
+"lang": "en",
+"t": "Nineteen people are killed and 12 more injured in a crowd crush in Calabar, Cross River State, Nigeria, amid erroneous information circulated about a rice distribution. (Reuters)",
+"link": "https://en.wikipedia.org/wiki/Portal:Current_events/2026_December_25",
+"d": "2026-12-25",
+"id": "47ec8e0790ca"
+},
+{
+"src": "wiki",
+"tag": "world",
+"lang": "en",
+"t": "A state of emergency is declared in Christchurch and neighbouring Selwyn District in New Zealand as a bushfire threatens West Melton, burning through 2,300 hectares and destroying homes. (One News New Zealand)",
+"link": "https://en.wikipedia.org/wiki/Portal:Current_events/2026_December_25",
+"d": "2026-12-25",
+"id": "00dac89a779f"
+},
+{
+"src": "wiki",
+"tag": "world",
+"lang": "en",
+"t": "A fire at a retirement home in Porto Belo, Santa Catarina, Brazil, kills at least 13 people and injures seven others. (Reuters)",
+"link": "https://en.wikipedia.org/wiki/Portal:Current_events/2026_December_25",
+"d": "2026-12-25",
+"id": "13fbef866dda"
+},
+{
+"src": "wiki",
+"tag": "world",
+"lang": "en",
+"t": "At least eight workers are killed and several others are feared trapped following an explosion at an illicit rat-hole coal mine in East Jaintia Hills district, Meghalaya, India. ( The New Indian Express) ( The Business Standard)",
+"link": "https://en.wikipedia.org/wiki/Portal:Current_events/2026_December_25",
+"d": "2026-12-25",
+"id": "c49c31cd058b"
+},
+{
+"src": "wiki",
+"tag": "world",
+"lang": "en",
+"t": "A residential building collapses in Asyut, Egypt, killing two people and wounding six more. (Al Jazeera)",
+"link": "https://en.wikipedia.org/wiki/Portal:Current_events/2026_December_25",
+"d": "2026-12-25",
+"id": "e8a263eebc1f"
+},
+{
+"src": "wiki",
+"tag": "world",
+"lang": "en",
+"t": "The South Korean customs service reports that a suspected artificial intelligence -assisted cyberattack on its online customs declaration system may have exposed the personal data of approximately 860,000 travellers. (Reuters)",
+"link": "https://en.wikipedia.org/wiki/Portal:Current_events/2026_December_25",
+"d": "2026-12-25",
+"id": "87f7ca289761"
+},
+{
+"src": "wiki",
+"tag": "defence",
+"lang": "en",
+"t": "The Ugandan military releases former commander and Alliance for National Transformation leader Mugisha Muntu without charge following his December 15 arrest over alleged activities threatening national security. (Reuters)",
+"link": "https://en.wikipedia.org/wiki/Portal:Current_events/2026_December_25",
+"d": "2026-12-25",
+"id": "a6c2961200a7"
 },
 {
 "src": "pib",
@@ -533,6 +830,60 @@
 "link": "https://en.wikipedia.org/wiki/Portal:Current_events/2026_December_24",
 "d": "2026-12-24",
 "id": "c7c4111dae26"
+},
+{
+"src": "wiki",
+"tag": "world",
+"lang": "en",
+"t": "An unknown suicide bomber blows himself up at a funeral in Qambar Khel, Khyber Pakhtunkhwa, Pakistan, killing 27 people and injuring several others. (Al Jazeera)",
+"link": "https://en.wikipedia.org/wiki/Portal:Current_events/2026_December_24",
+"d": "2026-12-24",
+"id": "d133bfc2e33e"
+},
+{
+"src": "wiki",
+"tag": "world",
+"lang": "en",
+"t": "Three people are killed and seven others are injured in a car bombing in Mezzeh, Damascus, Syria. (Al Jazeera)",
+"link": "https://en.wikipedia.org/wiki/Portal:Current_events/2026_December_24",
+"d": "2026-12-24",
+"id": "4261ebce5f08"
+},
+{
+"src": "wiki",
+"tag": "world",
+"lang": "en",
+"t": "Over 100 people, including at least 17 police officers, are injured during clashes between Awami League and Bangladesh Nationalist Party supporters, and police in Barguna, Bangladesh, during which over 100 crude bombs are detonated and a district BNP office is set on fire. ( New Age) ( The Daily Star)",
+"link": "https://en.wikipedia.org/wiki/Portal:Current_events/2026_December_24",
+"d": "2026-12-24",
+"id": "37cf8b33b942"
+},
+{
+"src": "wiki",
+"tag": "world",
+"lang": "en",
+"t": "The toll from significant flooding in recent days across Kinshasa, Democratic Republic of the Congo, rises to 115 people killed and 12 others are missing. (Xinhua)",
+"link": "https://en.wikipedia.org/wiki/Portal:Current_events/2026_December_24",
+"d": "2026-12-24",
+"id": "521067d8e5f1"
+},
+{
+"src": "wiki",
+"tag": "world",
+"lang": "en",
+"t": "The death toll from a landslide two days ago in San Gaban District, Puno, Peru, increases to 64 people. (Al Jazeera)",
+"link": "https://en.wikipedia.org/wiki/Portal:Current_events/2026_December_24",
+"d": "2026-12-24",
+"id": "f27071ded9e5"
+},
+{
+"src": "wiki",
+"tag": "world",
+"lang": "en",
+"t": "Nine illegal miners are found shot and killed in Johannesburg, South Africa, with reports of a shootout with police. (AP)",
+"link": "https://en.wikipedia.org/wiki/Portal:Current_events/2026_December_24",
+"d": "2026-12-24",
+"id": "9612f2401427"
 },
 {
 "src": "pib",
